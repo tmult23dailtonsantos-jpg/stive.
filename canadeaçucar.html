@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Tomé - Cana-de-Açúcar</title>
+    <!-- Google Fonts - MESMAS DA PÁGINA DE CULTURA -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <!-- Font Awesome (para ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    
+    <style>
+        /* APLICAR AS MESMAS FONTES DA PÁGINA DE CULTURA */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333333;
+        }
+        
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .glass-card h3,
+        .uk-navbar-nav > li > a,
+        footer p,
+        .uk-heading-line span {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 600 !important;
+        }
+        
+        /* TÍTULOS DOS CARDS EM PRETO */
+        .glass-card h3 {
+            color: #000000 !important;
+        }
+        
+        /* TEXTOS COMUNS E SUBTÍTULOS */
+        .hero-subtitle,
+        .glass-card p,
+        .btn-glass,
+        footer .uk-text-small,
+        .uk-text-large,
+        .uk-form-label,
+        .uk-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        /* COR DO TEXTO DO SUBTÍTULO */
+        .uk-text-large {
+            color: #ffffffd0 !important;
+            font-family: 'Poppins', sans-serif !important;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0) !important;
+        }
+
+        /* COR DOS TÍTULOS PRINCIPAIS */
+        .hero-title,
+        .uk-heading-line span {
+            color: #ffde21!important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0) !important;
+        }
+        
+        /* NAVEGAÇÃO E BOTÕES */
+        .uk-navbar-nav > li > a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .btn-glass {
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+            background: linear-gradient(to right, #ffde21, #880808);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+            background: linear-gradient(to right, #880808, #ffde21);
+        }
+        
+        .btn-glass-verde {
+            background: linear-gradient(to right, #2E6F40, #4CAF50);
+        }
+
+        .btn-glass-verde:hover {
+            background: linear-gradient(to right, #4CAF50, #2E6F40);
+        }
+        
+        /* CORES ESPECÍFICAS PARA TEXTOS */
+        .uk-text-center.uk-text-large {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .uk-form-label {
+            color: rgba(0, 0, 0, 0.8) !important;
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            height: 100%;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #2E6F40 !important;
+            color: #333 !important;
+        }
+
+        .uk-navbar-sticky {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            padding: 8px 0 !important;
+            transition: color 0.3s ease, transform 0.2s ease !important;
+            position: relative;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .nav-link:hover {
+            color: #880808!important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #2E6F40, #880808);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.uk-active {
+            color: #2E6F40 !important;
+            font-weight: 700;
+        }
+
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        .uk-slideshow-items {
+            height: 400px !important;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* Ajuste para cards sem padding */
+        .glass-card.uk-padding-remove {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .glass-card .uk-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .glass-card .uk-card-body .btn-glass {
+            align-self: center;
+            margin-top: auto;
+            width: fit-content;
+        }
+
+        /* FOOTER IGUAL À PÁGINA DE CULTURA */
+        :root {
+            --amarelo-stp: #FFD700;
+            --vermelho-stp: #880808;
+            --azul-oceano: #1E90FF;
+            --azul-escuro: #2E6F40;
+            --branco: #FFFFFF;
+            --preto: #121212;
+            --cinza-claro: #F5F5F5;
+            --cinza-medio: #D3D3D3;
+        }
+
+        footer {
+            background-color: var(--azul-escuro) !important;
+            color: var(--branco) !important;
+            padding: 70px 0 30px !important;
+            border-top: 5px solid var(--verde-stp) !important;
+            margin-top: 60px !important;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--amarelo-stp) !important;
+            margin-bottom: 30px !important;
+            font-size: 1.8rem !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            color: var(--amarelo-stp);
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 2rem;
+            color: var(--amarelo-stp);
+            font-weight: 800;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--amarelo-stp);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--amarelo-stp);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--amarelo-stp);
+            color: var(--azul-escuro);
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--branco) !important;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-stp) !important;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--amarelo-stp);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            color: var(--amarelo-stp) !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif !important;
+            color: var(--amarelo-stp) !important;
+        }
+
+        .national-date h4 {
+            color: var(--amarelo-stp) !important;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .national-date p {
+            color: var(--branco) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Ajustes para garantir consistência */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            flex: 1;
+            margin-top: 80px;
+        }
+
+        /* ESTILO DO MENU - LOGO À ESQUERDA, MENU À DIREITA */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 98%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li {
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .uk-navbar-nav li a:hover {
+            color: #880808 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .uk-navbar-nav li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .uk-navbar-nav li a:hover::after {
+            width: 100%;
+        }
+
+        .uk-navbar-nav li a.uk-active {
+            color: #880808 !important;
+            font-weight: 700;
+        }
+
+        /* Timeline */
+        .history-timeline {
+            max-width: 900px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .history-timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #2E6F40, #880808);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 5px solid #2E6F40;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 5px solid #880808;
+        }
+
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #2E6F40, #880808);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .timeline-content h3 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Grid de cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .importance-card,
+        .process-step,
+        .product-card,
+        .plantation-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .importance-card:hover,
+        .process-step:hover,
+        .product-card:hover,
+        .plantation-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .importance-icon {
+            height: 120px;
+            background: linear-gradient(135deg, #2E6F40, #ffde21);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .importance-info,
+        .process-step,
+        .product-info,
+        .plantation-info {
+            padding: 25px;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2E6F40, #ffde21);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .product-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(to right, #ffde21, #880808);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .product-info h3,
+        .importance-info h3,
+        .plantation-info h3 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .product-info ul {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .product-info li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .product-info li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #2E6F40;
+            font-weight: bold;
+        }
+
+        .plantation-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .location {
+            color: #2E6F40;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('img/Blog-AgriQ_Plantio-de-cana-de-acucar_Creditos-Shutterstock-scaled.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: #ffde21;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ESTILO PARA OS COMENTÁRIOS */
+        .comment-item {
+            background: rgba(34, 139, 34, 0.1);
+            border: 1px solid rgba(34, 139, 34, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item strong {
+            color: #228B22;
+        }
+
+        .comment-item span {
+            color: #333;
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+            color: #2E6F40;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #2E6F40, #ffde21);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #ffde21, #f0c000);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+
+            .hero {
+                margin-top: 120px;
+            }
+
+            .history-timeline:before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-year {
+                left: 30px;
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .uk-navbar-nav {
+                gap: 10px;
+            }
+            
+            .uk-navbar-nav li a {
+                font-size: 0.9rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                margin-top: 120px;
+                padding: 150px 0 80px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+            
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-step {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .product-card {
+                max-width: 100%;
+            }
+            
+            .timeline-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation - LOGO À ESQUERDA, MENU À DIREITA -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <!-- Logo à esquerda -->
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            
+            <!-- Menu à direita -->
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="turismo.html" class="nav-link">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html" class="nav-link">Cultura</a></li>
+                    <li><a href="gastronomia.html" class="nav-link">Gastronomia</a></li>
+                    <li><a href="historia.html" class="nav-link">História</a></li>
+                    <li><a href="mapa_sao_tome.html" class="nav-link">Mapa</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+                    <li><a href="Quiz.html" class="nav-link">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="uk-container">
+                <h2 class="hero-title">Cana-de-Açúcar em São Tomé e Príncipe</h2>
+                <p class="hero-subtitle uk-text-large">A planta que moldou a história, economia e cultura das ilhas do Golfo da Guiné. Conheça a trajetória do "ouro branco" que transformou São Tomé e Príncipe no primeiro grande produtor de açúcar do Atlântico.</p>
+                <a href="#history" class="btn-glass btn-glass-verde">Descobrir História</a>
+            </div>
+        </section>
+
+        <!-- História -->
+        <section id="history">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>História da Cana-de-Açúcar em STP</h2>
+                    <p>Do século XV aos dias atuais: uma jornada de prosperidade, trabalho e transformação</p>
+                </div>
+
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1470</div>
+                        <div class="timeline-content">
+                            <h3>Descoberta das Ilhas</h3>
+                            <p>Portugueses descobrem São Tomé e Príncipe, ilhas desabitadas com solo vulcânico fértil e clima tropical ideal para agricultura. A cana-de-açúcar é identificada como potencial produto de exportação.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1485</div>
+                        <div class="timeline-content">
+                            <h3>Primeiros Engenhos</h3>
+                            <p>Estabelecimento das primeiras plantações e engenhos de açúcar. São Tomé torna-se o primeiro grande produtor de açúcar do Atlântico, precedendo o Brasil e o Caribe.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Século XVI</div>
+                        <div class="timeline-content">
+                            <h3>Era de Ouro do Açúcar</h3>
+                            <p>STP torna-se o maior exportador de açúcar para a Europa. As "roças" (plantations) expandem-se por toda a ilha, utilizando mão-de-obra escravizada trazida do continente africano.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Século XVII-XVIII</div>
+                        <div class="timeline-content">
+                            <h3>Declínio e Transição</h3>
+                            <p>Com a concorrência do Brasil e Caribe, a produção açucareira declina. As roças diversificam para cacau e café, mas a cana mantém importância para produção de aguardente e consumo local.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Século XX</div>
+                        <div class="timeline-content">
+                            <h3>Reavivamento e Industrialização</h3>
+                            <p>Modernização da produção com introdução de novas tecnologias. A cana-de-açúcar continua sendo cultivada para produção de açúcar mascavo, melaço e a famosa aguardente "pinga" santomense.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Atualidade</div>
+                        <div class="timeline-content">
+                            <h3>Cultura e Sustentabilidade</h3>
+                            <p>A cana-de-açúcar mantém papel importante na agricultura familiar e na cultura santomense. Novas iniciativas promovem o cultivo sustentável e a valorização dos produtos derivados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Importância -->
+        <section id="importance" style="background-color: #F5F5F5;">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Importância Econômica e Cultural</h2>
+                    <p>Como a cana-de-açúcar moldou a identidade e desenvolvimento de São Tomé e Príncipe</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="importance-info">
+                            <h3>Base da Economia Colonial</h3>
+                            <p>A cana-de-açúcar foi o primeiro produto de exportação em larga escala, financiando a colonização e estabelecendo as bases do sistema econômico que depois se transferiria para o Brasil.</p>
+                        </div>
+                    </div>
+
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="importance-info">
+                            <h3>Formação Social</h3>
+                            <p>As plantações de cana criaram a estrutura social santomense, com o sistema de roças que definiu relações de trabalho, habitação e hierarquia social que perduram até hoje.</p>
+                        </div>
+                    </div>
+
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <div class="importance-info">
+                            <h3>Desenvolvimento Agrícola</h3>
+                            <p>Introduziu técnicas agrícolas avançadas para a época e estabeleceu o modelo de plantation que depois seria aplicado a outras culturas como cacau e café.</p>
+                        </div>
+                    </div>
+
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <div class="importance-info">
+                            <h3>Produção de Aguardente</h3>
+                            <p>A famosa "pinga" ou "aguardente de cana" tornou-se bebida tradicional, parte integrante da cultura e celebrações santomenses, produzida artesanalmente até hoje.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processo -->
+        <section id="process">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Do Plantio ao Produto Final</h2>
+                    <p>O ciclo completo da cana-de-açúcar em São Tomé e Príncipe</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>Plantio</h3>
+                        <p>A cana é plantada através de toletes (pedaços do caule) em sulcos no solo fértil vulcânico, entre outubro e dezembro, aproveitando a estação chuvosa.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>Cultivo</h3>
+                        <p>O crescimento dura 12 a 18 meses, com capina manual para controle de ervas daninhas. O solo rico em nutrientes dispensa fertilizantes químicos.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>Colheita</h3>
+                        <p>Realizada manualmente com facões, entre junho e novembro. Apenas as canas maduras são cortadas, deixando a base para rebrotar (soca).</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>Moagem</h3>
+                        <p>As canas são transportadas para engenhos onde são moídas para extrair o caldo (garapa). Em STP, muitos engenhos ainda utilizam tração animal.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <h3>Processamento</h3>
+                        <p>O caldo é fervido em tachos de cobre para evaporar a água, resultando em melaço que depois cristaliza para formar açúcar mascavo.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <h3>Destilação</h3>
+                        <p>Parte do caldo é fermentada e destilada para produzir a tradicional aguardente de cana, conhecida localmente como "pinga".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos -->
+        <section id="products" style="background-color: #F5F5F5;">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Produtos Derivados</h2>
+                    <p>Da cana-de-açúcar santomense saem diversos produtos tradicionais</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="background-image: url(img/productos_proveedoresdeazucar.jpg);">
+                            <div class="product-badge">Tradicional</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Açúcar Mascavo</h3>
+                            <p>Produzido artesanalmente nos engenhos, mantém os nutrientes da cana como ferro, cálcio e vitaminas do complexo B.</p>
+                            <ul>
+                                <li>Cor caramelo escuro</li>
+                                <li>Sabor marcante com notas de mel</li>
+                                <li>Textura úmida e granulada</li>
+                                <li>Usado na culinária tradicional</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="background-image: url(img/pinga.avif);">
+                            <div class="product-badge">Cultural</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Aguardente (Pinga)</h3>
+                            <p>Bebida alcoólica tradicional destilada do caldo fermentado da cana. Parte integrante das festas e celebrações.</p>
+                            <ul>
+                                <li>Teor alcoólico: 40-50%</li>
+                                <li>Aromas vegetais e terrosos</li>
+                                <li>Produção artesanal familiar</li>
+                                <li>Consumida pura ou em coquetéis</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img"
+                            style="background-image: url(img/jaca-12.jpg);">
+                            <div class="product-badge">Versátil</div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Melaço e Rapadura</h3>
+                            <p>Subprodutos do processamento do açúcar, ricos em minerais e usados na alimentação e medicina tradicional.</p>
+                            <ul>
+                                <li>Melaço: xarope espesso e escuro</li>
+                                <li>Rapadura: açúcar sólido não refinado</li>
+                                <li>Alto valor nutricional</li>
+                                <li>Usados em doces e bolos típicos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roças Históricas -->
+        <section class="plantations">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Roças Históricas de Cana-de-Açúcar</h2>
+                    <p>As antigas plantations que marcaram a paisagem e história santomense</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="plantation-card">
+                        <div class="plantation-img"
+                            style="background-image: url(img/OIP.webp);">
+                        </div>
+                        <div class="plantation-info">
+                            <h3>Roça Água Izé</h3>
+                            <span class="location">Sul de São Tomé</span>
+                            <p>Uma das primeiras e maiores roças açucareiras, estabelecida no século XVI. Mantém estruturas coloniais como a casa principal, armazéns e a capela.</p>
+                        </div>
+                    </div>
+
+                    <div class="plantation-card">
+                        <div class="plantation-img"
+                            style="background-image: url(img/agricultura-de-cana-de-azucar-1024x576.jpg);">
+                        </div>
+                        <div class="plantation-info">
+                            <h3>Roça Rio do Ouro</h3>
+                            <span class="location">Norte de São Tomé</span>
+                            <p>Famosa pela qualidade de seu açúcar no século XVII. Seu engenho movido a água era considerado um dos mais modernos da época.</p>
+                        </div>
+                    </div>
+
+                    <div class="plantation-card">
+                        <div class="plantation-img"
+                            style="background-image: url(img/OIP\ \(1\).webp);">
+                        </div>
+                        <div class="plantation-info">
+                            <h3>Roça Monte Café</h3>
+                            <span class="location">Centro de São Tomé</span>
+                            <p>Inicialmente produtora de cana, depois convertida para café no século XIX. Preserva o antigo engenho como patrimônio histórico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments -->
+        <div class="uk-container uk-margin-large-top uk-margin-large-bottom">
+            <div class="glass-card">
+                <h3>Partilhe a sua opinião</h3>
+                <p style="color:#666; margin-bottom:30px;">O que achou da história da cana-de-açúcar em São Tomé e Príncipe?</p>
+                <form id="commentFormC" class="uk-form-stacked">
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Nome</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input glass-input" id="nameC" type="text" placeholder="Seu nome..." required>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Comentário</label>
+                        <div class="uk-form-controls">
+                            <textarea class="uk-textarea glass-input" id="commentC" rows="3"
+                                placeholder="Partilhe a sua opinião sobre a história ou produtos da cana-de-açúcar santomense..." required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-glass" type="submit">Enviar</button>
+                </form>
+                <div class="uk-margin-top" id="commentListC"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>Cana STP</span>
+                    </div>
+                    <p style="color: white; font-family: 'Poppins', sans-serif;">Preservando e divulgando a história da cana-de-açúcar em São Tomé e Príncipe, desde as primeiras plantações do século XV até os dias atuais.</p>
+                    <div class="national-date">
+                        <h4 style="color: #FFD700; font-family: 'Playfair Display', serif;">"O Ouro Branco das Ilhas"</h4>
+                        <p style="color: white; font-family: 'Poppins', sans-serif;">Celebrando a história agrícola do arquipélago</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html">Gastronomia</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i>tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="mailto:932542511"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Cana-de-Açúcar STP - São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHATBOT HTML - Especialista em Cana-de-Açúcar -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-cane-sugar"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-leaf"></i> Guia da Cana-de-Açúcar 🌾</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">🌾 Olá! Sou o Historiador da Cana-de-Açúcar de São Tomé e Príncipe! 🍬 Conheço toda a história desde 1470 até aos dias de hoje. Pergunte-me sobre: descoberta das ilhas, primeiros engenhos (1485), Era de Ouro do açúcar (século XVI), declínio, produção de aguardente "pinga", roças históricas e muito mais! 🇸🇹</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: Quando chegou a cana a São Tomé?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE RESPOSTAS DO CHATBOT - ESPECIALISTA EM CANA-DE-AÇÚCAR =====
+        const botResponses = {
+            default: "🌾 Sou especialista na história da Cana-de-Açúcar em São Tomé e Príncipe! 🇸🇹 Posso contar-lhe sobre: descoberta das ilhas (1470), primeiros engenhos (1485), Era de Ouro do açúcar (século XVI), declínio, produção de aguardente 'pinga', roças históricas (Água Izé, Rio do Ouro, Monte Café), produtos derivados e muito mais! O que gostaria de saber? 🍬",
+            
+            saudacao: "🌾 Olá! Bem-vindo à história da Cana-de-Açúcar em São Tomé e Príncipe! 🍬 Sou o seu guia nesta jornada de mais de 550 anos. Pergunte-me sobre qualquer período: 1470 (descoberta), 1485 (primeiros engenhos), século XVI (Era de Ouro), declínio, produção de pinga ou as roças históricas!",
+            
+            descoberta: "🌍 DESCOBERTA DAS ILHAS (1470):\n\n• 1470: Portugueses descobrem São Tomé e Príncipe\n• Ilhas desabitadas, solo vulcânico extremamente fértil\n• Clima tropical ideal para agricultura\n• A cana-de-açúcar é identificada como potencial produto de exportação\n• Início da colonização portuguesa\n• Este foi o primeiro passo para a 'Era de Ouro' do açúcar!",
+            
+            primeirosEngenhos: "🏭 PRIMEIROS ENGENHOS (1485):\n\n• 1485: Estabelecimento das primeiras plantações e engenhos de açúcar\n• São Tomé torna-se o PRIMEIRO grande produtor de açúcar do Atlântico!\n• Precedeu o Brasil e o Caribe na produção açucareira\n• Os engenhos utilizavam tecnologia avançada para a época\n• Mão-de-obra inicialmente baseada em degredados e escravos\n• Este foi o 'laboratório' que depois se transferiu para o Brasil",
+            
+            eraOuro: "👑 ERA DE OURO DO AÇÚCAR (Século XVI):\n\n• São Tomé torna-se o MAIOR exportador de açúcar para a Europa!\n• As 'roças' (plantations) expandem-se por toda a ilha\n• Mais de 100 engenhos em operação\n• Utilização intensiva de mão-de-obra escravizada trazida do continente africano\n• O açúcar santomense era considerado de altíssima qualidade\n• Este período durou aproximadamente 100 anos\n• São Tomé era chamado de 'Ilha do Açúcar'! 🍬",
+            
+            declinio: "📉 DECLÍNIO E TRANSIÇÃO (Século XVII-XVIII):\n\n• Concorrência do Brasil e Caribe (açúcar mais barato)\n• Esgotamento do solo em algumas áreas\n• Rebeliões de escravos afetaram a produção\n• A produção açucareira declina significativamente\n• As roças diversificam para CACAU e CAFÉ\n• A cana mantém importância para PRODUÇÃO LOCAL:\n  - Aguardente ('pinga')\n  - Açúcar mascavo para consumo interno\n  - Melaço e rapadura\n• Transição gradual para o modelo que vemos hoje",
+            
+            seculoXX: "⚙️ SÉCULO XX - REAVIVAMENTO E INDUSTRIALIZAÇÃO:\n\n• Modernização da produção com introdução de novas tecnologias\n• Novas variedades de cana mais produtivas\n• A cana-de-açúcar continua sendo cultivada para:\n  - Açúcar mascavo artesanal\n  - Melaço (subproduto)\n  - Aguardente tradicional 'pinga'\n• As roças mantêm a tradição de produção familiar\n• Exportação limitada, foco no mercado local\n• Preservação das técnicas artesanais",
+            
+            atualidade: "🌿 ATUALIDADE - CULTURA E SUSTENTABILIDADE:\n\n• A cana mantém papel importante na AGRICULTURA FAMILIAR\n• Produção artesanal de açúcar mascavo continua viva\n• A 'pinga' (aguardente) é parte integrante da cultura\n• Novas iniciativas promovem:\n  ✅ Cultivo sustentável\n  ✅ Valorização dos produtos derivados\n  ✅ Turismo rural nas roças históricas\n  ✅ Preservação do património industrial (engenhos antigos)\n• A cana-de-açúcar é memória viva da história santomense!",
+            
+            pinga: "🍶 AGUARDENTE 'PINGA' - A Bebida Tradicional:\n\n• Produzida artesanalmente a partir do caldo fermentado da cana\n• Teor alcoólico: 40-50%\n• Aromas vegetais e terrosos\n• Parte integrante das festas e celebrações\n• Conhecida localmente como 'pinga' ou 'aguardente de cana'\n• Produção familiar mantém as receitas tradicionais\n• Consumida pura ou em coquetéis\n• É um símbolo da cultura santomense!",
+            
+            acucarMascavo: "🍬 AÇÚCAR MASCAVO TRADICIONAL:\n\n• Produzido artesanalmente nos engenhos\n• Processo de fervura do caldo em tachos de cobre\n• Mantém os nutrientes da cana:\n  - Ferro\n  - Cálcio\n  - Vitaminas do complexo B\n• Cor caramelo escuro\n• Sabor marcante com notas de mel\n• Textura úmida e granulada\n• Usado na culinária tradicional santomense",
+            
+            rocas: "🏚️ ROÇAS HISTÓRICAS DE CANA-DE-AÇÚCAR:\n\n• ROÇA ÁGUA IZÉ (Sul):\n  - Uma das primeiras e maiores roças açucareiras\n  - Século XVI\n  - Mantém estruturas coloniais (casa principal, armazéns, capela)\n\n• ROÇA RIO DO OURO (Norte):\n  - Famoso açúcar de alta qualidade (século XVII)\n  - Engenho movido a água (tecnologia avançada)\n\n• ROÇA MONTE CAFÉ (Centro):\n  - Inicialmente produtora de cana\n  - Depois convertida para café no século XIX\n  - Preserva o antigo engenho como patrimônio histórico",
+            
+            processo: "⚙️ PROCESSO DE PRODUÇÃO:\n\n1️⃣ PLANTIO: Toletes em sulcos (out-dez)\n2️⃣ CULTIVO: 12-18 meses, capina manual\n3️⃣ COLHEITA: Manual com facões (jun-nov)\n4️⃣ MOAGEM: Extração do caldo (garapa)\n5️⃣ PROCESSAMENTO: Fervura em tachos de cobre\n6️⃣ DESTILAÇÃO: Produção da aguardente 'pinga'\n\nResultados: Açúcar mascavo, melaço, rapadura e pinga!",
+            
+            importancia: "📊 IMPORTÂNCIA ECONÔMICA E CULTURAL:\n\n💰 BASE DA ECONOMIA COLONIAL:\n• Primeiro produto de exportação em larga escala\n• Financiou a colonização\n• Modelo transferido para o Brasil\n\n👥 FORMAÇÃO SOCIAL:\n• Criou a estrutura das roças\n• Definiu relações de trabalho e hierarquia\n\n🚜 DESENVOLVIMENTO AGRÍCOLA:\n• Introduziu técnicas avançadas\n• Modelo de plantation\n\n🍶 PRODUÇÃO DE AGUARDENTE:\n• 'Pinga' como símbolo cultural",
+            
+            curiosidades: "🎯 CURIOSIDADES HISTÓRICAS:\n\n• São Tomé foi o 'LABORATÓRIO DO AÇÚCAR' para o Atlântico\n• Precedeu o Brasil em décadas na produção açucareira\n• No século XVI, era o maior produtor mundial de açúcar\n• As técnicas desenvolvidas em STP foram levadas para o Brasil\n• O açúcar santomense era conhecido como 'ouro branco'\n• Alguns engenhos do século XVI ainda podem ser visitados\n• A 'pinga' santomense mantém receita tradicional de séculos",
+            
+            rocaAguaIze: "🏚️ ROÇA ÁGUA IZÉ:\n\nLocalização: Sul de São Tomé\nÉpoca: Século XVI\nCaracterísticas:\n• Uma das primeiras e maiores roças açucareiras\n• Mantém estruturas coloniais preservadas\n• Casa principal (sede)\n• Antigos armazéns\n• Capela histórica\n• Vestígios do engenho original\n• Patrimônio histórico da ilha",
+            
+            rocaRioOuro: "🏚️ ROÇA RIO DO OURO:\n\nLocalização: Norte de São Tomé\nÉpoca: Século XVII\nCaracterísticas:\n• Famosa pela qualidade do açúcar\n• Engenho movido a água (tecnologia avançada para a época)\n• Considerado um dos mais modernos do Atlântico\n• Açúcar exportado para toda a Europa\n• Representa o apogeu da produção açucareira",
+            
+            produtos: "🛍️ PRODUTOS DERIVADOS DA CANA:\n\n• AÇÚCAR MASCAVO:\n  - Não refinado, rico em nutrientes\n  - Cor escura, sabor intenso\n\n• AGUARDENTE 'PINGA':\n  - Bebida tradicional\n  - Teor alcoólico 40-50%\n  - Produção artesanal familiar\n\n• MELAÇO:\n  - Xarope espesso\n  - Rico em minerais\n  - Usado em doces\n\n• RAPADURA:\n  - Açúcar sólido não refinado\n  - Consumo direto ou em receitas",
+            
+            obrigado: "De nada! 🌟 Foi um prazer partilhar a história da Cana-de-Açúcar de São Tomé e Príncipe consigo! Volte sempre para aprender mais sobre esta fascinante jornada de mais de 550 anos! 🇸🇹🌾🍬"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // Descoberta / 1470
+            if (q.includes("descoberta") || q.includes("1470")) {
+                return botResponses.descoberta;
+            }
+            
+            // Primeiros engenhos / 1485
+            if (q.includes("primeiros engenhos") || q.includes("1485") || (q.includes("primeiro") && q.includes("engenho"))) {
+                return botResponses.primeirosEngenhos;
+            }
+            
+            // Era de Ouro / século XVI
+            if (q.includes("era de ouro") || q.includes("apogeu") || (q.includes("século") && q.includes("xvi"))) {
+                return botResponses.eraOuro;
+            }
+            
+            // Declínio
+            if (q.includes("declínio") || (q.includes("século") && (q.includes("xvii") || q.includes("xviii"))) || q.includes("transição")) {
+                return botResponses.declinio;
+            }
+            
+            // Século XX
+            if (q.includes("século xx") || q.includes("1900") || q.includes("industrialização")) {
+                return botResponses.seculoXX;
+            }
+            
+            // Atualidade / hoje
+            if (q.includes("atual") || q.includes("hoje") || q.includes("atualmente") || q.includes("dias de hoje")) {
+                return botResponses.atualidade;
+            }
+            
+            // Pinga / aguardente
+            if (q.includes("pinga") || q.includes("aguardente") || q.includes("bebida")) {
+                return botResponses.pinga;
+            }
+            
+            // Açúcar mascavo
+            if (q.includes("açúcar mascavo") || q.includes("acucar mascavo") || q.includes("mascavo")) {
+                return botResponses.acucarMascavo;
+            }
+            
+            // Roças
+            if (q.includes("roça") || q.includes("roças")) {
+                if (q.includes("água izé") || q.includes("agua ize")) return botResponses.rocaAguaIze;
+                if (q.includes("rio do ouro")) return botResponses.rocaRioOuro;
+                return botResponses.rocas;
+            }
+            
+            // Processo de produção
+            if (q.includes("processo") || q.includes("produção") || q.includes("como é feito") || q.includes("plantio") || q.includes("colheita") || q.includes("moagem")) {
+                return botResponses.processo;
+            }
+            
+            // Importância
+            if (q.includes("importância") || q.includes("importante") || q.includes("economia")) {
+                return botResponses.importancia;
+            }
+            
+            // Curiosidades
+            if (q.includes("curiosidade") || q.includes("facto") || q.includes("interessante")) {
+                return botResponses.curiosidades;
+            }
+            
+            // Produtos derivados
+            if (q.includes("produto") || q.includes("derivado")) {
+                return botResponses.produtos;
+            }
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+                return botResponses.obrigado;
+            }
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===== SISTEMA DE COMENTÁRIOS CORRIGIDO - ÚLTIMOS 5 COMENTÁRIOS =====
+        // Array para armazenar todos os comentários (ilimitado)
+        let allComments = [];
+
+        // Carregar comentários do localStorage ao iniciar
+        function loadComments() {
+            const savedComments = localStorage.getItem('canaComments');
+            if (savedComments) {
+                allComments = JSON.parse(savedComments);
+                displayLast5Comments();
+            }
+        }
+
+        // Guardar comentários no localStorage
+        function saveComments() {
+            localStorage.setItem('canaComments', JSON.stringify(allComments));
+        }
+
+        // Função para escapar HTML (evitar injeção de código)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Exibir apenas os últimos 5 comentários mais recentes
+        function displayLast5Comments() {
+            const commentList = document.getElementById('commentListC');
+            commentList.innerHTML = '';
+            
+            // Pegar os últimos 5 comentários (os mais recentes)
+            const last5Comments = allComments.slice(-5);
+            
+            // Exibir do mais recente para o mais antigo
+            last5Comments.reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.classList.add('comment-item');
+                commentDiv.style.background = 'rgba(34, 139, 34, 0.1)';
+                commentDiv.style.border = '1px solid rgba(34, 139, 34, 0.3)';
+                commentDiv.style.borderRadius = '8px';
+                commentDiv.style.padding = '15px';
+                commentDiv.style.marginBottom = '10px';
+                
+                commentDiv.innerHTML = `
+                    <strong style="color: #228B22;">${escapeHtml(comment.name)}:</strong> 
+                    <span style="color: #333;">${escapeHtml(comment.comment)}</span>
+                    <div style="font-size:0.8rem; color:#888; margin-top:5px;">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentDiv);
+            });
+            
+            // Mostrar contador de comentários totais
+            const totalComments = allComments.length;
+            if (totalComments > 5) {
+                const infoDiv = document.createElement('div');
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.padding = '10px';
+                infoDiv.style.fontSize = '0.85rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.borderTop = '1px dashed rgba(34, 139, 34, 0.3)';
+                infoDiv.innerHTML = `<i class="fas fa-comments"></i> Total de ${totalComments} comentários | Exibindo os 5 mais recentes`;
+                commentList.appendChild(infoDiv);
+            }
+        }
+
+        // Submeter novo comentário
+        document.getElementById('commentFormC').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('nameC').value.trim();
+            const comment = document.getElementById('commentC').value.trim();
+
+            if (name && comment) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-PT');
+                const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                // Adicionar ao array (ilimitado)
+                allComments.push({
+                    name: name,
+                    comment: comment,
+                    date: `${dateStr} às ${timeStr}`
+                });
+                
+                // Guardar no localStorage
+                saveComments();
+                
+                // Atualizar exibição (apenas últimos 5)
+                displayLast5Comments();
+
+                // Limpar formulário
+                document.getElementById('nameC').value = '';
+                document.getElementById('commentC').value = '';
+            } else {
+                alert('Por favor, preencha o nome e o comentário.');
+            }
+        });
+
+        // Carregar comentários ao iniciar a página
+        loadComments();
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Atualizar ano no copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyright = document.querySelector('.copyright p');
+            if (copyright) {
+                copyright.innerHTML = copyright.innerHTML.replace('2026', year);
+            }
+        });
+    </script>
+</body>
+
+</html>

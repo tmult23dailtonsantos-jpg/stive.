@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calulu de São Tomé e Príncipe - O Prato da Alma</title>
+    <!-- Google Fonts - MESMAS DAS OUTRAS PÁGINAS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        /* ESTILOS PADRONIZADOS COM AS OUTRAS PÁGINAS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fef5e6 0%, #f0e8da 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .glass-card h3,
+        .uk-navbar-nav > li > a,
+        footer p,
+        .uk-heading-line span,
+        .section-title h2 {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 700 !important;
+        }
+
+        /* Navegação - MESMA DAS OUTRAS PÁGINAS */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .uk-navbar-nav li a:hover {
+            color: #880808 !important;
+        }
+
+        .uk-navbar-nav li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .uk-navbar-nav li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.7)),
+                        url('img/calulu10.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 200px 0 120px;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+            color: rgb(255, 222, 33);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-glass {
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+            background: linear-gradient(to right, #880808, #ffde21);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.4);
+            background: linear-gradient(to right, #5d3a1a, #8B5A2B);
+        }
+
+        /* Container e Seções */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            position: relative;
+            color: #5d3a1a;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #8B5A2B, #5d3a1a);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        /* Glass Input */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #8B5A2B !important;
+            color: #333 !important;
+        }
+
+        /* Estilo para os comentários */
+        .comment-item {
+            background: rgba(139, 90, 43, 0.1) !important;
+            border: 1px solid rgba(139, 90, 43, 0.3) !important;
+            border-radius: 8px !important;
+            padding: 15px !important;
+            margin-bottom: 10px !important;
+            color: #333333 !important;
+        }
+        
+        .comment-item strong {
+            color: #228B22 !important;
+            font-weight: 600 !important;
+        }
+        
+        .comment-item span {
+            color: #333333 !important;
+            opacity: 1 !important;
+        }
+        
+        .comment-item * {
+            color: inherit !important;
+        }
+
+        /* Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        /* Receita */
+        .receita-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 40px;
+        }
+
+        .ingredientes-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 4px solid #8B5A2B;
+        }
+
+        .ingredientes-box h3 {
+            color: #5d3a1a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ingrediente-grupo {
+            margin-bottom: 20px;
+        }
+
+        .ingrediente-grupo h4 {
+            color: #8B5A2B;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .ingrediente-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .ingrediente-item i {
+            color: #8B5A2B;
+            font-size: 0.7rem;
+        }
+
+        .passo {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .passo-num {
+            min-width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .passo-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px 20px;
+            flex: 1;
+            border-left: 3px solid #8B5A2B;
+        }
+
+        .passo-content h4 {
+            color: #5d3a1a;
+            margin-bottom: 8px;
+        }
+
+        .passo-tempo {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(139, 90, 43, 0.1);
+            color: #8B5A2B;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .timeline-year {
+            min-width: 120px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #8B5A2B;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            flex: 1;
+            border-left: 3px solid #8B5A2B;
+        }
+
+        .timeline-content h4 {
+            color: #5d3a1a;
+            margin-bottom: 10px;
+        }
+
+        /* Estatísticas */
+        .stats-section {
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            padding: 60px 0;
+            border-radius: 30px;
+            margin: 40px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffde21;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Momentos Cards */
+        .momento-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(139, 90, 43, 0.2);
+        }
+
+        .momento-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .momento-header {
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .momento-header i {
+            font-size: 1.5rem;
+            color: #ffde21;
+        }
+
+        .momento-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .momento-body {
+            padding: 20px;
+        }
+
+        .momento-tag {
+            display: inline-block;
+            background: rgba(139, 90, 43, 0.1);
+            color: #8B5A2B;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+
+        /* Benefit Cards */
+        .benefit-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: #8B5A2B;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card h3 {
+            color: #5d3a1a;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Variantes Badge */
+        .variante-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            color: white;
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            margin: 4px;
+        }
+
+        /* Curiosidades */
+        .curiosidades-list {
+            list-style: none;
+        }
+
+        .curiosidades-list li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .curiosidades-list i {
+            color: #8B5A2B;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        /* Galeria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #8B5A2B, #5d3a1a);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+
+        /* Footer - MESMO DAS OUTRAS PÁGINAS */
+        footer {
+            background-color: #5d3a1a;
+            color: white;
+            padding: 70px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: #ffde21;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo span {
+            font-size: 2rem;
+            color: #ffde21;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffde21;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #ffde21;
+            color: #5d3a1a;
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffde21;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffde21;
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .grid-2, .grid-3, .grid-4, .stats-grid, .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .receita-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                margin-top: 120px;
+                padding: 100px 0 60px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .grid-2, .grid-3, .grid-4, .stats-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-item {
+                flex-direction: column;
+            }
+            .timeline-year {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation - MESMA DAS OUTRAS PÁGINAS -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="turismo.html">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                    <li><a href="gastronomia.html">Gastronomia</a></li>
+                    <li><a href="historia.html">História</a></li>
+                    <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="Quiz.html">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="uk-container">
+                <h1>Calulu — O Coração da Cozinha de</h1>
+                <h1>São Tomé</h1>
+                <p>Um guisado profundo de folhas, peixe seco e dendê que reúne famílias, celebra ocasiões e carrega séculos de identidade africana e atlântica</p>
+                <a href="#receita" class="btn-glass"><i class="fas fa-arrow-down"></i> Ver a receita completa</a>
+            </div>
+        </section>
+
+        <!-- O QUE É O CALULU -->
+        <section id="historia">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>O que é o Calulu?</h2>
+                    <p>O prato mais emblemático de São Tomé e Príncipe</p>
+                </div>
+                <div class="glass-card" data-aos="fade-up">
+                    <div class="grid-2">
+                        <div>
+                            <p style="margin-bottom:15px;">O <strong>Calulu</strong> é o prato mais emblemático de São Tomé e Príncipe. Trata-se de um guisado espesso e aromático feito com folhas de quiabeiro ou inhame, peixe seco (bacalhau ou peixe fumado), camarão seco, dendê (óleo de palma) e uma mistura rica de condimentos.</p>
+                            <p style="margin-bottom:15px;">É um prato de origem africana, com influências da diáspora atlântica e da tradição das <em>roças</em>. Cada família tem a sua versão própria, transmitida de geração em geração, e é precisamente essa variação que o torna tão vivo e especial.</p>
+                            <p>O calulu pode ser feito com <strong>peixe</strong> ou com <strong>carne de frango e porco</strong> — a versão com carne escura é popularmente chamada de <em>"o preto"</em>, a mais festiva e celebrada nas grandes ocasiões.</p>
+                        </div>
+                        <div>
+                            <img src="img/calulu.jpg"
+                                 alt="Prato de calulu" style="width:100%; border-radius:16px; object-fit:cover; height:280px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section style="background: linear-gradient(135deg, #f5ede0 0%, #e8dccc 100%);">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>História e Tradição</h2>
+                    <p>A jornada do calulu através dos séculos</p>
+                </div>
+                <div class="timeline" data-aos="fade-up">
+                    <div class="timeline-item">
+                        <div class="timeline-year">Séc. XV–XVI</div>
+                        <div class="timeline-content">
+                            <h4>Raízes Africanas</h4>
+                            <p>Os primeiros africanos trazidos para São Tomé pelos portugueses trouxeram consigo o hábito de cozinhar folhas verdes com óleo de palma e peixe seco — base do que viria a ser o calulu.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Séc. XVIII–XIX</div>
+                        <div class="timeline-content">
+                            <h4>Nas Roças</h4>
+                            <p>O calulu torna-se o prato central nas roças de cacau. Era preparado em grandes panelas de ferro para alimentar os trabalhadores, consolidando-se como alimento coletivo e identitário.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Séc. XX</div>
+                        <div class="timeline-content">
+                            <h4>Prato de Festa</h4>
+                            <p>Com a urbanização, o calulu — especialmente "o preto" com carne — passa a ser reservado para casamentos, batizados e festas nacionais. Torna-se símbolo de abundância e celebração.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Hoje</div>
+                        <div class="timeline-content">
+                            <h4>Património Gastronómico</h4>
+                            <p>O calulu é reconhecido internacionalmente como o prato nacional de São Tomé e Príncipe, presente em festivais gastronómicos, restaurantes e na mesa de toda a diáspora santomense pelo mundo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECEITA -->
+        <section id="receita">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Receita Tradicional do Calulu</h2>
+                    <p>Aprenda a preparar o verdadeiro calulu santomense</p>
+                </div>
+                <div class="receita-wrapper" data-aos="fade-up">
+                    <div class="ingredientes-box">
+                        <h3><i class="fas fa-list-check"></i> Ingredientes <span style="font-size:0.8rem;">(6 pessoas)</span></h3>
+
+                        <div class="ingrediente-grupo">
+                            <h4><i class="fas fa-fish"></i> Proteínas</h4>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 500g de peixe seco (bacalhau ou garoupa fumada)</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 200g de camarão seco</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 200g de caranguejo seco (opcional)</div>
+                        </div>
+
+                        <div class="ingrediente-grupo">
+                            <h4><i class="fas fa-leaf"></i> Folhas e Vegetais</h4>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 600g de folhas de quiabeiro (ou folhas de inhame)</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 200g de quiabo cortado</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 2 tomates maduros</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 1 cebola grande</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 4 dentes de alho</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 1 malagueta</div>
+                        </div>
+
+                        <div class="ingrediente-grupo">
+                            <h4><i class="fas fa-oil-can"></i> Temperos e Gorduras</h4>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> 150ml de azeite de dendê</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> Sal q.b.</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> Coentros frescos</div>
+                            <div class="ingrediente-item"><i class="fas fa-circle"></i> Folhas de louro</div>
+                        </div>
+
+                        <div style="margin-top:20px; padding:15px; background:rgba(139,90,43,0.1); border-radius:12px;">
+                            <i class="fas fa-lightbulb" style="color:#8B5A2B; margin-right:8px;"></i>
+                            <strong>Dica:</strong> Para "o preto", substitua o peixe seco por 500g de frango e 300g de carne de porco.
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="color:#5d3a1a; margin-bottom:20px;"><i class="fas fa-fire"></i> Modo de Preparação</h3>
+
+                        <div class="passo">
+                            <div class="passo-num">1</div>
+                            <div class="passo-content">
+                                <h4>Preparar o peixe seco</h4>
+                                <p>Demolhe o peixe seco em água fria durante pelo menos 12 horas, trocando a água 2–3 vezes. Depois, coza-o brevemente, escorra e lasque em pedaços grandes.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> 12h demolha + 15 min cozedura</span>
+                            </div>
+                        </div>
+
+                        <div class="passo">
+                            <div class="passo-num">2</div>
+                            <div class="passo-content">
+                                <h4>Escaldar as folhas</h4>
+                                <p>Lave bem as folhas de quiabeiro. Escalde-as em água a ferver durante 5 minutos. Escorra e pique grosseiramente.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> 10 min</span>
+                            </div>
+                        </div>
+
+                        <div class="passo">
+                            <div class="passo-num">3</div>
+                            <div class="passo-content">
+                                <h4>O refogado base</h4>
+                                <p>Aqueça o azeite de dendê. Refogue a cebola picada, alho, tomate e malagueta por 10 minutos.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> 15 min</span>
+                            </div>
+                        </div>
+
+                        <div class="passo">
+                            <div class="passo-num">4</div>
+                            <div class="passo-content">
+                                <h4>Adicionar as folhas e o quiabo</h4>
+                                <p>Incorpore as folhas escaldadas e o quiabo. Adicione água quente se necessário. Cozinhe 20 minutos em lume brando.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> 20 min</span>
+                            </div>
+                        </div>
+
+                        <div class="passo">
+                            <div class="passo-num">5</div>
+                            <div class="passo-content">
+                                <h4>Juntar o peixe e finalizar</h4>
+                                <p>Acrescente o peixe lascado, louro e coentros. Rectifique o sal. Cozinhe mais 15 minutos.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> 15 min</span>
+                            </div>
+                        </div>
+
+                        <div class="passo">
+                            <div class="passo-num">6</div>
+                            <div class="passo-content">
+                                <h4>Servir</h4>
+                                <p>Sirva bem quente sobre arroz branco. Acompanhe com banana da terra frita.</p>
+                                <span class="passo-tempo"><i class="fas fa-clock"></i> Total: ~1h30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section>
+            <div class="uk-container">
+                <div class="stats-section" data-aos="zoom-in">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat1">7</div>
+                            <div class="stat-label">Passos de preparação</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat2">90</div>
+                            <div class="stat-label">Minutos de cozedura</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat3">200</div>
+                            <div class="stat-label">Anos de tradição</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="stat4">1</div>
+                            <div class="stat-label">Prato nacional</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O PRETO — MOMENTOS -->
+        <section id="momentos" style="background: linear-gradient(135deg, #f5ede0 0%, #e8dccc 100%);">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>"O Preto" — Momentos em que se Faz</h2>
+                    <p>A versão de calulu com carne escura, reservada para as ocasiões mais especiais</p>
+                </div>
+                <div class="grid-3" data-aos="fade-up">
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-church"></i>
+                            <h3><span style="color: #ffffff;">Casamentos</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Celebração maior</span>
+                            <p>Nenhum casamento santomense está completo sem "o preto". É servido em grandes panelas coletivas e partilhado por toda a comunidade.</p>
+                        </div>
+                    </div>
+
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-baby"></i>
+                            <h3><span style="color: #ffffff;">Batizados e Nascimentos</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Boas-vindas à vida</span>
+                            <p>A chegada de uma nova vida é celebrada com calulu de carne, acreditando-se que as folhas e o dendê fortalecem o corpo da mãe.</p>
+                        </div>
+                    </div>
+
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-flag"></i>
+                            <h3><span style="color: #ffffff;">Dia Nacional — 12 de Julho</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Identidade nacional</span>
+                            <p>No Dia da Independência, o calulu marca presença nas festas de rua, nos encontros de bairro e nas mesas familiares.</p>
+                        </div>
+                    </div>
+
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-gifts"></i>
+                            <h3><span style="color: #ffffff;">Natal e Ano Novo</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Festa de fim de ano</span>
+                            <p>As festividades de dezembro são marcadas pela preparação colectiva do calulu, transmitindo segredos entre gerações.</p>
+                        </div>
+                    </div>
+
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-people-group"></i>
+                            <h3><span style="color: #ffffff;">Reuniões de Família</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Dia a dia festivo</span>
+                            <p>Sempre que a família alargada se reúne ao domingo, "o preto" aparece como sinal de hospitalidade e afecto.</p>
+                        </div>
+                    </div>
+
+                    <div class="momento-card">
+                        <div class="momento-header">
+                            <i class="fas fa-cross"></i>
+                            <h3><span style="color: #ffffff;">Velórios e Sétimo Dia</span></h3>
+                        </div>
+                        <div class="momento-body">
+                            <span class="momento-tag">Tradição do luto</span>
+                            <p>O calulu também está presente nas cerimónias fúnebres, alimentando todos os que vêm prestar respeito.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VARIANTES -->
+        <section>
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Variantes do Calulu</h2>
+                    <p>Uma receita que se reinventa em cada família</p>
+                </div>
+                <div class="glass-card" data-aos="fade-up">
+                    <div class="grid-2">
+                        <div>
+                            <p>O calulu não é uma receita única — é uma família de pratos que variam de ilha para ilha, de roça para roça e de família para família.</p>
+                            <div style="margin: 20px 0;">
+                                <span class="variante-badge"><i class="fas fa-fish"></i> Calulu de Peixe</span>
+                                <span class="variante-badge"><i class="fas fa-drumstick-bite"></i> Calulu de Carne (O Preto)</span>
+                                <span class="variante-badge"><i class="fas fa-shrimp"></i> Calulu de Camarão</span>
+                                <span class="variante-badge"><i class="fas fa-seedling"></i> Calulu Vegetariano</span>
+                            </div>
+                            <p>A versão de <strong>Príncipe</strong> tende a ser mais picante e usa mais ervas aromáticas locais. A versão de <strong>São Tomé</strong> é mais espessa, com mais quiabo.</p>
+                            <p>Uma constante em todas as versões: o <strong>azeite de dendê</strong> é insubstituível — é ele que dá a cor dourada-alaranjada e o sabor profundo.</p>
+                        </div>
+                        <div>
+                            <img src="img/calulu.webp"
+                                 alt="Variantes do calulu" style="width:100%; border-radius:16px; object-fit:cover; height:260px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORQUE É ESPECIAL -->
+        <section style="background: linear-gradient(135deg, #f5ede0 0%, #e8dccc 100%);">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Porque o Calulu é Especial</h2>
+                    <p>Muito mais do que uma refeição</p>
+                </div>
+                <div class="grid-4" data-aos="fade-up">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>Rico em Nutrientes</h3>
+                        <p>As folhas são ricas em ferro, cálcio e vitaminas. O dendê fornece vitamina E e carotenoides.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-people-arrows"></i></div>
+                        <h3>Une Gerações</h3>
+                        <p>A receita é passada oralmente de mãe para filha, tornando cada preparação um acto de memória viva.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-globe-africa"></i></div>
+                        <h3>Herança Atlântica</h3>
+                        <p>Combina técnicas culinárias africanas com ingredientes do Atlântico.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Reconhecimento Global</h3>
+                        <p>Presente em festivais gastronómicos internacionais pelo mundo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Galeria do Calulu</h2>
+                    <p>Imagens que celebram este prato único</p>
+                </div>
+                <div class="gallery-grid" data-aos="fade-up">
+                    <div class="gallery-item">
+                        <img src="img/calulu10.jpg" alt="Calulu pronto">
+                        <div class="gallery-overlay"><p><i class="fas fa-bowl-food"></i> Calulu pronto a servir</p></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="img/calulupeixeseco.webp" alt="Peixe seco">
+                        <div class="gallery-overlay"><p><i class="fas fa-fish"></i> Peixe seco — ingrediente base</p></div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="img/dende.jpg" alt="Dendê">
+                        <div class="gallery-overlay"><p><i class="fas fa-oil-can"></i> Azeite de dendê</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURIOSIDADES -->
+        <section style="background: linear-gradient(135deg, #f5ede0 0%, #e8dccc 100%);">
+            <div class="uk-container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>Curiosidades sobre o Calulu</h2>
+                    <p>Factos fascinantes sobre este prato icónico</p>
+                </div>
+                <div class="glass-card" data-aos="fade-up">
+                    <div class="grid-2">
+                        <ul class="curiosidades-list">
+                            <li><i class="fas fa-bowl-food"></i> <div><strong>Prato Nacional:</strong> O calulu é considerado o prato nacional não oficial de São Tomé e Príncipe.</div></li>
+                            <li><i class="fas fa-fire"></i> <div><strong>Panela de Barro:</strong> Tradicionalmente, era cozinhado em panelas de barro sobre lume a lenha.</div></li>
+                            <li><i class="fas fa-calendar-day"></i> <div><strong>Melhor no Dia Seguinte:</strong> Fica ainda mais saboroso no dia seguinte.</div></li>
+                        </ul>
+                        <ul class="curiosidades-list">
+                            <li><i class="fas fa-globe"></i> <div><strong>Na Diáspora:</strong> As comunidades santomenses mantêm viva a tradição do calulu pelo mundo.</div></li>
+                            <li><i class="fas fa-seedling"></i> <div><strong>Dendê Insubstituível:</strong> Tentar fazer calulu com outro óleo resulta num prato completamente diferente.</div></li>
+                            <li><i class="fas fa-users"></i> <div><strong>Cozinha Colectiva:</strong> Nas grandes ocasiões, é preparado por várias mulheres em conjunto.</div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO DE COMENTÁRIOS -->
+        <section>
+            <div class="uk-container">
+                <div class="glass-card uk-margin-large-top uk-margin-large-bottom">
+                    <h3>Partilhe a sua aventura gastronómica</h3>
+                    <form id="commentFormCalulu" class="uk-form-stacked">
+                        <div class="uk-margin">
+                            <label class="uk-form-label">Nome</label>
+                            <div class="uk-form-controls">
+                                <input class="uk-input glass-input" id="nameCalulu" type="text" placeholder="Seu nome..." required>
+                            </div>
+                        </div>
+                        <div class="uk-margin">
+                            <label class="uk-form-label">Comentário</label>
+                            <div class="uk-form-controls">
+                                <textarea class="uk-textarea glass-input" id="commentCalulu" rows="3" placeholder="Qual foi a sua experiência com o calulu? Já provou ou gostava de provar?" required></textarea>
+                            </div>
+                        </div>
+                        <button class="btn-glass" type="submit">Enviar</button>
+                    </form>
+                    <div class="uk-margin-top" id="commentListCalulu"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER IGUAL ÀS OUTRAS PÁGINAS -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                         <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>STP Gastronomia</span>
+                    </div>
+                    <p>Um projeto educativo dedicado a promover o conhecimento sobre São Tomé e Príncipe, suas riquezas culturais, históricas e naturais.</p>
+                    <div class="national-date">
+                        <h4><span style="color: #ffde21;">Terra da Diversidade</span></h4>
+                        <p>Celebrando as belezas do arquipélago</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html">Gastronomia</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                     <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i> tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 STP Gastronomia - São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHATBOT HTML - Especialista em Calulu -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-bowl-food"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-utensils"></i> Guia do Calulu 🍲</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">🍲 Olá! Sou o especialista em CALULU, o prato nacional de São Tomé e Príncipe! 🍛 Posso responder tudo sobre: receita tradicional, "o preto" (versão de carne), história, variantes, momentos de servir, curiosidades, ingredientes e muito mais! Pergunte à vontade! 🇸🇹</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: Como se faz o calulu?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE RESPOSTAS DO CHATBOT - ESPECIALISTA EM CALULU =====
+        const botResponses = {
+            default: "🍲 Sou especialista em CALULU, o prato nacional de São Tomé e Príncipe! 🇸🇹 Pergunte-me sobre: receita tradicional, 'o preto' (versão de carne), história, variantes, ocasiões especiais, curiosidades, ingredientes (dendê, peixe seco, folhas de quiabeiro), acompanhamentos e muito mais!",
+            
+            saudacao: "🍲 Olá! Bem-vindo ao mundo do CALULU! 🍛 Sou o seu guia sobre este prato icónico de São Tomé e Príncipe. Pergunte-me sobre a receita, a versão 'o preto', a história, as curiosidades ou como preparar em casa!",
+            
+            oQueE: "🍲 O CALULU é o prato mais emblemático de São Tomé e Príncipe! É um guisado espesso e aromático feito com folhas de quiabeiro (ou inhame), peixe seco (bacalhau ou peixe fumado), camarão seco, azeite de dendê e uma mistura rica de condimentos. É um prato de origem africana, com influências das roças. Cada família tem a sua versão própria, transmitida de geração em geração!",
+            
+            preto: "🍛 'O PRETO' é a versão mais festiva do calulu, feita com CARNE escura (frango e porco) em vez de peixe! É reservado para ocasiões especiais: 🎂 Casamentos 👶 Batizados 🎄 Natal e Ano Novo 🇸🇹 Dia da Independência (12 de Julho) 👪 Reuniões de família ⚰️ Velórios (tradição do luto). É considerado o calulu de celebração, símbolo de abundância e partilha!",
+            
+            receita: "📝 RECEITA TRADICIONAL DO CALULU (6 pessoas):\n\nINGREDIENTES PRINCIPAIS:\n• 500g peixe seco (demolhar 12h)\n• 600g folhas de quiabeiro\n• 200g quiabo\n• 150ml azeite de dendê\n• Cebola, alho, tomate, malagueta\n• Coentros e louro\n\nPREPARAÇÃO:\n1️⃣ Cozer o peixe seco e lascar\n2️⃣ Escaldar as folhas e picar\n3️⃣ Refogar cebola, alho, tomate no dendê\n4️⃣ Adicionar folhas e quiabo, cozinhar 20min\n5️⃣ Juntar o peixe e cozinhar +15min\n6️⃣ Servir com arroz branco e banana frita! 🍌",
+            
+            receitaCarne: "🍛 RECEITA DO 'O PRETO' (Calulu de Carne):\n\nINGREDIENTES (substituir peixe por):\n• 500g de frango (pedaços)\n• 300g de carne de porco\n\nPREPARAÇÃO:\n1️⃣ Temperar as carnes com alho, sal e limão\n2️⃣ Dourar as carnes no azeite de dendê\n3️⃣ Reservar as carnes\n4️⃣ Refogar cebola, alho, tomate, malagueta\n5️⃣ Adicionar folhas escaldadas e quiabo\n6️⃣ Juntar as carnes de volta\n7️⃣ Cozinhar 30-40 minutos até apurar\n8️⃣ Servir com arroz branco e banana frita!\n\n🎉 Esta é a versão festiva para ocasiões especiais!",
+            
+            ingredientes: "🥘 INGREDIENTES ESSENCIAIS DO CALULU:\n\n🥩 PROTEÍNAS:\n• Peixe seco (bacalhau ou garoupa fumada)\n• Camarão seco\n• Caranguejo seco (opcional)\n• Para 'o preto': frango e carne de porco\n\n🌿 FOLHAS E VEGETAIS:\n• Folhas de quiabeiro (ou inhame)\n• Quiabo\n• Tomate, cebola, alho, malagueta\n\n🫒 TEMPEROS E GORDURAS:\n• AZEITE DE DENDÊ (insubstituível!)\n• Sal, coentros, louro\n\nO dendê é o segredo — sem ele, não é calulu!",
+            
+            dendê: "🫒 O AZEITE DE DENDÊ é o ingrediente MAIS IMPORTANTE do calulu! 🌴 Características:\n\n• Dá a cor alaranjada-dourada característica\n• Sabor profundo e característico\n• Rico em vitamina E e carotenoides\n• É INSUBSTITUÍVEL — tentar fazer calulu com outro óleo resulta num prato completamente diferente!\n• O dendê é de origem africana e está presente em muitas cozinhas da África Ocidental\n\n⚠️ Dica: Use com moderação, o sabor é intenso!",
+            
+            acompanhamentos: "🍚 ACOMPANHAMENTOS TRADICIONAIS:\n\n• ARROZ BRANCO soltinho (o mais comum)\n• BANANA DA TERRA FRITA (fatias douradas)\n• FUNGE (papa de mandioca ou milho)\n• PIRÃO (papa de mandioca)\n\nO arroz branco é o acompanhamento mais popular porque ajuda a equilibrar o sabor intenso do guisado e do dendê! 🍌 A banana frita dá um toque adocicado que contrasta perfeitamente!",
+            
+            historia: "📜 HISTÓRIA DO CALULU:\n\n• Séc. XV-XVI: Raízes Africanas — os primeiros africanos trouxeram o hábito de cozinhar folhas com dendê e peixe seco\n\n• Séc. XVIII-XIX: Nas Roças — tornou-se o prato central nas roças de cacau, preparado em grandes panelas para alimentar os trabalhadores\n\n• Séc. XX: Prato de Festa — com a urbanização, 'o preto' (versão de carne) passou a ser reservado para casamentos, batizados e festas nacionais\n\n• Hoje: Património Gastronómico — reconhecido internacionalmente como o prato nacional de São Tomé e Príncipe! 🇸🇹",
+            
+            variantes: "🌍 VARIANTES DO CALULU:\n\n• CALULU DE PEIXE (tradicional, dia a dia)\n• 'O PRETO' (com carne — frango e porco, festivo)\n• CALULU DE CAMARÃO (mais requintado)\n• CALULU VEGETARIANO (só folhas e vegetais)\n\nPor ILHA:\n• São Tomé: mais espesso, com mais quiabo\n• Príncipe: mais picante, mais ervas aromáticas\n\nCada família tem a sua receita secreta, passada de mãe para filha!",
+            
+            curiosidades: "🎯 CURIOSIDADES DO CALULU:\n\n• É considerado o 'prato nacional não oficial' de São Tomé e Príncipe\n• Tradicionalmente cozinhado em PANELA DE BARRO sobre lume a lenha\n• Fica AINDA MELHOR no dia seguinte (os sabores apuram!)\n• O dendê é tão importante que é chamado de 'alma do calulu'\n• Nas grandes ocasiões, é preparado por várias mulheres em conjunto\n• A receita é transmitida ORALMENTE, sem medidas exatas — 'a olho'\n• Na diáspora santomense, o calulu mantém as famílias ligadas às suas raízes",
+            
+            momentos: "🎊 MOMENTOS PARA SERVIR 'O PRETO':\n\nO calulu de carne é reservado para ocasiões especiais:\n\n💒 CASAMENTOS — prato principal da festa\n👶 BATIZADOS — boas-vindas à vida\n🇸🇹 12 DE JULHO — Dia da Independência\n🎄 NATAL E ANO NOVO — celebrações de fim de ano\n👪 REUNIÕES DE FAMÍLIA — aos domingos\n⚰️ VELÓRIOS E 7º DIA — tradição do luto (alimenta quem vem prestar respeito)\n\nÉ um símbolo de ABUNDÂNCIA, PARTILHA e COMUNHÃO!",
+            
+            diferenca: "🔍 DIFERENÇA ENTRE CALULU DE PEIXE E 'O PRETO':\n\n🐟 CALULU DE PEIXE:\n• Usa peixe seco (bacalhau/garoupa fumada)\n• Mais comum no dia a dia\n• Preparação mais rápida\n• Sabor mais suave\n\n🍖 'O PRETO' (Calulu de Carne):\n• Usa frango e carne de porco\n• Versão FESTIVA (casamentos, batizados, Natal)\n• Cozedura mais longa\n• Sabor mais intenso e encorpado\n• Considerado mais especial e cerimonial\n\nAmbos são deliciosos, mas 'o preto' é para celebrar! 🎉",
+            
+            dicas: "💡 DICAS PARA O CALULU PERFEITO:\n\n1️⃣ Demolhe o peixe seco por 12h (trocando água) para tirar o excesso de sal\n2️⃣ NÃO PULE O DENDÊ — é insubstituível!\n3️⃣ As folhas devem ser escaldadas antes para tirar o amargo\n4️⃣ Cozinhe em LUME BRANDO para os sabores apurarem\n5️⃣ Deixe descansar — fica melhor no dia seguinte\n6️⃣ Sirva com arroz branco soltinho e banana frita\n7️⃣ Para 'o preto', doure bem as carnes antes de adicionar as folhas\n\n⚠️ Atenção: O dendê mancha, use avental!",
+            
+            origemNome: "📖 ORIGEM DO NOME 'CALULU':\n\nO nome 'Calulu' tem origem nas línguas bantu da África Central. Em algumas línguas, palavras semelhantes significam 'guisado' ou 'mistura cozinhada'.\n\nA palavra chegou a São Tomé através dos africanos escravizados trazidos para as roças. Com o tempo, 'calulu' tornou-se o nome genérico para este tipo de guisado de folhas com dendê.\n\nHoje é um termo exclusivo da culinária santomense, reconhecido internacionalmente! 🌍",
+            
+            nutrientes: "🥗 BENEFÍCIOS NUTRICIONAIS:\n\n• Folhas de quiabeiro: ricas em FERRO, CÁLCIO e VITAMINAS A, C, K\n• Dendê: fonte de VITAMINA E e CAROTENOIDES (antioxidantes)\n• Peixe seco: proteína de alta qualidade\n• Quiabo: fibras que ajudam a digestão\n\nÉ um prato COMPLETO e NUTRITIVO, que sustentou gerações de trabalhadores das roças!\n\n⚠️ Consumir dendê com moderação por ser calórico.",
+            
+            obrigado: "De nada! 🌟 Foi um prazer falar sobre o CALULU, o coração da cozinha de São Tomé e Príncipe! Volte sempre para aprender mais sobre esta iguaria incrível! 🍲🇸🇹"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // O que é o Calulu
+            if (q.includes("o que é") || (q.includes("calulu") && (q.includes("o que") || q.includes("é")))) {
+                return botResponses.oQueE;
+            }
+            
+            // O Preto (versão de carne)
+            if (q.includes("preto") || (q.includes("carne") && q.includes("calulu")) || q.includes("versão de carne")) {
+                if (q.includes("receita")) return botResponses.receitaCarne;
+                return botResponses.preto;
+            }
+            
+            // Receita do calulu de peixe
+            if ((q.includes("receita") || q.includes("como fazer") || q.includes("preparar") || q.includes("cozinhar")) && !q.includes("carne")) {
+                return botResponses.receita;
+            }
+            
+            // Receita do Preto
+            if (q.includes("receita") && (q.includes("preto") || q.includes("carne"))) {
+                return botResponses.receitaCarne;
+            }
+            
+            // Ingredientes
+            if (q.includes("ingrediente")) {
+                return botResponses.ingredientes;
+            }
+            
+            // Dendê / óleo de palma
+            if (q.includes("dendê") || q.includes("óleo de palma") || q.includes("azeite de dendê")) {
+                return botResponses.dendê;
+            }
+            
+            // Acompanhamentos
+            if (q.includes("acompanhamento") || q.includes("servir com") || q.includes("arroz")) {
+                return botResponses.acompanhamentos;
+            }
+            
+            // História
+            if (q.includes("história") || q.includes("origem") || q.includes("século") || q.includes("roças")) {
+                return botResponses.historia;
+            }
+            
+            // Variantes
+            if (q.includes("variante") || q.includes("versão") || q.includes("tipo de calulu")) {
+                return botResponses.variantes;
+            }
+            
+            // Curiosidades
+            if (q.includes("curiosidade") || q.includes("facto") || q.includes("interessante")) {
+                return botResponses.curiosidades;
+            }
+            
+            // Momentos / ocasiões
+            if (q.includes("momento") || q.includes("ocasião") || q.includes("quando se faz") || q.includes("casamento") || q.includes("batizado") || q.includes("natal") || q.includes("festa")) {
+                return botResponses.momentos;
+            }
+            
+            // Diferença entre peixe e carne
+            if (q.includes("diferença") || (q.includes("peixe") && q.includes("carne"))) {
+                return botResponses.diferenca;
+            }
+            
+            // Dicas
+            if (q.includes("dica") || q.includes("segredo") || q.includes("perfeito")) {
+                return botResponses.dicas;
+            }
+            
+            // Origem do nome
+            if (q.includes("nome") || q.includes("significado") || q.includes("palavra")) {
+                return botResponses.origemNome;
+            }
+            
+            // Nutrientes / benefícios
+            if (q.includes("nutriente") || q.includes("benefício") || q.includes("saudável") || q.includes("vitamina")) {
+                return botResponses.nutrientes;
+            }
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+                return botResponses.obrigado;
+            }
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Inicializar AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Animação dos números (estatísticas)
+        const animateNumber = (el, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const update = () => {
+                if (current < target) {
+                    current += increment;
+                    el.innerText = Math.ceil(current);
+                    requestAnimationFrame(update);
+                } else {
+                    el.innerText = target;
+                }
+            };
+            update();
+        };
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateNumber(document.getElementById('stat1'), 7);
+                        animateNumber(document.getElementById('stat2'), 90);
+                        animateNumber(document.getElementById('stat3'), 200);
+                        animateNumber(document.getElementById('stat4'), 1);
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            statsObserver.observe(statsSection);
+        }
+
+        // Fade-in dos elementos
+        const fadeElements = document.querySelectorAll('.glass-card, .benefit-card, .momento-card, .passo, .timeline-item, .gallery-item');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // ===== SISTEMA DE COMENTÁRIOS CORRIGIDO - ÚLTIMOS 5 COMENTÁRIOS =====
+        // Array para armazenar todos os comentários (ilimitado)
+        let allComments = [];
+
+        // Carregar comentários do localStorage ao iniciar
+        function loadComments() {
+            const savedComments = localStorage.getItem('caluluComments');
+            if (savedComments) {
+                allComments = JSON.parse(savedComments);
+                displayLast5Comments();
+            }
+        }
+
+        // Guardar comentários no localStorage
+        function saveComments() {
+            localStorage.setItem('caluluComments', JSON.stringify(allComments));
+        }
+
+        // Função para escapar HTML (evitar injeção de código)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Exibir apenas os últimos 5 comentários mais recentes
+        function displayLast5Comments() {
+            const commentList = document.getElementById('commentListCalulu');
+            commentList.innerHTML = '';
+            
+            // Pegar os últimos 5 comentários (os mais recentes)
+            const last5Comments = allComments.slice(-5);
+            
+            // Exibir do mais recente para o mais antigo
+            last5Comments.reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.classList.add('comment-item');
+                commentDiv.style.background = 'rgba(139, 90, 43, 0.1)';
+                commentDiv.style.border = '1px solid rgba(139, 90, 43, 0.3)';
+                commentDiv.style.borderRadius = '8px';
+                commentDiv.style.padding = '15px';
+                commentDiv.style.marginBottom = '10px';
+                
+                commentDiv.innerHTML = `
+                    <strong style="color: #228B22;">${escapeHtml(comment.name)}:</strong> 
+                    <span style="color: #333;">${escapeHtml(comment.comment)}</span>
+                    <div style="font-size:0.8rem; color:#888; margin-top:5px;">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentDiv);
+            });
+            
+            // Mostrar contador de comentários totais
+            const totalComments = allComments.length;
+            if (totalComments > 5) {
+                const infoDiv = document.createElement('div');
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.padding = '10px';
+                infoDiv.style.fontSize = '0.85rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.borderTop = '1px dashed rgba(139, 90, 43, 0.3)';
+                infoDiv.innerHTML = `<i class="fas fa-comments"></i> Total de ${totalComments} comentários | Exibindo os 5 mais recentes`;
+                commentList.appendChild(infoDiv);
+            }
+        }
+
+        // Submeter novo comentário
+        const commentForm = document.getElementById('commentFormCalulu');
+        if (commentForm) {
+            commentForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('nameCalulu').value.trim();
+                const comment = document.getElementById('commentCalulu').value.trim();
+
+                if (name === "" || comment === "") {
+                    alert("Por favor, preencha o nome e o comentário.");
+                    return;
+                }
+
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-PT');
+                const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                // Adicionar ao array (ilimitado)
+                allComments.push({
+                    name: name,
+                    comment: comment,
+                    date: `${dateStr} às ${timeStr}`
+                });
+                
+                // Guardar no localStorage
+                saveComments();
+                
+                // Atualizar exibição (apenas últimos 5)
+                displayLast5Comments();
+
+                // Limpar formulário
+                document.getElementById('nameCalulu').value = '';
+                document.getElementById('commentCalulu').value = '';
+            });
+        }
+
+        // Carregar comentários ao iniciar a página
+        loadComments();
+    </script>
+</body>
+</html>

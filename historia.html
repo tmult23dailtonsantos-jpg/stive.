@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Tomé - História</title>
+    <!-- Google Fonts - MESMAS DAS OUTRAS PÁGINAS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <!-- Font Awesome (para ícones do footer) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    
+    <style>
+        /* APLICAR AS MESMAS FONTES DAS OUTRAS PÁGINAS */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333333;
+        }
+        
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .glass-card h3,
+        .uk-navbar-nav > li > a,
+        footer p,
+        .uk-heading-line span {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 600 !important;
+        }
+        
+        /* TÍTULOS DOS CARDS EM PRETO (igual às outras páginas) */
+        .glass-card h3 {
+            color: #000000 !important;
+        }
+        
+        /* TEXTOS COMUNS E SUBTÍTULOS */
+        .hero-subtitle,
+        .glass-card p,
+        .btn-glass,
+        footer .uk-text-small,
+        .uk-text-large,
+        .uk-form-label,
+        .uk-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        
+        /* COR DO TEXTO DO SUBTÍTULO */
+        .uk-text-large {
+            color: #040404d0 !important;
+            font-family: 'Poppins', sans-serif !important;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5) !important;
+        }
+
+        /* COR DOS TÍTULOS PRINCIPAIS */
+        .hero-title,
+        .uk-heading-line span {
+            color: #2E6F40 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.311) !important;
+        }
+        
+        /* NAVEGAÇÃO E BOTÕES */
+        .uk-navbar-nav > li > a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .btn-glass {
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+            background: linear-gradient(to right,#ffde21, #880808);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+            background: linear-gradient(to right, #880808, #ffde21);
+        }
+        
+        /* CORES ESPECÍFICAS PARA TEXTOS */
+        .uk-text-center.uk-text-large {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .uk-form-label {
+            color: rgba(0, 0, 0, 0.8) !important;
+        }
+        
+        /* Glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            height: 100%;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color:  #880808 !important;
+            color: #333 !important;
+        }
+
+        .uk-navbar-sticky {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            padding: 8px 0 !important;
+            transition: color 0.3s ease, transform 0.2s ease !important;
+            position: relative;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .nav-link:hover {
+            color: #880808 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right,#f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.uk-active {
+            color:  #880808 !important;
+            font-weight: 700;
+        }
+
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL */
+        :root {
+            --amarelo-stp: #ffde21;
+            --vermelho-stp: #880808;
+            --azul-oceano: #1E90FF;
+            --azul-escuro: #2E6F40;
+            --branco: #FFFFFF;
+            --preto: #121212;
+            --cinza-claro: #F5F5F5;
+            --cinza-medio: #D3D3D3;
+        }
+
+        footer {
+            background-color: var(--azul-escuro) !important;
+            color: var(--branco) !important;
+            padding: 70px 0 30px !important;
+            border-top: 5px solid var(--verde-stp) !important;
+            margin-top: 60px !important;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--amarelo-stp) !important;
+            margin-bottom: 30px !important;
+            font-size: 1.8rem !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            color: var(--amarelo-stp);
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 2rem;
+            color: var(--amarelo-stp);
+            font-weight: 800;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--amarelo-stp);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--amarelo-stp);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--amarelo-stp);
+            color: var(--azul-escuro);
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--branco) !important;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-stp) !important;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--amarelo-stp);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            color: var(--amarelo-stp) !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif !important;
+            color: var(--amarelo-stp) !important;
+        }
+
+        .national-date h4 {
+            color: var(--amarelo-stp) !important;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .national-date p {
+            color: var(--branco) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Ajustes para garantir consistência */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            flex: 1;
+            margin-top: 80px;
+        }
+
+        /* NOVO ESTILO: Logo à esquerda, menu à direita - IGUAL AOS OUTROS */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 98%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li {
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .uk-navbar-nav li a:hover {
+            color: #880808 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado para os links do uk-navbar-nav */
+        .uk-navbar-nav li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right,#f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .uk-navbar-nav li a:hover::after {
+            width: 100%;
+        }
+
+        .uk-navbar-nav li a.uk-active {
+            color: #880808 !important;
+            font-weight: 700;
+        }
+
+        /* Remover estilos anteriores do navbar-center */
+        .uk-navbar-center {
+            display: none;
+        }
+
+        /* Ajuste para o sticky funcionar corretamente */
+        .uk-navbar-container {
+            width: 100%;
+        }
+
+        /* Hero title */
+        .hero-title {
+            color: #ffde21 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.311) !important;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #040404d0 !important;
+        }
+
+        /* Estilo para a timeline */
+        .uk-heading-medium {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 700 !important;
+            font-size: 2.5rem !important;
+            color: #880808 !important;
+            margin-right: 20px;
+        }
+
+        /* Ajuste para os cards da timeline */
+        .glass-card .uk-grid-small {
+            margin-bottom: 15px;
+        }
+
+        /* POSIÇÕES ORIGINAIS DOS BOTÕES */
+        .glass-card .btn-glass {
+            margin-top: 20px;
+            float: none;
+            clear: both;
+            display: inline-block;
+        }
+
+        /* Garantir que cada card mantenha seu botão na posição original */
+        .glass-card {
+            position: relative;
+        }
+
+        .uk-timeline {
+            margin-top: 30px;
+        }
+
+        .uk-margin-bottom {
+            margin-bottom: 30px !important;
+        }
+
+        /* ESTILO PARA OS COMENTÁRIOS */
+        .comment-item {
+            background: rgba(34, 139, 34, 0.1);
+            border: 1px solid rgba(34, 139, 34, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item strong {
+            color: #228B22;
+            font-weight: 600;
+        }
+
+        .comment-item span {
+            color: #333;
+        }
+
+        /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #ffde21, #f0c000);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .uk-navbar-nav {
+                gap: 10px;
+            }
+            
+            .uk-navbar-nav li a {
+                font-size: 0.9rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation - LOGO À ESQUERDA, MENU À DIREITA (IGUAL AOS OUTROS) -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <!-- Logo à esquerda -->
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            
+            <!-- Menu à direita -->
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="turismo.html" class="nav-link">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html" class="nav-link">Cultura</a></li>
+                    <li><a href="gastronomia.html" class="nav-link">Gastronomia</a></li>
+                    <li><a href="historia.html" class="nav-link uk-active">História</a></li>
+                    <li><a href="mapa_sao_tome.html" class="nav-link">Mapa</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+                    <li><a href="Quiz.html" class="nav-link">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <div class="uk-container uk-margin-large-top">
+            <h1 class="hero-title uk-text-center">Nossa História</h1>
+            <p class="hero-subtitle uk-text-center uk-text-large uk-margin-bottom">
+                Das Descobertas à Independência: A Jornada de um Povo.
+            </p>
+
+            <div class="uk-timeline uk-margin-large-top">
+
+                <!-- 1470 -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-left">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">1470</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>A Descoberta</h3>
+                            <p>Os navegadores portugueses João de Santarém e Pêro Escobar descobriram as ilhas, até então
+                                desabitadas, em busca de novas rotas comerciais. A posição estratégica no Golfo da Guiné
+                                tornou o arquipélago um ponto crucial para o abastecimento de navios.</p>
+                            <a href="descoberta.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/turismo1.jpeg" class="uk-border-rounded" alt="Navegadores portugueses">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cana de Açúcar -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-right">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/cana de açucar.jpg" class="uk-border-rounded" alt="Cana de açúcar">
+                        </div>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">SÉC.XVI</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>Cana de Açúcar</h3>
+                            <p>São Tomé foi um centro de experimentação colonial, com a cana-de-açúcar a desempenhar um papel crucial desde o início da colonização portuguesa.</p>
+                            <a href="canadeaçucar.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rei Amador -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-left">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">SÉC.XVI</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>Rei Amador</h3>
+                            <p>O Rei Amador é uma figura histórica central de São Tomé e Príncipe, reconhecido como herói nacional por ter liderado uma das maiores revoltas de escravizados contra o domínio colonial português.</p>
+                            <a href="reiamador.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/ChatGPT Image 3_02_2026, 12_37_24.png" class="uk-border-rounded" alt="Rei Amador">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ciclos Economicos -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-right">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/roca.webp" class="uk-border-rounded" alt="Roça de cacau">
+                        </div>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">SÉC.XX</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>Os Reis do Cacau e do Café</h3>
+                            <p>No início do século XX, São Tomé era o maior produtor mundial de cacau. Esta riqueza foi construída sobre o sistema das "Roças", marcando profundamente a demografia e cultura da ilha.</p>
+                            <a href="cacauXV.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Massacre de Batepá -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-left">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">1953</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>O Massacre de Batepá</h3>
+                            <p>A 3 de Fevereiro de 1953, ocorreu um levantamento trágico que resultou na morte de centenas de nativos. Este evento acendeu a chama do nacionalismo e é hoje recordado como o Dia dos Mártires da Liberdade.</p>
+                            <a href="masacre.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/batepa.jpg" class="uk-border-rounded" alt="Massacre de Batepá">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Independência -->
+                <div class="glass-card uk-margin-bottom" uk-scrollspy="cls: uk-animation-slide-right">
+                    <div class="uk-grid-small uk-flex-middle" uk-grid>
+                        <div class="uk-width-1-3@m">
+                            <img src="img/bandeira.avif" class="uk-border-rounded" alt="Bandeira de São Tomé e Príncipe">
+                        </div>
+                        <div class="uk-width-auto">
+                            <div class="uk-heading-medium">1975</div>
+                        </div>
+                        <div class="uk-width-expand">
+                            <h3>Independência e Democracia</h3>
+                            <p>A 12 de Julho de 1975, sob a liderança do MLSTP, São Tomé e Príncipe tornou-se independente. Hoje é um exemplo de paz e estabilidade política em África.</p>
+                            <a href="indempendencia.html" class="btn-glass">Saber mais...</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Comments Section -->
+            <div class="glass-card uk-margin-large-top uk-margin-large-bottom">
+                <h3>Partilhe a sua opinião</h3>
+                <form id="commentFormH" class="uk-form-stacked">
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Nome</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input glass-input" id="nameH" type="text" placeholder="Seu nome..." required>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Comentário</label>
+                        <div class="uk-form-controls">
+                            <textarea class="uk-textarea glass-input" id="commentH" rows="3"
+                                placeholder="O que achou da história de São Tomé e Príncipe?" required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-glass" type="submit">Enviar</button>
+                </form>
+                <div class="uk-margin-top" id="commentListH"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>STP História</span>
+                    </div>
+                    <p>Um projeto educativo dedicado a promover o conhecimento sobre São Tomé e Príncipe, suas riquezas culturais, históricas e naturais.</p>
+                    <div class="national-date">
+                        <h4>"Terra da Diversidade"</h4>
+                        <p>Celebrando as belezas do arquipélago</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html">Gastronomia</a></li>
+                        <li><a href="historia.html" class="uk-active">História</a></li>
+                        <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i>tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="mailto:932542511"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 STP História - São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHATBOT HTML - Especialista em História de São Tomé e Príncipe -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-landmark"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-history"></i> Historiador STP 📜</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">📜 Olá! Sou o Historiador de São Tomé e Príncipe! 🇸🇹 Conheço TODOS os factos históricos desde 1470 até aos dias de hoje. Pergunte-me sobre: Descoberta das ilhas (1470), Cana-de-açúcar (séc. XVI), Rei Amador (revolta de escravizados), Ciclo do cacau (séc. XX), Massacre de Batepá (1953), Independência (1975) e muito mais! 🏛️</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: O que aconteceu em 1953?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE RESPOSTAS DO CHATBOT - ESPECIALISTA EM HISTÓRIA DE SÃO TOMÉ =====
+        const botResponses = {
+            default: "📜 Sou o Historiador de São Tomé e Príncipe! 🇸🇹 Conheço TODOS os factos históricos: Descoberta (1470), Cana-de-açúcar (séc. XVI), Rei Amador, Ciclo do cacau (séc. XX), Massacre de Batepá (1953), Independência (1975) e atualidade. Pergunte-me sobre qualquer período! 🏛️",
+            
+            saudacao: "📜 Olá! Bem-vindo à História de São Tomé e Príncipe! 🇸🇹 Sou o seu guia. Pergunte-me sobre a Descoberta, Cana-de-açúcar, Rei Amador, Ciclo do cacau, Massacre de Batepá, Independência ou factos atuais! 🏛️",
+            
+            descoberta: "🗺️ DESCOBERTA DE SÃO TOMÉ E PRÍNCIPE (1470):\n\n• Data: 21 de dezembro de 1470 (ou 1471)\n• Descobridores: João de Santarém e Pêro Escobar\n• Ilhas desabitadas, cobertas por densa floresta tropical\n• Nome: São Tomé (santo do dia) e Príncipe (homenagem ao herdeiro do trono)\n• Importância estratégica: Ponto de abastecimento para navegação atlântica\n• Primeiro assentamento: 1485 com Álvaro de Caminha\n• Início da colonização portuguesa!",
+            
+            canaAcucar: "🍬 CICLO DA CANA-DE-AÇÚCAR (Século XVI):\n\n• São Tomé foi o PRIMEIRO grande produtor de açúcar do Atlântico!\n• Precedeu o Brasil e o Caribe na produção açucareira\n• Mais de 100 engenhos em operação no século XVI\n• Utilização intensiva de trabalho escravo africano\n• São Tomé chamada de 'Ilha do Açúcar'\n• Declínio no século XVII devido à concorrência do Brasil\n• Base para a economia colonial e sistema das roças",
+            
+            reiAmador: "👑 REI AMADOR - Herói Nacional (Século XVI):\n\n• Líder da maior revolta de escravizados contra o domínio português\n• Data da revolta: 9 de julho de 1595\n• Objetivo: Libertar os escravizados e tomar o poder\n• Chegou a ser proclamado 'Rei de São Tomé'\n• Conquistou a capital por algumas semanas\n• Foi capturado e executado em 1596\n• Hoje é considerado HERÓI NACIONAL e símbolo de resistência\n• O 9 de julho é feriado nacional!",
+            
+            ciclocacau: "🍫 CICLO DO CACAU E CAFÉ (Século XIX-XX):\n\n• Século XIX: Introdução do cacau e café\n• Início do século XX: São Tomé MAIOR PRODUTOR MUNDIAL de cacau!\n• Sistema das 'ROÇAS' (plantations) em toda a ilha\n• Mão-de-obra: Serviçais contratados (angolares, cabo-verdianos)\n• Ouro Preto: cacau de alta qualidade\n• O Escândalo da Cadbury (1905): denúncia de trabalho forçado\n• Declínio gradual, mas cacau ainda importante hoje",
+            
+            batepa: "⚰️ MASSACRE DE BATEÁ (3 de Fevereiro de 1953):\n\n• O massacre mais trágico da história de São Tomé e Príncipe\n• Contexto: Conflito entre colonos portugueses e nativos forros\n• Causas: Tentativa de recrutamento forçado de mão-de-obra\n• Centenas de santomenses foram mortos pelas autoridades coloniais\n• Data oficial: 3 de fevereiro de 1953\n• Consequências: Marcou profundamente a consciência nacional\n• Hoje é o 'Dia dos Mártires da Liberdade' (feriado nacional)\n• Acendeu a chama do movimento de independência!",
+            
+            independencia: "🇸🇹 INDEPENDÊNCIA DE SÃO TOMÉ E PRÍNCIPE (12 de Julho de 1975):\n\n• Liderança: MLSTP (Movimento de Libertação de São Tomé e Príncipe)\n• Primeiro Presidente: Manuel Pinto da Costa\n• Fim de 500 anos de domínio português\n• Tornou-se o segundo país lusófono a tornar-se independente\n• Hoje é exemplo de paz e estabilidade política em África\n• A data é o maior feriado nacional!\n• Celebrações: Desfiles, música, dança e eventos culturais",
+            
+            escandaloCadbury: "⚠️ ESCÂNDALO DA CADBURY (1905):\n\n• A Cadbury, gigante britânica do chocolate, foi acusada de usar cacau produzido com trabalho forçado\n• Relatórios de missionários denunciaram condições desumanas nas roças\n• A imprensa britânica fez campanha contra o 'cacau escravo'\n• Consequências: Queda de 30% nas exportações\n• Boicotes internacionais à produção santomense\n• Este escândalo manchou a reputação do cacau santomense por décadas",
+            
+            rocas: "🏚️ ROÇAS HISTÓRICAS DE SÃO TOMÉ:\n\n• Roça Diogo Vaz: hoje produz chocolate premiado\n• Roça Monte Café: centro do café arábica\n• Roça Agostinho Neto (antiga Roça Rio do Ouro): maior roça da ilha\n• Roça São João dos Angolares: turismo rural e gastronomia\n• Roça Bombaim: ecoturismo na floresta\n• Muitas roças foram abandonadas, mas algumas foram recuperadas\n• Hoje oferecem visitas guiadas, degustações e hospedagem",
+            
+            trabalhoForcado: "⚠️ TRABALHO FORÇADO NAS ROÇAS:\n\n• O sistema de 'contratos' disfarçava trabalho forçado (servidão)\n• Trabalhadores vindos de Angola, Cabo Verde e Moçambique\n• Condições desumanas, baixos salários, castigos físicos\n• O Escândalo Cadbury (1905) expôs estas práticas\n• A abolição oficial do trabalho forçado ocorreu apenas em 1961\n• Este é um capítulo importante para entender a história completa",
+            
+            atualidade: "🌍 SÃO TOMÉ E PRÍNCIPE ATUALMENTE:\n\n• Democracia estável desde 1991\n• Economia baseada em agricultura (cacau, café, coco) e turismo\n• Língua oficial: Português (crioulo Forro é amplamente falado)\n• Moeda: Dobra (STD)\n• População: ~220.000 habitantes\n• País membro da CPLP, ONU, União Africana\n• Conhecido como as 'Ilhas do Chocolate'\n• Destino turístico em crescimento!",
+            
+            curiosidades: "🎯 CURIOSIDADES HISTÓRICAS:\n\n• São Tomé já foi o MAIOR produtor mundial de cacau (1900)\n• O escândalo Cadbury foi investigado pelo Parlamento Britânico\n• O Rei Amador é herói nacional, com estátua na capital\n• A independência foi conquistada pacificamente em 1975\n• O Massacre de Batepá é lembrado todos os anos a 3 de fevereiro\n• As roças são património histórico e cultural\n• O café de São Tomé é parente do famoso Blue Mountain jamaicano",
+            
+            obrigado: "De nada! 🌟 Foi um prazer partilhar a História de São Tomé e Príncipe consigo! Volte sempre para aprender mais sobre esta fascinante jornada de mais de 550 anos! 🇸🇹📜🏛️"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // Descoberta / 1470
+            if (q.includes("descoberta") || q.includes("1470") || (q.includes("joão") && q.includes("santarém"))) {
+                return botResponses.descoberta;
+            }
+            
+            // Cana-de-açúcar
+            if (q.includes("cana") || q.includes("açúcar") || q.includes("acucar") || (q.includes("século") && q.includes("xvi"))) {
+                return botResponses.canaAcucar;
+            }
+            
+            // Rei Amador
+            if (q.includes("rei amador") || q.includes("amador") || q.includes("revolta") || q.includes("escrav")) {
+                return botResponses.reiAmador;
+            }
+            
+            // Ciclo do cacau / café
+            if ((q.includes("cacau") || q.includes("café") || q.includes("cafe")) && (q.includes("ciclo") || q.includes("século") || q.includes("roças"))) {
+                return botResponses.ciclocacau;
+            }
+            
+            // Massacre de Batepá / 1953
+            if (q.includes("batepá") || q.includes("batepa") || q.includes("1953") || q.includes("3 de fevereiro") || q.includes("massacre")) {
+                return botResponses.batepa;
+            }
+            
+            // Independência / 1975
+            if (q.includes("independência") || q.includes("independencia") || q.includes("1975") || q.includes("12 de julho") || q.includes("mlstp")) {
+                return botResponses.independencia;
+            }
+            
+            // Escândalo Cadbury
+            if (q.includes("cadbury") || q.includes("escândalo") || (q.includes("1905") && q.includes("cacau"))) {
+                return botResponses.escandaloCadbury;
+            }
+            
+            // Roças
+            if (q.includes("roça") || q.includes("roças")) {
+                return botResponses.rocas;
+            }
+            
+            // Trabalho forçado
+            if (q.includes("trabalho forçado") || q.includes("servidão") || q.includes("escravidão")) {
+                return botResponses.trabalhoForcado;
+            }
+            
+            // Atualidade / hoje
+            if (q.includes("atual") || q.includes("hoje") || q.includes("atualmente") || q.includes("dias de hoje")) {
+                return botResponses.atualidade;
+            }
+            
+            // Curiosidades
+            if (q.includes("curiosidade") || q.includes("facto") || q.includes("interessante")) {
+                return botResponses.curiosidades;
+            }
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+                return botResponses.obrigado;
+            }
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===== SISTEMA DE COMENTÁRIOS CORRIGIDO - ÚLTIMOS 5 COMENTÁRIOS =====
+        // Array para armazenar todos os comentários (ilimitado)
+        let allComments = [];
+
+        // Carregar comentários do localStorage ao iniciar
+        function loadComments() {
+            const savedComments = localStorage.getItem('historiaComments');
+            if (savedComments) {
+                allComments = JSON.parse(savedComments);
+                displayLast5Comments();
+            }
+        }
+
+        // Guardar comentários no localStorage
+        function saveComments() {
+            localStorage.setItem('historiaComments', JSON.stringify(allComments));
+        }
+
+        // Função para escapar HTML (evitar injeção de código)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Exibir apenas os últimos 5 comentários mais recentes
+        function displayLast5Comments() {
+            const commentList = document.getElementById('commentListH');
+            commentList.innerHTML = '';
+            
+            // Pegar os últimos 5 comentários (os mais recentes)
+            const last5Comments = allComments.slice(-5);
+            
+            // Exibir do mais recente para o mais antigo
+            last5Comments.reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.classList.add('comment-item');
+                commentDiv.style.background = 'rgba(34, 139, 34, 0.1)';
+                commentDiv.style.border = '1px solid rgba(34, 139, 34, 0.3)';
+                commentDiv.style.borderRadius = '8px';
+                commentDiv.style.padding = '15px';
+                commentDiv.style.marginBottom = '10px';
+                
+                commentDiv.innerHTML = `
+                    <strong style="color: #228B22;">${escapeHtml(comment.name)}:</strong> 
+                    <span style="color: #333;">${escapeHtml(comment.comment)}</span>
+                    <div style="font-size:0.8rem; color:#888; margin-top:5px;">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentDiv);
+            });
+            
+            // Mostrar contador de comentários totais
+            const totalComments = allComments.length;
+            if (totalComments > 5) {
+                const infoDiv = document.createElement('div');
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.padding = '10px';
+                infoDiv.style.fontSize = '0.85rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.borderTop = '1px dashed rgba(34, 139, 34, 0.3)';
+                infoDiv.innerHTML = `<i class="fas fa-comments"></i> Total de ${totalComments} comentários`;
+                commentList.appendChild(infoDiv);
+            }
+        }
+
+        // Submeter novo comentário
+        document.getElementById('commentFormH').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('nameH').value.trim();
+            const comment = document.getElementById('commentH').value.trim();
+
+            if (name && comment) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-PT');
+                const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                // Adicionar ao array (ilimitado)
+                allComments.push({
+                    name: name,
+                    comment: comment,
+                    date: `${dateStr} às ${timeStr}`
+                });
+                
+                // Guardar no localStorage
+                saveComments();
+                
+                // Atualizar exibição (apenas últimos 5)
+                displayLast5Comments();
+
+                // Limpar formulário
+                document.getElementById('nameH').value = '';
+                document.getElementById('commentH').value = '';
+            } else {
+                alert('Por favor, preencha o nome e o comentário.');
+            }
+        });
+
+        // Carregar comentários ao iniciar a página
+        loadComments();
+
+        // Atualizar ano no copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyright = document.querySelector('.copyright p');
+            if (copyright) {
+                copyright.innerHTML = copyright.innerHTML.replace('2026', year);
+            }
+        });
+    </script>
+</body>
+
+</html>

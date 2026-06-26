@@ -1,0 +1,4053 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Tomé - Mapa Turístico Interativo</title>
+    
+    <!-- Google Fonts - MESMAS DAS OUTRAS PÁGINAS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Font Awesome (para ícones do footer) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- UIkit JS -->
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    
+
+<script src="mapaid.js"></script>
+    
+
+    <style>
+        /* APLICAR AS MESMAS FONTES DAS OUTRAS PÁGINAS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .card h3,
+        .popup-content h3,
+        .district-info h3,
+        footer p,
+        .uk-heading-line span {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 600 !important;
+        }
+        
+        /* CORES DE TÍTULOS DOS CARDS EM PRETO */
+        .card h3,
+        .intro h2,
+        .popup-content h3,
+        .district-info h3,
+        .comment-section h3 {
+            color: #000000 !important;
+        }
+        
+        /* COR DOS TÍTULOS PRINCIPAIS */
+        .hero-title,
+        .uk-heading-line span {
+            color: #2E6F40 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.311) !important;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        main {
+            flex: 1;
+            padding: 30px 0;
+            margin-top: 80px;
+        }
+        
+        /* ===== MENU IGUAL ÀS OUTRAS PÁGINAS (COM NEGRITO) ===== */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li {
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 700 !important; /* NEGRITO IGUAL ÀS OUTRAS PÁGINAS */
+            padding: 8px 0;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Poppins', sans-serif !important;
+            font-size: 1rem;
+        }
+
+        .uk-navbar-nav li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, #f8e89a, #f4d9d9);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .uk-navbar-nav li a:hover {
+            color: #880808;
+        }
+
+        .uk-navbar-nav li a:hover:after {
+            width: 100%;
+        }
+
+        .uk-navbar-nav li a.uk-active {
+            color:#880808;
+            font-weight: 700 !important;
+        }
+
+        .uk-navbar-nav li a.uk-active:after {
+            width: 100%;
+        }
+
+        /* Sticky navigation */
+        .uk-navbar-sticky {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Remover estilos antigos */
+        .nav-links {
+            display: none;
+        }
+        
+        .intro {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .intro h2 {
+            color: #000000;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .intro p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            color: #333;
+        }
+        
+        .map-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .map-wrapper {
+            flex: 2;
+            min-width: 300px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+        
+        .coordinates-display {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-family: monospace;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: #2E6F40;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .control-group label {
+            font-weight: 600;
+            color: #444;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .control-group select {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .control-group select:hover {
+            border-color: #2E6F40;
+            background: white;
+        }
+        
+        /* NOVA SEÇÃO: Informações e Legenda abaixo do mapa */
+        .info-section {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tourism-list-container {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .tourism-list-container h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .tourism-list-container h3 i {
+            color: #2E6F40;
+        }
+        
+        .tourism-list {
+            max-height: 500px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .tourism-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tourism-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: #2E6F40;
+        }
+        
+        .tourism-photos {
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tourism-photos img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .tourism-item:hover .tourism-photos img {
+            transform: scale(1.05);
+        }
+        
+        .tourism-info {
+            padding: 15px;
+        }
+        
+        .tourism-info h4 {
+            color: #000000;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .tourism-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        
+        .tourism-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .photo-count {
+            background: linear-gradient(to right,  #f8e89a, #f4d9d9);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* NOVO ESTILO: Container da legenda com duas colunas */
+        .legend-wrapper {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Container das coordenadas do mouse */
+        .mouse-coordinates-container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+        }
+        
+        .mouse-coordinates-container h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .mouse-coordinates-container h3 i {
+            color: #2E6F40;
+        }
+        
+        .coordinates-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .coordinate-box {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(34, 139, 34, 0.2);
+        }
+        
+        .coordinate-box h4 {
+            color: #2E6F40;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .coordinate-box h4 i {
+            color: #2E6F40;
+        }
+        
+        .coordinate-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 3px solid #2E6F40;
+        }
+        
+        .coordinate-dms {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px dashed rgba(34, 139, 34, 0.3);
+        }
+        
+        /* Container da legenda */
+        .legend-container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            width: 100%;
+        }
+        
+        .legend-container h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .legend-container h3 i {
+            color: #2E6F40;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .legend-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .legend-line {
+            width: 25px;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #2E6F40, #2E6F40 5px, transparent 5px, transparent 10px);
+        }
+        
+        .district-info {
+            display: none;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .district-info.active {
+            display: block;
+        }
+        
+        .district-info h3 {
+            color: #000000;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .district-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .detail-item {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .detail-item span:first-child {
+            font-weight: 600;
+            color: #2E6F40;
+        }
+        
+        /* Estilos para os popups do mapa */
+        .popup-photos {
+            margin-bottom: 15px;
+        }
+        
+        .popup-main-photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .popup-main-photo:hover {
+            opacity: 0.9;
+        }
+        
+        .popup-thumbnails {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        
+        .popup-thumbnail {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .popup-thumbnail:hover,
+        .popup-thumbnail.active {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .popup-content {
+            max-width: 300px;
+        }
+        
+        .popup-content h3 {
+            color: #000000;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .popup-content p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+        
+        .popup-details {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Lightbox para galeria de fotos */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.3s;
+        }
+        
+        .lightbox-close:hover {
+            transform: scale(1.1);
+            color: #ffde21;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+        
+        .lightbox-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox-nav button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* SEÇÃO DE COMENTÁRIOS */
+        .comment-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .comment-section h3 {
+            color: #000000;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+        }
+        
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+            border-radius: 8px !important;
+            padding: 12px 15px !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #2E6F40 !important;
+            box-shadow: 0 0 0 2px rgba(34, 139, 34, 0.1) !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+        
+        .btn-glass {
+            background: linear-gradient(to right, #ffde21, #880808);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+            background: linear-gradient(to right,  #880808, #ffde21);
+        }
+        
+        .comment-list {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .comment-item {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(34, 139, 34, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #2E6F40;
+            transform: translateX(5px);
+        }
+        
+        .comment-item strong {
+            color: #2E6F40;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+        }
+        
+        .comment-item span {
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+            margin-left: 10px;
+        }
+        
+        .comment-date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 8px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .comment-date i {
+            color: #2E6F40;
+            font-size: 0.75rem;
+        }
+        
+        /* FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL */
+        :root {
+            --amarelo-stp: #ffde21;
+            --vermelho-stp: #880808;
+            --azul-oceano: #1E90FF;
+            --azul-escuro: #2E6F40;
+            --branco: #FFFFFF;
+            --preto: #121212;
+            --cinza-claro: #F5F5F5;
+            --cinza-medio: #D3D3D3;
+        }
+
+        footer {
+            background-color: var(--azul-escuro) !important;
+            color: var(--branco) !important;
+            padding: 70px 0 30px !important;
+            border-top: 5px solid var(--verde-stp) !important;
+            margin-top: 60px !important;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--amarelo-stp) !important;
+            margin-bottom: 30px !important;
+            font-size: 1.8rem !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            color: var(--amarelo-stp);
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 2rem;
+            color: var(--amarelo-stp);
+            font-weight: 800;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--amarelo-stp);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--amarelo-stp);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--amarelo-stp);
+            color: var(--azul-escuro);
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--branco) !important;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-stp) !important;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--amarelo-stp);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            color: var(--amarelo-stp) !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif !important;
+            color: var(--amarelo-stp) !important;
+        }
+
+        .national-date h4 {
+            color: var(--amarelo-stp) !important;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .national-date p {
+            color: var(--branco) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Ajustes para o container do footer */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .map-container {
+                flex-direction: column;
+            }
+            
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            #map {
+                height: 450px;
+            }
+            
+            .info-section {
+                flex-direction: column;
+            }
+            
+            .coordinates-grid,
+            .legend {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .uk-navbar-nav {
+                gap: 10px;
+            }
+            
+            .uk-navbar-nav li a {
+                font-size: 0.9rem;
+            }
+            
+            #map {
+                height: 400px;
+            }
+            
+            .coordinates-display {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+            
+            .tourism-photos {
+                height: 120px;
+            }
+            
+            .comment-section {
+                padding: 20px;
+            }
+            
+            .comment-section h3 {
+                font-size: 1.5rem;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+                /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #ffde21, #f0c000);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+        /* ===== ESPAÇAMENTO ENTRE MENU E CONTEÚDO ===== */
+        /* Garantir que o conteúdo não fique escondido atrás do menu fixo */
+
+        /* Opção 1: Margem no main */
+        main {
+            margin-top: 110px !important;
+        }
+
+        /* Opção 2: Padding no primeiro elemento dentro do main */
+        main > :first-child {
+            margin-top: 0;
+            padding-top: 10px;
+        }
+
+        /* Ajuste específico para a página de mapa */
+        .container:first-of-type {
+            margin-top: 20px;
+        }
+
+        /* Para a página inicial (hero-bg) */
+        .hero-bg {
+            margin-top: 20px;
+            min-height: 85vh;
+        }
+
+        /* Ajuste para telas pequenas */
+        @media (max-width: 1100px) {
+            main {
+                margin-top: 130px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin-top: 140px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - LOGO À ESQUERDA, MENU À DIREITA (IGUAL ÀS OUTRAS PÁGINAS) -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <!-- Logo à esquerda -->
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            
+            <!-- Menu à direita -->
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="turismo.html">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                    <li><a href="gastronomia.html">Gastronomia</a></li>
+                    <li><a href="historia.html">História</a></li>
+                    <li><a href="mapa_sao_tome.html" class="uk-active">Mapa</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="Quiz.html">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container">
+        <section class="intro">
+            <h2>Explore São Tomé e Príncipe</h2>
+            <p>Este mapa interativo permite explorar os distritos e os principais pontos turísticos de São Tomé, a maior ilha do arquipélago de São Tomé e Príncipe. Clique nos distritos para obter mais informações ou nos marcadores para conhecer os locais turísticos. Use os filtros para personalizar sua visualização.</p>
+        </section>
+        
+        <div class="map-container">
+            <div class="map-wrapper">
+                <div id="map"></div>
+                <div class="coordinates-display" id="coordinatesDisplay">
+                    Coordenadas: 0.0000, 0.0000
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Controlos do Mapa</h3>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="districtFilter">Filtrar por Distrito:</label>
+                            <select id="districtFilter">
+                                <option value="all">Todos os Distritos</option>
+                                <option value="aguegua">Água Grande</option>
+                                <option value="lemba">Lembá</option>
+                                <option value="lobata">Lobata</option>
+                                <option value="mezochi">Mé-Zóchi</option>
+                                <option value="cantagalo">Cantagalo</option>
+                                <option value="caué">Caué</option>
+                                <option value="pague">Pagué</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="tourismFilter">Filtrar por Tipo de Atração:</label>
+                            <select id="tourismFilter">
+                                <option value="all">Todas as Atrações</option>
+                                <option value="beach">Praias</option>
+                                <option value="nature">Natureza</option>
+                                <option value="culture">Cultura/História</option>
+                                <option value="city">Urbano</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="districtBorders">Mostrar fronteiras:</label>
+                            <select id="districtBorders">
+                                <option value="all">Todas as fronteiras</option>
+                                <option value="selected">Apenas selecionadas</option>
+                                <option value="none">Ocultar fronteiras</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NOVA SEÇÃO: Informações abaixo do mapa -->
+        <div class="info-section">
+            <!-- Lista de Pontos Turísticos -->
+            <div class#="#tourism-list-container">
+                <h3><i class="fas fa-mountain"></i> Pontos Turísticos</h3>
+                <div class="tourism-list" id="tourismList">
+                    <!-- Lista gerada por JavaScript -->
+                </div>
+            </div>
+            
+            <!-- NOVO: Container para coordenadas do mouse e legenda -->
+            <div class="legend-wrapper">
+                <!-- Container das coordenadas do mouse (em cima da legenda) -->
+                <div class="mouse-coordinates-container">
+                    <h3><i class="fas fa-crosshairs"></i> Coordenadas </h3>
+                    <div class="coordinates-grid">
+                        <div class="coordinate-box">
+                            <h4><i class="fas fa-map-pin"></i> Latitude</h4>
+                            <div class="coordinate-value" id="mouseLatitude">0.0000</div>
+                            <div class="coordinate-dms" id="mouseLatitudeDMS">0°0'0"N</div>
+                        </div>
+                        <div class="coordinate-box">
+                            <h4><i class="fas fa-map-pin"></i> Longitude</h4>
+                            <div class="coordinate-value" id="mouseLongitude">0.0000</div>
+                            <div class="coordinate-dms" id="mouseLongitudeDMS">0°0'0"E</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Container da legenda -->
+                <div class="legend-container">
+                    <h3><i class="fas fa-key"></i> Legenda</h3>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-line"></div>
+                            <span>Fronteiras dos distritos</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #ff6b6b;"></div>
+                            <span>Praias</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #4ecdc4;"></div>
+                            <span>Natureza</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #ffd166;"></div>
+                            <span>Cultura/História</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #9d4edd;"></div>
+                            <span>Urbano</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Informações do distrito aparecem aqui quando selecionado -->
+                    <div id="districtInfo" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- SEÇÃO DE COMENTÁRIOS MODIFICADA - últimos 5, guarda ilimitado -->
+        <div class="comment-section">
+            <h3><i class=""></i> Partilhe a sua experiência</h3>
+            <form id="commentForm" class="uk-form-stacked">
+                <div class="uk-margin">
+                    <label class="uk-form-label" style="color:rgba(0, 0, 0, 0.8); font-weight: 600;">Nome</label>
+                    <div class="uk-form-controls">
+                        <input class="uk-input glass-input" id="nameInput" type="text" placeholder="O seu nome..." required>
+                    </div>
+                </div>
+                <div class="uk-margin">
+                    <label class="uk-form-label" style="color:rgba(0, 0, 0, 0.8); font-weight: 600;">Comentário</label>
+                    <div class="uk-form-controls">
+                        <textarea class="uk-textarea glass-input" id="commentInput" rows="4" placeholder="Qual foi o seu lugar favorito? Partilhe dicas com outros viajantes..." required></textarea>
+                    </div>
+                </div>
+                <button class="btn-glass" type="submit">
+                    <i class=""></i> Enviar 
+                </button>
+            </form>
+            <div class="comment-list" id="commentsList"></div>
+        </div>
+    </main>
+    
+    
+    <!-- Lightbox para galeria de fotos -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <div class="lightbox-nav">
+            <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- CHATBOT HTML - Guia do Mapa -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-map-marked-alt"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-map"></i> Guia do Mapa STP 🗺️</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">🗺️ Olá! Sou o Guia do Mapa Interativo de São Tomé e Príncipe! 🇸🇹 Posso ajudar com informações sobre os distritos, pontos turísticos, praias, roças históricas, parques naturais e muito mais. Pergunte sobre qualquer local que vê no mapa ou sobre dicas de navegação! 🏝️</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: Onde fica o Pico Cão Grande?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    
+    <!-- FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>STP Mapa</span>
+                    </div>
+                    <p style="color: white; font-family: 'Poppins', sans-serif;">Um projeto educativo dedicado a promover o conhecimento sobre São Tomé e Príncipe, suas riquezas culturais, históricas e naturais.</p>
+                    <div class="national-date">
+                        <h4 style="color: #FFD700; font-family: 'Playfair Display', serif;">"Terra da Diversidade"</h4>
+                        <p style="color: white; font-family: 'Poppins', sans-serif;">Celebrando as belezas do arquipélago</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html">Gastronomia</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li><a href="mapa_sao_tome.html" class="uk-active">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i>tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="mailto:932542511"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 STP Mapa - São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicialização do mapa
+        const map = L.map('map').setView([0.3302, 6.7333], 10);
+        
+        // Adicionar camada do mapa
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Dados dos distritos com coordenadas mais detalhadas (polígonos aproximados)
+        const districtsData = {
+            "aguegua": {
+                name: "Água Grande",
+                color: "#1e5631",
+                center: [0.34963125611385537, 6.711600004485977],
+                area: "17 km²",
+                population: "77.500 (2021)",
+                capital: "São Tomé",
+                description: "O menor distrito em área, mas o mais populoso, contendo a capital nacional São Tomé.",
+                coordinates: [
+                    [0.38251165212666455, 6.713457305570759],
+                    [0.38265782925627595, 6.713447917839504],
+                    [0.3827275651399969, 6.71349485649455],
+                    [0.38281741713512357, 6.71351631416599],
+                    [0.3830588105553985, 6.713203836816938],
+                    [0.38321839842484434, 6.713146169324391],
+                    [0.3833176379388653, 6.713009376663061],
+                    [0.3833565290983646, 6.71285514964958],
+                    [0.3833632344703174, 6.712537307877754],
+                    [0.38333775405539805, 6.712432701721001],
+                    [0.3831459804026549, 6.712177891866026],
+                    [0.38306551593112975, 6.711927105320546],
+                    [0.38309770171926144, 6.711617310189118],
+                    [0.38306813393635936, 6.711930932689663],
+                    [0.3831324131066572, 6.711733579950662],
+                    [0.383098581964359, 6.711610657383701],
+                    [0.383237289647952, 6.711227229193844],
+                    [0.3832079693259568, 6.710932891670947],
+                    [0.38299370542211, 6.710818990942737],
+                    [0.3829452141174657, 6.710840417811545],
+                    [0.382867402488498, 6.7107389221172],
+                    [0.38285161461943495, 6.710537058447431],
+                    [0.38269373594533046, 6.7105167593066355],
+                    [0.3826565216857186, 6.709844632248664],
+                    [0.38272080086118165, 6.709126200977157],
+                    [0.3826824588970157, 6.708778860144577],
+                    [0.3823700846599247, 6.708032302914815],
+                    [0.3821659700766841, 6.707690600729713],
+                    [0.3817227820498524, 6.707512419380531],
+                    [0.38177691188512974, 6.707197782727067],
+                    [0.38200132516338503, 6.706975619924852],
+                    [0.38226069728645706, 6.707082754268596],
+                    [0.38261366890693643, 6.707013962739113],
+                    [0.38271403463855136, 6.706973364455887],
+                    [0.3829700236254554, 6.706727519324492],
+                    [0.38321248015001286, 6.706407244015643],
+                    [0.3835203435381758, 6.7060023889616085],
+                    [0.3840661526007215, 6.705512954151201],
+                    [0.3842612455030012, 6.705251320786182],
+                    [0.3842364360012454, 6.7048870640042235],
+                    [0.3840593863778495, 6.704444993858382],
+                    [0.38401340710333237, 6.704769838882972],
+                    [0.3843459935836871, 6.703691590811809],
+                    [0.38431917209749156, 6.70324097971155],
+                    [0.3839061212069837, 6.702988852017694],
+                    [0.3837934709485609, 6.702506054408579],
+                    [0.3865411506185517, 6.700691285407171],
+                    [0.38686300838872734, 6.699586215277092],
+                    [0.3887190545023917, 6.698609891198722],
+                    [0.38887998333489854, 6.697129311869298],
+                    [0.38975972756500243, 6.696614327754715],
+                    [0.3904249000125358, 6.695444884578443],
+                    [0.3904463571860322, 6.695101561835388],
+                    [0.3961956875054363, 6.693731602165916],
+                    [0.3965282734584933, 6.6939998230589275],
+                    [0.39717198816838895, 6.693474110108625],
+                    [0.39073618638330115, 6.692240803033262],
+                    [0.3898590386755865, 6.6931147813844705],
+                    [0.38865973838289747, 6.691443377515711],
+                    [0.38466486021030893, 6.690253683587056],
+                    [0.378432616213791, 6.691351780372954],
+                    [0.3749772182741909, 6.694801755923842],
+                    [0.370197647038068, 6.697361537622961],
+                    [0.36555175511199356, 6.703237537508686],
+                    [0.357721819453832, 6.708117519516789],
+                    [0.3516387736053148, 6.708354534373002],
+                    [0.34890154055882616, 6.702920156113655],
+                    [0.34571886458162226, 6.701839227656178],
+                    [0.33516942044806863, 6.70641045037417],
+                    [0.32765447082496807, 6.705825449562961],
+                    [0.32496859669729233, 6.705007489221791],
+                    [0.32260467255942815, 6.704972244928419],
+                    [0.3208991358423154, 6.703111646614526],
+                    [0.31689669112447827, 6.702262929549685],
+                    [0.3151645242630724, 6.699619530531674],
+                    [0.314605178654666, 6.700575845518377],
+                    [0.3156246311119872, 6.702596737565746],
+                    [0.317400361290521, 6.714349008528437],
+                    [0.3174454699217426, 6.714263629167098],
+                    [0.3155250665358761, 6.717647053208641],
+                    [0.3135262016025926, 6.724275948844678],
+                    [0.3144213872191043, 6.7310733926818545],
+                    [0.31613589503657513, 6.7385687881524525],
+                    [0.3148158757711507, 6.740192284739826],
+                    [0.3143151787650932, 6.742255794457784],
+                    [0.31320757619472106, 6.742908227686642],
+                    [0.3126158432681496, 6.745275194676956],
+                    [0.31141720466360334, 6.745426923344064],
+                    [0.3107040905101041, 6.746276603783187],
+                    [0.31062822729598244, 6.748446323539733],
+                    [0.3109620254187827, 6.748719435109451],
+                    [0.3117510027579822, 6.74874978083942],
+                    [0.31232756310753373, 6.748491842120782],
+                    [0.31351102895880645, 6.747748371735589],
+                    [0.3140117260017203, 6.746974555621386],
+                    [0.31439104192737183, 6.7466104068617625],
+                    [0.3152558821862755, 6.74632212242706],
+                    [0.31593865076101624, 6.745851763612544],
+                    [0.3153620906341799, 6.744698625873733],
+                    [0.31557450752674465, 6.743879291164578],
+                    [0.3165455561665193, 6.7428627091295805],
+                    [0.3180324741534252, 6.7419371643655355],
+                    [0.3203131235235166, 6.741281914381967],
+                    [0.3211873705744581, 6.740782869859099],
+                    [0.32293614322069447, 6.740525377790956],
+                    [0.3273241665116772, 6.742123974336367],
+                    [0.32848286186973036, 6.741705549726313],
+                    [0.3308217093731502, 6.742005957126486],
+                    [0.3313581422333678, 6.742510212383647],
+                    [0.33307472711332015, 6.74234927984784],
+                    [0.3332364821277034, 6.7406959954775685],
+                    [0.3417373327613249, 6.72656195933861],
+                    [0.3477814574766046, 6.72225383505853],
+                    [0.3519609031586715, 6.721932333246584],
+                    [0.35601174887758497, 6.725468853182058],
+                    [0.35749062856261676, 6.726497658980285],
+                    [0.36209033951803943, 6.722657131946982],
+                    [0.35940782654337744, 6.719747229721179],
+                    [0.3595896918547562, 6.71742840138499],
+                    [0.3617857893736098, 6.714438620924071],
+                    [0.3639553024578936, 6.713424809427404],
+                    [0.36764565518970055, 6.712678977590655],
+                    [0.3718572413254559, 6.713354131384563],
+                    [0.3718250918572867, 6.715299217432703],
+                    [0.37295032444627163, 6.71722822830438],
+                    [0.374622098358993, 6.717581880323437],
+                    [0.37526508822277954, 6.718482085396887],
+                    [0.3757312558757559, 6.719446590854068],
+                    [0.3751204155388262, 6.721761403900082],
+                    [0.37645461937741553, 6.7220346804402356],
+                    [0.37788527148491896, 6.719848468090546],
+                    [0.3814538633437919, 6.7197359424533145],
+                    [0.38073050026115124, 6.715363517747839],
+                    [0.3837364754125621, 6.712952254092697],
+                    [0.38228974955900064, 6.707551023518371],
+                    [0.38431516571654517, 6.705252285510113],
+                    [0.3844276888200176, 6.703194673913658],
+                    [0.3845241372014852, 6.701763990792058],
+                    [0.3866942253502964, 6.700751260035649],
+                    [0.3887196404697461, 6.698532897445314],
+                    [0.3887678646458366, 6.697391565919925],
+                    [0.38973234783543165, 6.696619961571253],
+                    [0.39055215845978436, 6.695366104504662],
+                    [0.41121395806067546, 6.717698245990115],
+                    [0.41083102850681885, 6.717923129354097],
+                    [0.4088710424078763, 6.717274289358796],
+                    [0.40822221956385984, 6.716990422151575],
+                    [0.4077153266654056, 6.7165511038433605],
+                    [0.4076477409452207, 6.716199649205848],
+                    [0.40778967095696395, 6.715429152500534],
+                    [0.4075869137965747, 6.715199355237545],
+                    [0.4069448494015566, 6.7149290054926665], 
+                    [0.40580265053278336, 6.71429368362379],
+                    [0.40566747905784734, 6.713928711463901],
+                    [0.40584996054583233, 6.713550221854273],
+                    [0.40484293301062585, 6.712218749441011],
+                    [0.4055593418646139, 6.7114550114787255],                  
+                    [0.4061676134833471, 6.711576668853248],
+                    [0.407289536595406, 6.712759448897866],
+                    [0.4083709081209469, 6.7131784909725045],
+                    [0.40841821812087925, 6.714489687120146],
+                    [0.40870207811467213, 6.714820865528571],
+                    [0.4098037251642635, 6.715300736295172],                  
+                    [0.4108310277964483, 6.71681469476637],
+                    [0.411202749119092, 6.717585191536626],
+                    [0.41118247341191794, 6.717698245990115],
+                ],
+            },
+            "lemba": {
+                name: "Lembá",
+                color: "#2d8c4a",
+                center: [0.26085037404738914, 6.512533963776938],
+                area: "229 km²",
+                population: "15.400 (2021)",
+                capital: "Neves",
+                description: "Localizado no noroeste da ilha, conhecido por suas plantações e praias.",
+                coordinates: [
+                    [0.12569348899815508, 6.496136512990498],
+                    [0.1299698303332347, 6.491914291970083],
+                    [0.12978939400468129, 6.488359687208192],                  
+                    [0.13285681147864276, 6.48439007771366],
+                    [0.13442660729995734, 6.483993116775784],
+                    [0.1361768393682377, 6.485869659427698],
+                    [0.13596031582824916, 6.488034900907023],
+                    [0.1394708757584111, 6.487124922529265],
+                    [0.139330529286576, 6.485415242287485],
+                    [0.14537818566095817, 6.478627556286119],
+                    [0.146194746775835, 6.477951339414792],                  
+                    [0.1473940707849662, 6.478066168684761],
+                    [0.15160446314390966, 6.47953343156189],
+                    [0.15211481366850926, 6.4783468624388645],
+                    [0.15673348549681065, 6.479826884141106],
+                    [0.1634828686358364, 6.4784616916705255],
+                    [0.16368700873068773, 6.477836510089577],
+                    [0.16514150690129695, 6.476764770218375],
+                    [0.16631531232041774, 6.478372379997958],                  
+                    [0.1676932577762112, 6.477964098123769],
+                    [0.16811429663000516, 6.477122016810655],
+                    [0.16941568939334847, 6.477058222771781],
+                    [0.17173778220186622, 6.478665832570724],
+                    [0.17384297601646198, 6.478627556128447],
+                    [0.1758078232908407, 6.476279935497944],
+                    [0.17784922290516225, 6.474965778225798],
+                    [0.17917613248951691, 6.475157160342415],                  
+                    [0.18151098282512854, 6.472324704965269],
+                    [0.1818044339325761, 6.472273669734172],
+                    [0.18338651814451268, 6.470053637128182],
+                    [0.1857979203822447, 6.467948433778051],
+                    [0.18976588838984967, 6.4671829052958545],
+                    [0.19123314323128382, 6.468382233248028],
+                    [0.19374661425483003, 6.468382233244803],
+                    [0.19661732943496613, 6.4669532467192195],                  
+                    [0.19777837407983756, 6.46526908409299],
+                    [0.19626008491257424, 6.463125604386878],
+                    [0.19654077703793865, 6.46270456373032],
+                    [0.19731905972451663, 6.462806634192517],
+                    [0.19944976791633814, 6.465320119359172],
+                    [0.19916907584018329, 6.4657794364390515],
+                    [0.19937321553240184, 6.466149441864513],
+                    [0.19993459967296895, 6.466698070598815],                  
+                    [0.20108288543345118, 6.466838417475462],
+                    [0.2012104727264922, 6.467195664093148],
+                    [0.20442567221167324, 6.46620047705206],
+                    [0.20457877693158308, 6.465817712818826],
+                    [0.20542085286498127, 6.465294601700072],
+                    [0.20558671630119438, 6.466213235859835],
+                    [0.20886570857827452, 6.465970818516958],
+                    [0.2103074442630125, 6.4648352846101105],                  
+                    [0.2127698774705415, 6.4648863198339495],
+                    [0.21468368534482135, 6.463865615211992],
+                    [0.2151940340709445, 6.4646056260629114],
+                    [0.21569162406245712, 6.464478037985166],
+                    [0.21562783047471962, 6.463635956672052],
+                    [0.2164954233024091, 6.4636104390306945],
+                    [0.21682714993682806, 6.464324932266064],
+                    [0.21892427945133952, 6.4649316117421405],                  
+                    [0.21946014546305123, 6.465518516899768],
+                    [0.22009808116624638, 6.465263340744277],
+                    [0.22040429029409184, 6.464178842083447],
+                    [0.22252223664110202, 6.463540901677384],
+                    [0.2248060458591407, 6.461257075085753],
+                    [0.22626053876057586, 6.462022603513105],
+                    [0.2285315887293394, 6.462851926003528],
+                    [0.23210402615530146, 6.465276099520197],                  
+                    [0.23399231410859786, 6.464319188937112],
+                    [0.2348216297641931, 6.465020923390113],
+                    [0.23682474564197184, 6.4648167824657214],
+                    [0.23806233942002372, 6.463362278345556],
+                    [0.23844510034861896, 6.4627498555723815],
+                    [0.23894268953987857, 6.462992272920097],
+                    [0.2397337287299207, 6.462252262069177],
+                    [0.2399633852604019, 6.461359145524964],                  
+                    [0.24211960478709596, 6.461920533049297],
+                    [0.2433189219710367, 6.460402234924136],
+                    [0.24404616744555935, 6.462647785092442],
+                    [0.24829481136946788, 6.462469161792876],
+                    [0.2512931028055605, 6.464995405789889],
+                    [0.25418932410616424, 6.465186787874649],
+                    [0.2582721018884544, 6.46650094510889],
+                    [0.2625207411137168, 6.466500945099212],                  
+                    [0.2675859337952712, 6.469295124120379],
+                    [0.2703035299804301, 6.4718979209527445],
+                    [0.27197491512385136, 6.47524072867273],
+                    [0.2715793965395915, 6.478098701744462],
+                    [0.27284250426918366, 6.479706311524045],
+                    [0.2818628759352084, 6.482730149083135],
+                    [0.2850270217080363, 6.4837763714145975],
+                    [0.2886122018138177, 6.485039493384271],                  
+                    [0.2957442828874617, 6.488152642584072],
+                    [0.30290187662884693, 6.4889819651124006],
+                    [0.30390980832311826, 6.489505076231156],
+                    [0.31159050002073474, 6.489237141261439],
+                    [0.314614292419364, 6.490436469249501],
+                    [0.3187863589483957, 6.492911678011382],
+                    [0.31846739371979516, 6.493843071090217],
+                    [0.3186332556593665, 6.494200317707903],                  
+                    [0.31936049643987385, 6.494417217440068],
+                    [0.3203301507548187, 6.498538312445188],
+                    [0.32150394269943056, 6.50055420418929],
+                    [0.32226945909454, 6.503271830245253],
+                    [0.32215463166853964, 6.503871494288886],
+                    [0.326377729521224, 6.508183971438044],
+                    [0.32730910734578195, 6.50923019367555],                  
+                    [0.3308559974994406, 6.510199863097056],
+                    [0.33181289209386655, 6.511960578569934],
+                    [0.3324890975830302, 6.515456492048138],
+                    [0.3320425468288483, 6.519398963810541],
+                    [0.3312770311784594, 6.521644513978848],
+                    [0.3322977187190668, 6.522767289205757],
+                    [0.34342320595758413, 6.527717706740005],
+                    [0.34342320595758413, 6.528125988588789],                  
+                    [0.34569423277124806, 6.5297846336732634],
+                    [0.34805456901745946, 6.535985414410953],
+                    [0.34959835620971186, 6.5394685690886405],
+                    [0.3548038515909974, 6.5403616856255935],
+                    [0.35791694059059537, 6.5416375664623185],
+                    [0.3596903801482654, 6.544584851136456],
+                    [0.3608641672720723, 6.547085577460253],
+                    [0.3600093440846701, 6.555225697172008],                  
+                    [0.3588227982568623, 6.561362683837346],
+                    [0.3617827832063625, 6.5657389551148935],
+                    [0.3618593345275228, 6.566338619080293],
+                    [0.36363277333356414, 6.568877621921776],
+                    [0.36733275241631475, 6.574580809166338],
+                    [0.37027997605328844, 6.576788082965761],
+                    [0.3744895166494723, 6.579311231808679],                  
+                    [0.3794694240799087, 6.585518207230569],
+                    [0.3801550632850526, 6.58649255802354],
+                    [0.3834029241163898, 6.588260896117359],
+                    [0.384665953289551, 6.589090905351101],
+                    [0.38443764903400246, 6.5891755825639935],
+                    [0.37306823478349216, 6.589675506830001],
+                    [0.3611338168571945, 6.5952354756940625],
+                    [0.3519132094953488, 6.584822649224997],                  
+                    [0.3189061569113475, 6.5847145245099155],
+                    [0.31168390170416704, 6.584434044293777],
+                    [0.3062279888040934, 6.583656713466941],
+                    [0.29932126088567845, 6.583516473365524],
+                    [0.27618193820602105, 6.578713250283918],
+                    [0.2674170311943065, 6.577801689667357],
+                    [0.2637708281205444, 6.56882632424033],
+                    [0.26331505258542115, 6.558834217749731],                  
+                    [0.25409436077589204, 6.553750514432039],
+                    [0.24785373665029897, 6.555538575519855],
+                    [0.2185519035345385, 6.547680770865558],
+                    [0.1893506129106862, 6.546113343363289],
+                    [0.16169338343010803, 6.540244654899139],
+                    [0.1442903617738541, 6.525590574328032],
+                    [0.1255959546890753, 6.495953404268825],
+                    [0.1300173783931177, 6.478879829895515],
+                    [0.13060428203993668, 6.478771380029432],
+                    [0.13147825809730163, 6.478924485722726],
+                    [0.13256275391091632, 6.4799069139368815],
+                    [0.13284344693249744 , 6.48018760770792],
+                    [0.13291999957419862 , 6.480621407172252],
+                    [0.13253085697644798 , 6.480838306904418],
+                    [0.130763766725077 , 6.4800217432056435],
+                    [0.12995996390102157 , 6.478809656454166],
+                ],
+            },
+            "lobata": {
+                name: "Lobata",
+                color: "#3ba162",
+                center: [0.38, 6.65],
+                area: "105 km²",
+                population: "20.000 (2021)",
+                capital: "Guadalupe",
+                description: "Situado ao norte da ilha, com uma economia baseada na agricultura.",
+                coordinates: [
+                    [0.38467154714492974, 6.589236540934451],
+                    [0.3847162019661364, 6.589329042290816],
+                    [0.3845439619401773, 6.589405595137463],                  
+                    [0.3844833589672539, 6.589734134437656],
+                    [0.38477999456745665, 6.590327418999169],
+                    [0.3853573175960697, 6.5913226060417704],
+                    [0.38589955466967246, 6.591919080345353],
+                    [0.3867479961297915, 6.592486847319239],
+                    [0.38737635308873813, 6.593060993684612],
+                    [0.3880493648049495, 6.594110405638978],
+                    [0.38815781218988227, 6.594563343343602],                  
+                    [0.38814505367602764, 6.595603186192343],
+                    [0.3885182402419065, 6.595973191627881],
+                    [0.3893060785012217, 6.596384663197964],
+                    [0.39032994915798935, 6.5966781157867524],
+                    [0.3909838228743998, 6.597450023676262],
+                    [0.39132192341341326, 6.597896581963895],
+                    [0.39123261384047603, 6.598509004737069],
+                    [0.3913601989546336, 6.5989013381080905],                  
+                    [0.39210338215819535, 6.599660487192146],
+                    [0.3928561341767592, 6.60041644657789],
+                    [0.393462163301319, 6.600432395082969],
+                    [0.394419051294033, 6.600898091576615],
+                    [0.3953440429097408, 6.601880519805193],
+                    [0.3953472325404022, 6.604645991471667],
+                    [0.395624730012844, 6.604942633762003],
+                    [0.3963073099507441, 6.604913926444713],                  
+                    [0.39856237503967407, 6.60549126251163],
+                    [0.39935340197076435, 6.6059410105068475],
+                    [0.40027839304465834, 6.6066905905026125],
+                    [0.40048252899450903, 6.607172235509003],
+                    [0.4044727477995988, 6.608830880581377],
+                    [0.4049575704184324, 6.608872346706543],
+                    [0.4060197145958903, 6.608234406303705],
+                    [0.40656832954312716, 6.608789414441894],                  
+                    [0.4068139304239262, 6.608920192234889],
+                    [0.4072859944040875, 6.608818121772693],
+                    [0.4071520303044249, 6.60934442259339],
+                    [0.4071743576610033, 6.609500718012622],
+                    [0.4074295273720202, 6.609854774928364],
+                    [0.40770383481039174, 6.609873913145166],
+                    [0.4077516791286765, 6.6102247803589655],
+                    [0.4075571122325349, 6.610505474130003],                  
+                    [0.40718392653334445, 6.61054694025527],
+                    [0.4065842776683309, 6.6100844334678035],
+                    [0.40619514380945954, 6.610422541877356],
+                    [0.40625255700210827, 6.610996688227208],
+                    [0.40709142750258986, 6.612709558244731],
+                    [0.40732745949821103, 6.614160872706301],
+                    [0.4075347848851037, 6.615608997388703],
+                    [0.40740082077776957, 6.616237368728659],                  
+                    [0.40699254923479916, 6.616840222396003],
+                    [0.40703401431433034, 6.617321867389489],
+                    [0.4075730603412887, 6.617758856579955],
+                    [0.4073944415442575, 6.619034737396218],
+                    [0.4071903057700625, 6.619570607358636],
+                    [0.40658108805353405, 6.620262772680401],
+                    [0.4069415152922523, 6.621704518014767],
+                    [0.40757306034354057, 6.622403062753124],                  
+                    [0.4084278788144219, 6.623021864960025],
+                    [0.4090626133684242, 6.62325471320735],
+                    [0.4089605455093092, 6.623812911081356],
+                    [0.40940709240643236, 6.6250345669529835],
+                    [0.4102555314412003, 6.625477935530303],
+                    [0.4105936311858003, 6.626109496561112],
+                    [0.4104915633426008, 6.626760195757611],
+                    [0.4095920904051828, 6.627764951907553],                  
+                    [0.4096367450917629, 6.628667637557596],
+                    [0.40934967923571675, 6.63005515797424],
+                    [0.4082301223161166, 6.631921133661567],
+                    [0.40796219413896617, 6.632479331512892],
+                    [0.40806687802148167, 6.632931765657009],
+                    [0.4075282584426461, 6.633728335904754],
+                    [0.4070579145556152, 6.63375109505469],
+                    [0.4067468806797606, 6.635799418548892],                  
+                    [0.4068682519375578, 6.637620180467862],
+                    [0.4071565291020022, 6.638750558909196],
+                    [0.40857515605040556, 6.638629175989323],
+                    [0.4091289515607157, 6.639213331330779],
+                    [0.40883308822749653, 6.63963817155034],
+                    [0.4090227442115911, 6.640313364042144],
+                    [0.4093792974495448, 6.640396814799557],
+                    [0.4090986066054732, 6.641512020432016],                  
+                    [0.4086055010343748, 6.642869991899424],
+                    [0.40918964146756215, 6.643643808013625],
+                    [0.4098268855368525, 6.646215608725103],
+                    [0.410532405714282, 6.646458374577558],
+                    [0.4116855138088723, 6.648559816435917],
+                    [0.41242896498015813, 6.651897846836051],
+                    [0.41224689531427355, 6.6539841158649216],
+                    [0.4133241407888443, 6.660956047489482],                  
+                    [0.413210347276937, 6.663414051779999],
+                    [0.411253098289819, 6.668732141061325],
+                    [0.4089052710013457, 6.669134471739338],
+                    [0.4082452681152325, 6.672783545904515],
+                    [0.40718319442152523, 6.6788906242163355],
+                    [0.4050438741351551, 6.686006698142412],
+                    [0.40460387200623493, 6.689200586308181],
+                    [0.4026238622053, 6.6919620477672215],                  
+                    [0.39650175987482467, 6.694055903199554],
+                    [0.39074329916306255, 6.692222501798346],
+                    [0.389939155943272, 6.693072183253053],
+                    [0.38866466468912175, 6.691448685699727],
+                    [0.3846805478329575, 6.690214311171771],
+                    [0.37848101515591615, 6.69135999074716],
+                    [0.3750049449706373, 6.694836132934101],                  
+                    [0.3702199852738482, 6.697368138297062],
+                    [0.36562813820599616, 6.703204624928995],
+                    [0.35768895764062203, 6.708096974332217],
+                    [0.351638010046321, 6.708418839395013],
+                    [0.34887002211743845, 6.702839844820371],
+                    [0.34569434492473056, 6.701831334129039],
+                    [0.33520666227638496, 6.706420476128778],
+                    [0.3251046909247904, 6.705069000682324],                  
+                    [0.32265855534485344, 6.704918796973422],
+                    [0.3209419686838032, 6.703159267915265],
+                    [0.31716392978465024, 6.702329679319865],
+                    [0.31514693935162036, 6.699711843404071],
+                    [0.3165652299788845, 6.695811906903606],
+                    [0.31601142838190865, 6.694241516630563],
+                    [0.3168686821895152, 6.692883545214464],
+                    [0.31879560645680477, 6.690789689781887],                  
+                    [0.319554237970791, 6.688126851887694],
+                    [0.3225735907783264, 6.686647497505684],
+                    [0.3274591748384579, 6.680927327260804],
+                    [0.3288929871229689, 6.6762844303602655],
+                    [0.33182888779782743, 6.674903699601132],
+                    [0.3366227826823902, 6.6760504303970665],
+                    [0.33937199338947355, 6.670244787082122],                  
+                    [0.3407484869918617, 6.664243061896939],
+                    [0.34355541707103615, 6.661367803897522],
+                    [0.34907678098262085, 6.659459517174266],
+                    [0.3534429343105075, 6.654227707121537],
+                    [0.35424604053629566, 6.649944161275441],
+                    [0.3600597957141291, 6.642114457968088],
+                    [0.3548333656785414, 6.637186717798275],
+                    [0.3507693812099396, 6.635475545548965],                  
+                    [0.3494508687829936, 6.636175860691027],
+                    [0.3380905739707057, 6.62933435779794],
+                    [0.3308730077286297, 6.628046115253012],
+                    [0.32695916696794125, 6.6239546358039085],
+                    [0.3216140868821316, 6.619753925136449],
+                    [0.32225113932943983, 6.61253312139945],
+                    [0.32289375201447806, 6.601894517856031],
+                    [0.32366033453701276, 6.594663407732779],                  
+                    [0.32590278783630444, 6.588373085732455],
+                    [0.3289055703987309, 6.584861755360664],
+                    [0.32893263547156154, 6.584861755360664],
+                    [0.3519905727698307, 6.584884640737549],
+                    [0.3611057215580221, 6.5952910089846455],
+                    [0.37311914401215174, 6.589722824974107],
+                    [0.38447774823647535, 6.589191542750684],
+                    [0.3845391617738357, 6.589287511142828],                  
+                    [0.384670587684174, 6.589263371146338],
+                ],
+            },
+            "mezochi": {
+                name: "Mé-Zóchi",
+                color: "#4ab67a",
+                center: [0.30, 6.67],
+                area: "122 km²",
+                population: "52.500 (2021)",
+                capital: "Trindade",
+                description: "Distrito montanhoso que abriga o Pico de São Tomé, o ponto mais alto do país.",
+                coordinates: [
+                    [0.3106002943383767, 6.7484895446636015],
+                    [0.3059754833164728, 6.748586381633469],
+                    [0.3059754833164728, 6.748586381633469],                  
+                    [0.3003321945504424, 6.753457273081082],
+                    [0.29940952726445275, 6.750882352485789],
+                    [0.3001819928712205, 6.74955197685645],
+                    [0.2994738994004301, 6.748650754655932],
+                    [0.29638403641196576, 6.748607839292704],
+                    [0.2958046870122718, 6.7473418366776885],
+                    [0.2971565022310801, 6.746504987491492],
+                    [0.29737107606015933, 6.7453033578908],                  
+                    [0.2964698659500833, 6.7446596277475726],
+                    [0.29621237733372063, 6.7429859293751795],
+                    [0.29483910456731915, 6.741612638268669],
+                    [0.2942168403095809, 6.738565648924056],
+                    [0.2922856751187315, 6.738115037797346],
+                    [0.29217838815571384, 6.737127984911064],
+                    [0.29363749076463735, 6.736441339424954],
+                    [0.29185652726056693, 6.734123910909333],                  
+                    [0.29222130294105064, 6.732643331579909],
+                    [0.2913630071644182, 6.731978143589584],
+                    [0.2926289933544048, 6.731441701803561],
+                    [0.2895605859028633, 6.731570447832206],
+                    [0.28926018233136047, 6.730797971660333],
+                    [0.2905690835489149, 6.730840887003214],
+                    [0.28990390426054273, 6.728780950544884],
+                    [0.2902901374004929, 6.728244508758862],                  
+                    [0.29187798461483333, 6.728544916159035],
+                    [0.28945329889914734, 6.725390638344632],
+                    [0.2905261687588709, 6.7228157176645595],
+                    [0.2896464154948213, 6.721871580121158],
+                    [0.29018285042005854, 6.720369543120293],
+                    [0.2886379177666732, 6.719725812977065],
+                    [0.2896464154527998, 6.718159402678386],
+                    [0.2881400843724506, 6.716753794378997],                  
+                    [0.28839801981566593, 6.714007505816828],
+                    [0.28568211099710367, 6.709986696452582],
+                    [0.2852724487106589, 6.707422482138345],
+                    [0.2851965853249017, 6.707392136408376],
+                    [0.2842558792149676, 6.704706539212157],
+                    [0.2825717117855009, 6.705404491001437],
+                    [0.28175238700171507, 6.704372736182501],
+                    [0.28097099440740697, 6.7054727690019105],                  
+                    [0.280902716779586, 6.70299959182613],
+                    [0.27943096643541293, 6.701861626915378],
+                    [0.2786495731202893, 6.700526414729859],
+                    [0.27744334452121894, 6.700344340332063],
+                    [0.2757895214714416, 6.699297412634717],
+                    [0.2752433046405778, 6.697711848243853],
+                    [0.27661643302926175, 6.697135279348552],
+                    [0.27792887049819437, 6.696194561719521],                  
+                    [0.27799714761212674, 6.696004900866936],
+                    [0.27757231237396723, 6.695519369156266],
+                    [0.2776330031222994, 6.6946089972572045],
+                    [0.2791199263770435, 6.692287548827331],
+                    [0.27924130786099827, 6.689867476786319],
+                    [0.2784750872450279, 6.689321253646882],
+                    [0.2785585370119192, 6.687007391672748],
+                    [0.2792792395824764, 6.686468754904905],                  
+                    [0.2797040747526102, 6.685611488033289],
+                    [0.2787406092456182, 6.684170065821166],
+                    [0.2790895810041306, 6.681507227922419],
+                    [0.2789833722077773, 6.680111324288709],
+                    [0.27941579373097997, 6.679443718229397],
+                    [0.2792792395674642, 6.678806457900054],
+                    [0.2771171317394732, 6.6779491909929485],
+                    [0.2763736700133131, 6.677365035652928],                  
+                    [0.27638884270468034, 6.6770008868645325],
+                    [0.2771854088311926, 6.675612569718463],
+                    [0.27651022420296034, 6.673458022763361],
+                    [0.27525089098340527, 6.672054532749911],
+                    [0.27468950141505616, 6.671758661852269],
+                    [0.27434811586723834, 6.67068897487087],
+                    [0.25667498346978374, 6.668480210445881],
+                    [0.2475716859613201, 6.671696416516262],                  
+                    [0.24239532039287282, 6.670777127808464],
+                    [0.2418946203138269, 6.669441915689741],
+                    [0.24209186580171146, 6.66898672974031],
+                    [0.24295671136856645, 6.668804655360498],
+                    [0.24295671136856645, 6.666604589937767],
+                    [0.24342706596152255, 6.665512143491529],
+                    [0.2421070385169583, 6.663205867969785],
+                    [0.24373052051841024, 6.661203049736221],                  
+                    [0.24462571143912026, 6.657607080561324],
+                    [0.24450432962354815, 6.655012520649],
+                    [0.2440794932725889, 6.650066166443503],
+                    [0.2488285561701819, 6.646439851662843],
+                    [0.24882855618567756, 6.642494906534799],
+                    [0.24676506582122743, 6.6392175676981795],
+                    [0.24427673873625033, 6.639445160672466],
+                    [0.24366982960435848, 6.635545734217547],                  
+                    [0.2421070385160932, 6.628642080504359],
+                    [0.24418570234449272, 6.62310398457502],
+                    [0.2476147383536987, 6.6197659540497105],
+                    [0.24737197477583514, 6.617854173061682],
+                    [0.2519750208933003, 6.608160972688677],
+                    [0.25018463998018237, 6.600498675637065],
+                    [0.2529612475566931, 6.595172999812233],
+                    [0.2561778632649883, 6.586357565069773],                  
+                    [0.2602036489981981, 6.5846583797337574],
+                    [0.26735144217383333, 6.577849549835977],
+                    [0.27620600783866117, 6.5786301294958855],
+                    [0.2992409774012766, 6.583604687567957],
+                    [0.306343165994916, 6.5836413191998835],
+                    [0.31162990238373983, 6.584455980110515],
+                    [0.3188871318502699, 6.58471445866595],                  
+                    [0.32890261624512984, 6.584861543967326],
+                    [0.32592878319987095, 6.58836647587079],
+                    [0.32365288996788094, 6.5946935607615735],
+                    [0.3230156397725878, 6.607711879321461],
+                    [0.3215590677387407, 6.614827953221163],
+                    [0.3216652761093831, 6.619774307441529],
+                    [0.32691578517835096, 6.623988419591213],
+                    [0.3309365282697553, 6.628176130409376],                  
+                    [0.3381614816819126, 6.6292750561843485],
+                    [0.346246819802785, 6.634853758648484],
+                    [0.349372372491439, 6.6362193165009105],
+                    [0.3508592855567673, 6.635460673243058],
+                    [0.35489519121739815, 6.637296589968989],
+                    [0.35994765703491205, 6.6421215611673325],
+                    [0.35421659166200525, 6.649963673335787],
+                    [0.35344279025093445, 6.654304112904026],                  
+                    [0.34907047693890997, 6.659425138261662],
+                    [0.3407246414970702, 6.664286865632682],
+                    [0.33665838457363534, 6.67610652792787],
+                    [0.32891559184013636, 6.676291164851318],
+                    [0.3226577633352128, 6.686559615368739],
+                    [0.31963841051673625, 6.6881679391740905],
+                    [0.31604249677222634, 6.694206739507881],                  
+                    [0.31657353893047907, 6.696604052437253],
+                    [0.31469213218092307, 6.700624861664342],
+                    [0.3156598222563248, 6.7025709699988045],
+                    [0.3173442148470917, 6.714361944949989],
+                    [0.31534868176817554, 6.71764496879846],
+                    [0.313524807106369, 6.724264660693339],
+                    [0.316110417550972, 6.738576927896767],
+                    [0.3146942326456715, 6.740218439872886],                  
+                    [0.31434018639928657, 6.742310562942483],
+                    [0.313127846107954, 6.7428899201131],
+                    [0.3126021409889151, 6.745282450478765],
+                    [0.31141125784864965, 6.745389738850891],
+                    [0.3106817077614561, 6.746258774544249],
+                    [0.31059587832820784, 6.748511830136088],
+                    [0.30765622003172677, 6.748393812955707],
+                    [0.3055533982949645, 6.749230662137837],                  
+                    [0.30505987881836233, 6.751043835494298],
+                    [0.3030643434203257, 6.75186995586139],
+                    [0.30115463714287605, 6.751698294508513],
+                    [0.3004250863583777, 6.75347928123811],
+                ],
+            },
+            "cantagalo": {
+                name: "Cantagalo",
+                color: "#59c992",
+                center: [0.2533978409473922, 6.694817335957815],
+                area: "119 km²",
+                population: "18.500 (2021)",
+                capital: "Santana",
+                description: "Localizado no leste da ilha, conhecido por suas roças (antigas plantações).",
+                coordinates: [
+                    [0.3002759178330963, 6.753641970029552],
+                    [0.29886486065974394, 6.754916490688238],
+                    [0.29746897593763966, 6.755326158042334],                  
+                    [0.2961792997047997, 6.757086210380519],
+                    [0.29637654431485116, 6.76060631505689],
+                    [0.2940551267024701, 6.760803562508378],
+                    [0.29282614074202407, 6.759771807689441],
+                    [0.29124818322440754, 6.759453177492642],
+                    [0.2899433335670189, 6.7601359564140635],
+                    [0.2868177629027986, 6.7575110507310105],
+                    [0.2885171023764278, 6.7516543246739245],                  
+                    [0.2873488065109135, 6.750425322610193],
+                    [0.285543258088786, 6.750182556748385],
+                    [0.2828880393226759, 6.750561878347102],
+                    [0.28143146187589374, 6.748210084161824],
+                    [0.27627274873682006, 6.745266548294439],
+                    [0.2711292060520387, 6.747648688109456],
+                    [0.2701126353571002, 6.749772889249951],
+                    [0.26788224871575556, 6.74992461792665],                  
+                    [0.2666987781107495, 6.748862517377747],
+                    [0.2666987781107495, 6.746935563524733],
+                    [0.26475667221358895, 6.746510723255773],
+                    [0.263633892076301, 6.747436268034686],
+                    [0.2620255852902409, 6.747087292140045],
+                    [0.26076625058716063, 6.745448622721735],
+                    [0.26046279638570624, 6.743460977284103],
+                    [0.25686686394897473, 6.743476150085788],                  
+                    [0.25704893646886007, 6.744265139118682],
+                    [0.25562270243785556, 6.745425860718802],
+                    [0.25509924100008746, 6.745357582462659],
+                    [0.255008206424363, 6.745092060269926],
+                    [0.25308127146281445, 6.7439009903557094],
+                    [0.25171572682418253, 6.744212034091004],
+                    [0.25123778616387316, 6.745706561332963],
+                    [0.25083570908542124, 6.745661042742322],                  
+                    [0.2499708640188166, 6.7438706446463526],
+                    [0.24928809156652165, 6.7439009903763205],
+                    [0.24888601440639307, 6.744834121584128],
+                    [0.24692873309996682, 6.744803775846491],
+                    [0.24569215598588812, 6.74562311060504],
+                    [0.2449259333176585, 6.746761075478866],
+                    [0.24559353326866887, 6.747686620242911],
+                    [0.2446604105817494, 6.748786653027889],                  
+                    [0.2436286650919011, 6.748589405789807],
+                    [0.24346176508284195, 6.748847344494542],
+                    [0.24230105130688842, 6.749014246018236],
+                    [0.24104171466874594, 6.748422504257229],
+                    [0.2397747915616988, 6.746541068948337],
+                    [0.23931202321850717, 6.746541068948337],
+                    [0.2389858094589953, 6.746237611648649],
+                    [0.23932753646976432, 6.745786565134472],                  
+                    [0.2387310668907344, 6.744794567957611],
+                    [0.2386568468022663, 6.7432458344199535],
+                    [0.23602830469041286, 6.742773765562694],
+                    [0.23538457997304182, 6.744018310530347],
+                    [0.23473012649363587, 6.743481868744323],
+                    [0.23444045035361466, 6.743825191487378],
+                    [0.23437607783108536, 6.744458192815575],
+                    [0.2323268871790475, 6.7456169070733845],                  
+                    [0.23142567231551794, 6.744586938823872],
+                    [0.23275603704624126, 6.743213647851653],
+                    [0.2315222310358089, 6.740467065746813],
+                    [0.2316080610216213, 6.739683860739219],
+                    [0.22932283743286155, 6.736229175530071],
+                    [0.22695178345642, 6.735059732380251],
+                    [0.22685522469093972, 6.734448188744185],
+                    [0.22361514126407472, 6.733718627896541],                  
+                    [0.22152303400609963, 6.733268016777292],
+                    [0.22098659619992866, 6.731830352742935],
+                    [0.2167058218578214, 6.726927274658286],
+                    [0.2156436746457072, 6.725843662207451],
+                    [0.21495703397824203, 6.72634791751039],
+                    [0.21568658966426774, 6.728751176711773],
+                    [0.21423820699560184, 6.728890651586656],
+                    [0.2132297034426241, 6.7281610907576646],                  
+                    [0.21335844857871014, 6.7267126978757155],
+                    [0.21296148439942245, 6.7263050021183375],
+                    [0.2136590950356122, 6.725757260087311],
+                    [0.21314485302505962, 6.723582996310349],
+                    [0.21198104371264864, 6.722662768669375],
+                    [0.20965028849266015, 6.723076359848641],
+                    [0.20871202339428585, 6.722999674215339],
+                    [0.20410372332525972, 6.72060407826329],                  
+                    [0.20436535501840705, 6.7196973833797085],
+                    [0.20520438074266661, 6.719611675904485],
+                    [0.20512769559244184, 6.717482521699602],
+                    [0.20372480844009894, 6.715700708339315],
+                    [0.20331882821055172, 6.714162484663271],
+                    [0.20294893511136097, 6.713693349009416],
+                    [0.20276398855860414, 6.713873785799361],
+                    [0.20164979828116683, 6.713129484017595],                  
+                    [0.2008964792999279, 6.709895154447211],
+                    [0.20217306172686153, 6.708514812964221],
+                    [0.2013385467275901, 6.70602027426312],
+                    [0.19972364729774775, 6.705627824236012],
+                    [0.1984560864655692, 6.705943588612995],
+                    [0.19749075510664338, 6.704558736288191],
+                    [0.19735334243039127, 6.703557544174665],
+                    [0.1961517199000257, 6.702119880188122],                  
+                    [0.19471406425931814, 6.701583438402099],
+                    [0.1922249885019334, 6.70265632198025],
+                    [0.18923498723632354, 6.698768316821505],
+                    [0.18843841610947046, 6.698904872596531],
+                    [0.18761908578574363, 6.69967110229311],
+                    [0.1870349335988928, 6.699177984181119],
+                    [0.18699700161835214, 6.698502791630569],                  
+                    [0.18641284941080227, 6.698275198655803],
+                    [0.1856997284789431, 6.699140051974539],
+                    [0.18449349197455317, 6.699322126352193],
+                    [0.18422796820866597, 6.69847244591307],
+                    [0.1846376334458131, 6.697736561961328],
+                    [0.18412175869953765, 6.695574428626727],
+                    [0.18275620781041604, 6.694459222993791],
+                    [0.18095064592086582, 6.694292321461224],                  
+                    [0.17927405256898998, 6.692812967104632],
+                    [0.1790540471033292, 6.691766039363166],
+                    [0.18004027849688103, 6.690779803139184],
+                    [0.17885680077944224, 6.688587323999081],
+                    [0.17683881941313934, 6.6870548646246295],
+                    [0.17558706392014917, 6.68701693247104],
+                    [0.17467669623141502, 6.688981818568276],
+                    [0.17224146249007513, 6.691219816200708],                  
+                    [0.17063314598180998, 6.691068087550864],
+                    [0.16961656846323309, 6.687783162212937],
+                    [0.16888068771312156, 6.68804110091767],
+                    [0.1685620589260761, 6.687312803398422],
+                    [0.16923724848201807, 6.686576919336861],
+                    [0.16888827410233426, 6.683640969962389],
+                    [0.16925242128176587, 6.682821635162116],                  
+                    [0.1703752083955242, 6.682214720535888],
+                    [0.17002623403222658, 6.680431908831893],
+                    [0.16825860292409703, 6.679073937382462],
+                    [0.16517852426426935, 6.6818050531458235],
+                    [0.16340330631261668, 6.681880917491849],
+                    [0.16322123264693011, 6.682669906479426],
+                    [0.16273570292552586, 6.682578869289281],
+                    [0.1623336235916281, 6.681805053151827],                  
+                    [0.16178740263053415, 6.681539528014601],
+                    [0.1611122128110896, 6.682009886829116],
+                    [0.15823696596096956, 6.682510591366882],
+                    [0.1610060031349567, 6.678391158472556],
+                    [0.1606797878201027, 6.677518718641722],
+                    [0.1610211759411165, 6.67698766836727],
+                    [0.16078599745836153, 6.675629696951171],
+                    [0.16093013910941187, 6.67524278889407],                  
+                    [0.15881353263089387, 6.673467563633597],
+                    [0.15923076845483317, 6.671707779058921],
+                    [0.16020043410325205, 6.669717405023924],                  
+                    [0.16116372032878865, 6.6679247924908855],
+                    [0.16222907657046698, 6.666821155575044],
+                    [0.1629116700755065, 6.6658897625647615],
+                    [0.16481272470740854, 6.665411307259508],
+                    [0.16592273640342745, 6.66571113923616],
+                    [0.16734533750213018, 6.665328374980952],
+                    [0.16925915045623932, 6.663739903381374],
+                    [0.16969932743147134, 6.662910580826031],                  
+                    [0.16973122431134866, 6.662202466994547],
+                    [0.17055416379437222, 6.66201108487793],
+                    [0.17211073143074726, 6.662253502224638],
+                    [0.17573421626597915, 6.662266261019909],
+                    [0.17600214997031025, 6.661909014402224],
+                    [0.17612335809552404, 6.6604608896613495],
+                    [0.17665284611550133, 6.659593290732685],
+                    [0.17776285712000403, 6.659771914033462],                  
+                    [0.17917907795969482, 6.658783106401705],
+                    [0.1797340833983605, 6.6586937947341776],
+                    [0.1806335749094799, 6.65887241804302],
+                    [0.1808759910538169, 6.658623621291418],
+                    [0.18079943860256734, 6.656754455897814],
+                    [0.1814373758234723, 6.65612289487749],
+                    [0.18067823054205875, 6.655191501909954],
+                    [0.18215824486372725, 6.654425973412837],                  
+                    [0.18338308421253277, 6.653130954375943],
+                    [0.18386791642963157, 6.649507452898028],
+                    [0.18509275565808492, 6.647721219754763],
+                    [0.18570517525733118, 6.6473767318952515],
+                    [0.1862665598485829, 6.647663805070176],
+                    [0.18707673986490855, 6.646228439172969],
+                    [0.18722984474327364, 6.645660672227006],
+                    [0.18616448993699236, 6.644346515026235],                  
+                    [0.18747864017874163, 6.643121669444803],
+                    [0.1895519352713846, 6.642107344174917],
+                    [0.19041952947912946, 6.641246124591864],
+                    [0.19034935642291323, 6.6398043793133485],
+                    [0.20156055611938636, 6.627638067247015],
+                    [0.2129932366885232, 6.6225130369981295],
+                    [0.22521982067564877, 6.623372499501777],
+                    [0.2428134507623832, 6.628121984733976],                  
+                    [0.2420862052214633, 6.628632337044955],
+                    [0.24271776056185865, 6.629812526764094],
+                    [0.24350879953910892, 6.632715155669693],
+                    [0.24303672790351788, 6.633774136773044],
+                    [0.24349604085949655, 6.636644868607794],
+                    [0.24421052764560303, 6.6394454269830465],
+                    [0.24639864318035892, 6.639081800969943],
+                    [0.2487015865430355, 6.642526679120668],                  
+                    [0.248822794093434, 6.646424495024815],
+                    [0.24827417049291292, 6.646839156330311],
+                    [0.2466219202749939, 6.6467945005031],
+                    [0.2465581268070361, 6.647579167197562],
+                    [0.24566501849139483, 6.647706755275306],
+                    [0.24584364015929644, 6.649263329823793],
+                    [0.24408294072931777, 6.649920408503015],
+                    [0.24404466465278468, 6.6503542079673466],                  
+                    [0.2447846687795797, 6.650941113124974],
+                    [0.2443636319417485, 6.6529314871902105],
+                    [0.24526311970379544, 6.653620462870523],
+                    [0.2439681124820982, 6.654220126853465],
+                    [0.24443380474171378, 6.655068587570468],
+                    [0.24463156447091555, 6.657652246239364],
+                    [0.2437129386327471, 6.66126298892322],
+                    [0.24208620522001295, 6.663170430795594],                  
+                    [0.24343224738496133, 6.665473395670263],
+                    [0.24291552031133962, 6.666557894388561],
+                    [0.24328738646639295, 6.668221465283243],
+                    [0.24186047738688038, 6.669390937159141],
+                    [0.24237545692315415, 6.670796414690758],
+                    [0.24758965262657015, 6.67170540294042],
+                    [0.25666573526081293, 6.668513835851577],
+                    [0.2742001016835166, 6.670709874223946],                  
+                    [0.27721935191025027, 6.675661313420347],
+                    [0.2764793496890528, 6.677422028893225],
+                    [0.27877590816457787, 6.684209714863944],
+                    [0.27798487140015393, 6.695998853608882],
+                    [0.2752545183244573, 6.69844854470158],
+                    [0.28413454291684787, 6.704572772560759],
+                    [0.28959524435763606, 6.718122626883425],
+                    [0.2927338707153922, 6.731723516523487],                  
+                    [0.29750560161532846, 6.7454775115987555],
+                    [0.3002359494542545, 6.749509295132128],
+                    [0.3004556044809554, 6.753488661888656],
+                ],
+            },
+            "caué": {
+                name: "Caué",
+                color: "#68dcaa",
+                center: [0.15112904538192454, 6.603983156769892],
+                area: "267 km²",
+                population: "6.500 (2021)",
+                capital: "São João dos Angolares",
+                description: "O maior distrito em área, localizado no sul da ilha, com densa floresta tropical.",
+                coordinates: [
+                    [0.15871433798612825, 6.673421178178874],
+                    [0.15620380964688668, 6.672906167596569],
+                    [0.15479515374850347, 6.675823093342747],
+                    [0.15351856804367747, 6.675051726059747],
+                    [0.15500716620466104, 6.670306238336806],
+                    [0.15267502903167876, 6.668064311160164],
+                    [0.1503790369653996, 6.667667327153839],
+                    [0.1474608034409721, 6.668590007037328],                  
+                    [0.1473213290275122, 6.6735896445908995],
+                    [0.14633427937025295, 6.67360037342662],
+                    [0.1430727235954652, 6.668010649899943],
+                    [0.13827694832335025, 6.659041342920907],
+                    [0.13659252588717424, 6.654417214599236],
+                    [0.13659252587557158, 6.654449401113522],
+                    [0.13437166304075449, 6.653977332347586],
+                    [0.13204351192380376, 6.656316218551604],                  
+                    [0.13068095332609814, 6.654599604764439],
+                    [0.129929936758749, 6.65140241171974],
+                    [0.1311959361155832, 6.6483554222686525],
+                    [0.1295222420120545, 6.646231112674598],
+                    [0.12710825994043082, 6.645812688082857],
+                    [0.12469427766425932, 6.646649537297878],
+                    [0.12431876926885824, 6.649245915700257],
+                    [0.12041348188209655, 6.654578147133019],                  
+                    [0.11664431429544675, 6.654014898233116],
+                    [0.11631952874078381, 6.653509675221274],
+                    [0.11581430675941555, 6.653293151073342],
+                    [0.11527299748370143, 6.654014898233116],
+                    [0.10921033277620665, 6.65350967517337],
+                    [0.10643161109767053, 6.645209582835959],
+                    [0.10751422996359203, 6.64199780797496],
+                    [0.10646769839381022, 6.637559062942345],                  
+                    [0.10390550015685632, 6.636440354675884],
+                    [0.10166808753485594, 6.636873402971748],
+                    [0.10076590498191589, 6.6360073063800185],
+                    [0.1015959129315337, 6.634166851122592],
+                    [0.10051329382280866, 6.631640735677855],
+                    [0.10134330177887663, 6.630088979284339],
+                    [0.10094634145471382, 6.628970271186688],
+                    [0.10119895257065456, 6.627887650447025],                  
+                    [0.09935850010973087, 6.6263719814114985],
+                    [0.09632716642210337, 6.627887650447025],
+                    [0.09805935713431069, 6.625145011239881],
+                    [0.09185233985835053, 6.618937985248354],
+                    [0.0904088473471366, 6.6166644816950635],
+                    [0.0904088473471366, 6.6166644816950635],
+                    [0.08661967912382605, 6.612947483754927],
+                    [0.08708881424437079, 6.6123339986691185],                  
+                    [0.0854287976379961, 6.611034853781525],
+                    [0.08246963733104748, 6.6141022792675965],
+                    [0.0815313669728627, 6.613777493045697],
+                    [0.08268616131641549, 6.604575216301182],
+                    [0.08427400340180612, 6.6020851885999585],
+                    [0.08026831069267365, 6.5981516664776745],
+                    [0.0760100062498095, 6.598765151599982],
+                    [0.07882481763738129, 6.590212447756651],                  
+                    [0.07229301138782733, 6.5863150128589005],
+                    [0.083877042753443, 6.584582819637801],
+                    [0.08333573298712196, 6.581551481322657],
+                    [0.08333573298712196, 6.581551481322657],
+                    [0.08488748772737965, 6.578592317967581],
+                    [0.08315529642551023, 6.568018721646872],
+                    [0.079763088080894, 6.568523944642746],
+                    [0.07117430412291517, 6.5637965005511765],                  
+                    [0.06738513412121656, 6.565636955924948],
+                    [0.06146681099069907, 6.564409985729377],
+                    [0.056883718915939005, 6.566683489282668],
+                    [0.054826740376168054, 6.563507801681568],
+                    [0.05183149092443959, 6.563832587903467],
+                    [0.05172322881204587, 6.560043415245072],
+                    [0.04374792523226689, 6.557336863293263],
+                    [0.04086093728078987, 6.558960794475754],                  
+                    [0.03920091919834519, 6.557120339218328],
+                    [0.03490652434984026, 6.558563833545862],
+                    [0.03407651525640594, 6.554882923031009],
+                    [0.03721611483161834, 6.5524650700457645],
+                    [0.0341126025769214, 6.546221956780653],
+                    [0.04706796117405942, 6.540411891912922],
+                    [0.04353140115403941, 6.534493565202768],
+                    [0.03440130132367251, 6.536261845606205],                  
+                    [0.03328259335290622, 6.53604532126209],
+                    [0.02530728818924918, 6.529260897960207],
+                    [0.019568999735033708, 6.517017476902894],
+                    [0.022209669897350993, 6.51223890277896],
+                    [0.024502853767884383, 6.511371211523109],
+                    [0.04013087624328811, 6.511886220638654],
+                    [0.04771911415270071, 6.508050406985715],
+                    [0.04838621227550084, 6.505048465781683],                  
+                    [0.05347283277899355, 6.508717504927972],
+                    [0.052138637276243634, 6.512469931327586],
+                    [0.0873280325527878, 6.516138970487055],
+                    [0.08957948573680088, 6.513387191127337],
+                    [0.09349868168807778, 6.513970901900611],
+                    [0.09508303737503306, 6.515638646967107],
+                    [0.1072575579568957, 6.510718798941876],
+                    [0.10642368686328586, 6.500212005022956],                  
+                    [0.11226078403536491, 6.495625706090093],
+                    [0.1117604614654251, 6.490038760117334],
+                    [0.11476239675598425, 6.492123441450452],
+                    [0.11534610635947842, 6.494625059050196],
+                    [0.12543594184751294, 6.495792480596743],
+                    [0.1444481838277114, 6.5257285054996945],
+                    [0.16179267109137846, 6.54040466253818],
+                    [0.2189960102619819, 6.547826128081446],                  
+                    [0.26344102263684954, 6.558749858649151],
+                    [0.2671934090168929, 6.577845540277255],
+                    [0.256603338244471, 6.586517815213405],
+                    [0.2505161282354503, 6.6004434869877775],
+                    [0.2519336978496189, 6.608281889087585],
+                    [0.2432615042243171, 6.627127408449678],
+                    [0.21327481359716596, 6.622558826308331],
+                    [0.2019701096712541, 6.62811205060592],                  
+                    [0.190367905695109, 6.640210145899305],
+                    [0.18081465668763794, 6.6552346904825415],
+                    [0.17611663647788314, 6.661966214679136],
+                    [0.1696656218718481, 6.662106454763935],
+                    [0.1662297543421428, 6.665822817081984],
+                    [0.16293412590631662, 6.665892937124381],
+                    [0.15886717943510273, 6.67325554157624],
+                    [0.001700217069235652, 6.5244272351451125],                  
+                    [0.004076753814713189, 6.527595950771453],
+                    [0.003522495584076861, 6.528444818104129],
+                    [0.002188299516320492, 6.527381630624238],
+                    [0.0007498693523692973, 6.527861107330526],
+                    [-0.0015537035848856514, 6.525620074820001],
+                    [-0.004868347037317886, 6.528382277656887],
+                    [-0.012974941973140655, 6.524190770570913],
+                    [-0.012380807787299242, 6.515080712998578],                  
+                    [-0.010045964694039632, 6.516373215410286],
+                    [-0.008002976952584954, 6.5138090572858784],
+                    [-0.0083990664068186, 6.511526331169775],
+                    [-0.0071899512301075285, 6.512631212276329],
+                    [-0.005668133797698915, 6.512068348257747],
+                    [-0.004271397236819716, 6.513214922992281],
+                    [-0.0028642373226104912, 6.513360850685601],
+                    [-0.0016134284589752808, 6.515226640554517],                  
+                    [-0.001238185814566158, 6.51720708782098],
+                    [0.00121131478146079, 6.5195732011340715],
+                    [0.0004087124737998735, 6.5212930633580966],
+                    [0.0010445403254210975, 6.5224813317416945],
+                    [0.0025455109027522553, 6.522668953061674],
+                    [0.0016324767176829219, 6.52368594005635],
+                    [0.0016200811439329647, 6.5243429063626674],
+                    [0.002301838567136206, 6.525483300584643],                  
+                ],
+            },
+            "pague": {
+                name: "Pagué",
+                color: "#77efc2",
+                center: [1.637, 7.417],
+                area: "142 km²",
+                population: "7.500 (2021)",
+                capital: "Santo António",
+                description: "Localizado na ilha do Príncipe, é um dos dois distritos que formam essa ilha.",
+                coordinates: [
+                    [1.6425196833506701, 7.421321529096157],
+                    [1.641338020929905, 7.424583802294616],
+                    [1.6439285876888332, 7.426698028247673],                  
+                    [1.6460192180301996, 7.430881012842051],
+                    [1.6465645995204619, 7.435814206616594],
+                    [1.6488938311747223, 7.436564415784184],
+                    [1.64857569237771, 7.439133313842902],
+                    [1.6433604812314249, 7.440031291506968],
+                    [1.6403040657546788, 7.442622923286402],
+                    [1.640928983779053, 7.443884638761027],
+                    [1.6390655911926926, 7.444327944202668],                  
+                    [1.6381338942626382, 7.445589659698131],
+                    [1.6380089104964457, 7.447419715394829],
+                    [1.6413607452042884, 7.449397539625724],
+                    [1.6397132339352392, 7.450841124017483],
+                    [1.6398382176048065, 7.455046842185279],
+                    [1.6365091046379971, 7.454467135095124],
+                    [1.6331686239982852, 7.451705001307235],
+                    [1.631623365788984, 7.456808697089875],                  
+                    [1.6342821181425542, 7.456922365145569],
+                    [1.6340321501223865, 7.4582181809804995],
+                    [1.6306007677784895, 7.458877455758141],
+                    [1.6305894055445518, 7.461275851826726],
+                    [1.6271693795139008, 7.460889380466102],
+                    [1.625669565589184, 7.4624238992309255],
+                    [1.6239765924847664, 7.460241472524209],
+                    [1.6174660182967835, 7.454546702742734],                  
+                    [1.6141823176303791, 7.450272783740085],
+                    [1.6169946059703821, 7.445145795703973],
+                    [1.615644835491694, 7.439230162295063],
+                    [1.6028219721721852, 7.428427701042771],
+                    [1.603978925533862, 7.426723741439455],
+                    [1.6014400546890872, 7.424376778099453],
+                    [1.5930199797903462, 7.425084082044071],
+                    [1.5851783522934595, 7.430035209973447],                  
+                    [1.5761475888140881, 7.429231455424274],
+                    [1.5695592846060487, 7.42768824663751],
+                    [1.5610426656490175, 7.423315821898506],
+                    [1.5560933691753671, 7.426209338282234],
+                    [1.551915382766596, 7.420293704942424],
+                    [1.5574431784012008, 7.417593089722074],
+                    [1.5476088342320258, 7.4038649619201005],
+                    [1.5434951079915193, 7.401132196289921],                  
+                    [1.53512867094697, 7.405452206735237],
+                    [1.5269654400955681, 7.402622990781982],
+                    [1.5271904114379427, 7.398700668676239],
+                    [1.5386317801326734, 7.39786476391742],
+                    [1.5362856617731637, 7.3827541783504955],
+                    [1.5337145702195352, 7.3837829841487235],
+                    [1.5348715618012507, 7.385904896107569],
+                    [1.5362856617731637, 7.382979229618857],                  
+                    [1.5396280762311383, 7.3810502186557265],
+                    [1.5496231495684751, 7.375134585179751],
+                    [1.5463771663155987, 7.3705371090616225],
+                    [1.5478233972705389, 7.364878676783193],
+                    [1.5580755382582212, 7.356905431846927],
+                    [1.5579791234680673, 7.347839080491938],
+                    [1.5526762978894553, 7.345234915815174],
+                    [1.552676297904531, 7.341280443351422],                  
+                    [1.5598752821191126, 7.337647472876427],
+                    [1.5787724986296614, 7.33822617595502],
+                    [1.5818256043043395, 7.335589860963943],
+                    [1.5870962180970678, 7.334239553353768],
+                    [1.5934273646151924, 7.335911362757597],
+                    [1.5959662454196706, 7.333178597251388],
+                    [1.5994692528056782, 7.328291769709807],
+                    [1.6031650798028756, 7.327905967535471],                  
+                    [1.6088855642021773, 7.334239553313121],
+                    [1.6050290596338248, 7.34092679106054],
+                    [1.6009154468216056, 7.342148497945934],
+                    [1.6021366764876968, 7.346585222950793],
+                    [1.6005297952069453, 7.351246999596945],
+                    [1.6050290597026393, 7.361213556056887],
+                    [1.6048040967156838, 7.363624819646484],
+                    [1.6071501380766235, 7.364750075988294],                  
+                    [1.6102353390506043, 7.363303317834537],
+                    [1.6150559564792173, 7.365650281286316],
+                    [1.6166306889448183, 7.3685437975938335],
+                    [1.6229296065803818, 7.369604753573255],
+                    [1.6254363134072474, 7.368061544855589],
+                    [1.6318637523165096, 7.367257790317595],
+                    [1.6337919799427552, 7.364332123828884],
+                    [1.6411835020109733, 7.36429997364769],                  
+                    [1.6455219915373225, 7.369636903808306],
+                    [1.6461647299007705, 7.371855266310734],
+                    [1.6498283346132638, 7.3721767681226815],
+                    [1.655870054129915, 7.368511647442107],
+                    [1.6558379173735704, 7.366550486389235],
+                    [1.6567709170762264, 7.366657782419296],
+                    [1.6571891667114103, 7.367430258591169],
+                    [1.6588993728904662, 7.367411940073686],                  
+                    [1.6647233026024095, 7.369263029601777],
+                    [1.670425883914159, 7.365985690757484],
+                    [1.673307501201789, 7.368504386400515],
+                    [1.680496359335874, 7.368200929102745],
+                    [1.683681287996438, 7.3725707142182415],
+                    [1.6800977231122354, 7.375423528973731],
+                    [1.6808269701837733, 7.37808428035584],
+                    [1.6795829603174175, 7.378331043577412],                  
+                    [1.6806339342187735, 7.385304786941191],
+                    [1.6804087255892723, 7.387793876947366],
+                    [1.6814489748628059, 7.389607050270255],
+                    [1.6833149875811562, 7.390679933842303],
+                    [1.6849557904313193, 7.394499399490701],
+                    [1.6876153895002997, 7.395990707712815],
+                    [1.6885376689842087, 7.39477834922791],                  
+                    [1.6937496121308504, 7.393490888908223],
+                    [1.6925485071497444, 7.396688082021419],
+                    [1.6904251232802818, 7.398479797643368],
+                    [1.693052542355325, 7.402116873058747],
+                    [1.6969775781542094, 7.401226379677333],
+                    [1.7003127799160986, 7.40179500800002],
+                    [1.701084915835461, 7.404230453785543],
+                    [1.698135783926071, 7.40416608074816],                  
+                    [1.6956906820866704, 7.402073957739942],
+                    [1.6918299886215464, 7.404219724926083],
+                    [1.6906503307549492, 7.406344034513013],
+                    [1.691454643004644, 7.409047701176287],
+                    [1.6889658484239922, 7.411659791608993],
+                    [1.688708468212714, 7.412496640795189],
+                    [1.6905315773441807, 7.415393426661488],
+                    [1.6875717052049222, 7.419770791704617],                  
+                    [1.687764740479449, 7.420629098562254],
+                    [1.6872714280352397, 7.422646119782146],
+                    [1.6854912126145891, 7.423826291765653],
+                    [1.6841399637123706, 7.4248777176662575],
+                    [1.6841828605173195, 7.427087857824674],
+                    [1.6857485932896303, 7.42796762255518],
+                    [1.687078392705206, 7.4306927468281785],                  
+                    [1.6845474833018605, 7.432151868463782],
+                    [1.684375896113184, 7.435724570942489],
+                    [1.6877969129745032, 7.439565494226722],
+                    [1.6916147178079535, 7.439941003493555],
+                    [1.6926549610875787, 7.441196277308116],
+                    [1.6909819922832738, 7.441400125186804],
+                    [1.691003440581089, 7.441378667563517],
+                    [1.6899631964421666, 7.442430093464122],                  
+                    [1.6897916097181438, 7.444253995592212],
+                    [1.688611950600151, 7.444221809164063],
+                    [1.6875180842677193, 7.445659473150606],
+                    [1.6881508109528816, 7.447740867332598],
+                    [1.6832713031725002, 7.451356485083317],
+                    [1.6812658755795284, 7.456345393797438],
+                    [1.6806116982271653, 7.461387946794269],
+                    [1.6787349586108775, 7.461484506317449],                  
+                    [1.6776410867374745, 7.462600305232378],
+                    [1.6745310554534931, 7.458931043363414],
+                    [1.6693552107676157, 7.4619212065596585],
+                    [1.6683271572909588, 7.4591966110315076],
+                    [1.6744052902189595, 7.451708483968823],
+                    [1.668500705762853, 7.445271155852991],
+                    [1.6648359095466647, 7.445072377991495],
+                    [1.663202202939147, 7.447391453072312],                  
+                    [1.6607737177433852, 7.444652735826182],
+                    [1.6609503349098653, 7.435111398225806],
+                    [1.6556738890433143, 7.430097778637599],
+                    [1.650419506357971, 7.428220432126718],
+                    [1.6422509006783965, 7.4205122680932485],
+                    [1.514115209085537, 7.4253239218303975],
+                    [1.5165570313560264, 7.4291323959241335],
+                    [1.5164388787389078, 7.4312598884377365],
+                    [1.5116602559344077, 7.432638818713469],                  
+                    [1.5101111396855866, 7.4318771238424235],
+                    [1.5101242677938769, 7.430248672850619],
+                    [1.5130912182618792, 7.427083699503055],
+                    [1.5138263912100924, 7.425113799091064],
+                ],
+            }
+        };
+        
+        // Dados dos pontos turísticos com galeria de fotos
+        const tourismData = [
+            {
+                id: 1,
+                name: "Cascata de São Nicolau",
+                description: "Entre a florestação verdejante, a refrescar a encosta da montanha, correm as águas da Cascata de São Nicolau. Este é um dos pontos a não perder em São Tomé.",
+                coordinates: [0.2859437459854965, 6.62535663824405],
+                type: "nature",
+                district: "mezochi",
+                icon: "mountain",
+                exactCoords: "0°17'50\"N 6°38'10\"E",
+                photos: [
+                    {url: "img/Cascata-de-São-Nicolau.jpg",},
+                    {url: "img/cascata2.jpg",},
+                    {url: "img/Cascata_abre.jpg",}
+                ]
+            },
+            {
+                id: 2,
+                name: "Pico cao Grande",
+                description: "O Pico Cão Grande é uma das formações geológicas mais impressionantes de São Tomé. Com seus 370 metros de altura, ele se destaca no horizonte.",
+                coordinates: [0.11824776597720249, 6.5659350538588415],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                exactCoords: "0°12'23.0\"N 6°36'39.4\"E",
+                photos: [
+                    {url: "img/pico_cao.webp",},
+                    {url: "img/picodocao2.0.png",},
+                    {url: "img/picocao1.jpg",}
+                      
+                ]
+            },
+            {
+                id: 3,
+                name: "Roça Agostinho Neto",
+                description: "Antiga roça de cacau, uma das maiores e mais bem preservadas do país. Mostra a história colonial e a produção de cacau que foi base da economia.",
+                coordinates: [0.3671275955022919, 6.643745884633869],
+                type: "culture",
+                district: "lobata",
+                icon: "landmark",
+                exactCoords: "0°21'58.7\"N 6°38'40.2\"E",
+                photos: [
+                    {url: "img/roca-agostinho-neto-sao-tome2.webp",},
+                    {url: "img/Roça Agostinho Neto3.jpg",},
+                    {url: "img/RoçaAgostinhoNeto4.webp",}
+                    
+                ]
+            },
+            {
+                id: 4,
+                name: "Praia dos Tamarindos",
+                description: "Uma das praias mais populares, com águas calmas e muitos coqueiros. Ideal para famílias e para a prática de esportes aquáticos.",
+                coordinates: [0.4091031141725395, 6.646106278450867],
+                type: "beach",
+                district: "lobata",
+                icon: "umbrella-beach",
+                exactCoords: "0°24'26\"N 6°38'01\"E",
+                photos: [
+                    {url: "img/praia_tambarino3.jpg",},
+                    {url: "img/praia tambarino.webp",},
+                    {url: "img/praia-dos-tamarindos2.jpg",}
+                ]
+            },
+            {
+                id: 5,
+                name: "Catedral de São Tomé",
+                description: "Igreja histórica no centro da capital, construída no século XVI. Representa a herança religiosa e arquitetônica da ilha.",
+                coordinates: [0.3386976872354314, 6.732772884272554],
+                type: "culture",
+                district: "aguegua",
+                icon: "church",
+                exactCoords: "0°20'17\"N 6°44'03\"E",
+                photos: [
+                    {url: "img/catedral4.jpg",},
+                    {url: "img/catedral2.jpg",},
+                    {url: "img/catedral.jpg",}
+                ]
+            },
+            {
+                id: 6,
+                name: "Lagoa Azul",
+                description: "Uma bela lagoa de águas cristalinas perfeita para snorkeling. Rica em vida marinha e com formação geológica única.",
+                coordinates: [0.40632714956485166, 6.608895930843495],
+                type: "beach",
+                district: "lobata",
+                icon: "water",
+                exactCoords: "0°24'28.4\"N 6°39'47.9\"E",
+                photos: [
+                    {url: "img/LagoaAzul4.jpg",},
+                    {url: "img/LagoaAzul5.jpg",},
+                    {url: "img/Lagoa6Azul.jpg",}
+                ]
+            },
+            {
+                id: 7,
+                name: "Lagoa Amélia",
+                description: "Uma bela lagoa de águas cristalinas perfeita para snorkeling. Rica em vida marinha e com formação geológica única.",
+                coordinates: [0.2818787460876256, 6.59114693639406],
+                type: "nature",
+                district: "mezochi",
+                icon: "water",
+                exactCoords: "0°16'59\"N 6°35'39\"E",
+                photos: [
+                    {url: "img/lagoa.webp",},
+                    {url: "img/lagoa-amelia2.jpg",},
+                    {url: "img/Lagoa-Amelia3.webp",}
+                ]
+            },
+            {
+                id: 8,
+                name: "Cascata Bombaim",
+                description: "Duas cascatas que fica no meio de um jardim tropical com vista para um pico imponente. O ar é de uma pureza única, cheira à terra, a flor e a floresta.",
+                coordinates: [0.2568691121710345, 6.631208379692711],
+                type: "nature",
+                district: "mezochi",
+                icon: "water",
+                exactCoords: "0°15'18\"N 6°37'48\"E",
+                photos: [
+                    {url: "img/bombain02.jpg",},
+                    {url: "img/bombain03.jpg",},
+                    {url: "img/bombaim.jpg",}
+                ]
+            },
+            {
+                id: 9,
+                name: "Trilha costeira(sul)",
+                description: "A trilha costeira no sul da Ilha de São Tomé é considerada uma das experiências mais impressionantes para os amantes de caminhadas,Ponto de Partida Principal:Porto Alegre.percurso,Sul Pico Cão Grande,Praia Jalé e Praia Piscina,Rio Malanza,Ponta Baleia e Ilhéu das Rolas,Boca do Inferno.",
+                coordinates: [0.03476941441259906, 6.533681334913149],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                exactCoords: "0°02'12\"N 6°38'52\"E",
+                photos: [
+                    {url: "img/trilha3.webp",},
+                    {url: "img/trilha4.jpg",},
+                    {url: "img/trilha5.webp",}
+                ]
+            },
+            {
+                id: 10,
+                name: "Pico Papagaio",
+                description: "Elevando-se a cerca de 680 metros, este pico de origem vulcânica destaca-se pela sua forma singular que se assemelha à cabeça de um papagaio.",
+                coordinates: [1.614656881216416, 7.392852563761552],
+                type: "nature",
+                district: "pague",
+                icon: "mountain",
+                exactCoords: "1°36'51\"N 7°23'33\E",
+                photos: [
+                    {url: "img/papagaio.jpg",},
+                    {url: "img/papagaio2.webp",},
+                    {url: "img/papagaio3.jpg",}
+                ]
+            },
+            {
+                id: 11,
+                name: "Parque Natural Obô do Príncipe",
+                description: " Reconhecido pela sua biodiversidade única e florestas tropicais primárias, o parque faz parte da Reserva Mundial da Biosfera da UNESCO.",
+                coordinates: [1.5796299823240836, 7.380568659521484],
+                type: "nature",
+                district: "pague",
+                icon: "mountain",
+                exactCoords: "1.58°N 7.38°E",
+                photos: [
+                    {url: "img/parque5.png",},
+                    {url: "img/parque4.webp",},
+                    {url: "img/parque3.jpg",}
+                ]
+            },
+            {
+                id: 12,
+                name: "Parque Natural Obô de São Tomé",
+                description: "Vasta zona de floresta tropical, cascatas e falésias, composta por trilhos, avifauna abundante e quintas tradicionais turísticas,ele não está limitado a apenas um distrito; ele abrange cerca de 30% da ilha de São Tomé e estende-se por partes de quatro distritos:Lobata,Caué,Lembá e Mé-Zóchi.",
+                coordinates: [0.20361291035334278, 6.549519381232078],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                exactCoords: "1.58°N 7.38°E",
+                photos: [
+                    {url: "img/ObôdeSãoTomé3.webp",},
+                    {url: "img/Obô de São Tomé.webp",},
+                    {url: "img/ObôdeSãoTomé2.webp",}
+                ]
+            },
+            {
+                id: 13,
+                name: "Jardim Botânico do Bom Sucesso",
+                description: "Biodiversidade: Alberga um herbário com mais de 1000 amostras e cerca de 400 espécies de plantas endémicas, incluindo orquídeas raras.",
+                coordinates: [0.2889077038885042, 6.612368504625151],
+                type: "nature",
+                district: "mezochi",
+                icon: "mountain",
+                photos: [
+                    {url: "img/botanico.webp",},
+                    {url: "img/botanico1.jpg",},
+                    {url: "img/botanico2.jpg",}
+                ]
+            },
+            {
+                id: 14,
+                name: "Cascata-Praia-Pesqueira",
+                description: "Local popular para banhos, com espaço suficiente para nadar e mergulhar em segurança.",
+                coordinates: [0.09903244748980321, 6.62051392290193],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                photos: [
+                    {url: "img/Cascata-Praia-Pesqueira4.jpg",},
+                    {url: "img/Cascata-Praia-Pesqueira01.jpg",},
+                    {url: "img/Cascata-Praia-Pesqueira3.jpg",}
+                ]
+            },
+            {
+                id: 15,
+                name: "Marco do Equador",
+                description: "Foi estabelecido com base nas medições do geógrafo e oficial da marinha Gago Coutinho, que comprovou a passagem da linha pelo ilhéu entre 1915 e 1918.",
+                coordinates: [0.0003741689022398238, 6.521996829951594],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                photos: [
+                    {url: "img/Equador2.webp",},
+                    {url: "img/Equador3.jpg",},
+                    {url: "img/Equador1.jpg",}
+                ]
+            },
+            {
+                id: 16,
+                name: "Ilhéu das Rolas",
+                description: "Local onde podes estar com um pé no Hemisfério Norte e outro no Hemisfério Sul ao mesmo tempo. O monumento tem um mapa-múndi em mosaico no chão que é o ponto preferido para fotos.",
+                coordinates: [-0.0036594940653439214, 6.5224054074776205],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                photos: [
+                    {url: "img/ilheu.jpg",},
+                    {url: "img/Ilheu_das_Rolas.jpg",},
+                    {url: "img/ilheu4.jpg",}
+                ]
+            },
+            {
+                id: 17,
+                name: "Praia Boi",
+                description: "Uma praia de areia dourada rodeada por uma densa barreira de coqueiros e vegetação tropical, mantendo um aspeto quase intocada.",
+                coordinates: [1.6820568670949896, 7.459857530257224],
+                type: "beach",
+                district: "pague",
+                exactCoords: "0° 00' 11\" S 6° 31' 44\" E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/Boi3.jpg",},
+                    {url: "img/boi2.jpg",},
+                    {url: "img/boi1.jpg",}
+                ]
+            },
+            {
+                id: 18,
+                name: "Praia Café",
+                description: "Considerada por muitos como a praia mais bonita da Ilha do Príncipe, é um cenário digno de postal com águas azul-turquesa e palmeiras.",
+                coordinates: [0.00032304712198352655, 6.519170093211055],
+                type: "beach",
+                district: "caué",
+                exactCoords: "0° 00' 25\" N 6° 31' 35 E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/cafe3.jpg",},
+                    {url: "img/cafe.jpg",},
+                    {url: "img/cafe2.jpg",}
+                ]
+            },
+            {
+                id: 19,
+                name: "Praia Bateria",
+                description: "Encontra-se numa zona muito próxima da intersecção entre a Linha do Equador e o Meridiano de Greenwich o centro do mundo.",
+                coordinates: [-0.0067847502504771685, 6.513053309409528],
+                type: "beach",
+                district: "caué",
+                exactCoords: "0° 00' 21\" S 6° 31' 11 E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/bateria.jpg",},
+                    {url: "img/bateria3.webp",},
+                    {url: "img/batria4.webp",}
+                ]
+            },
+            {
+                id: 20,
+                name: "Praia piscina",
+                description: "Recebe este nome porque, durante a maré alta, as formações rochosas na areia retêm a água, criando uma autêntica piscina natural.",
+                coordinates: [0.0282651015246492, 6.5117810906376645],
+                type: "beach",
+                district: "caué",
+                exactCoords: "0° 02' 13\" N  6° 31' 36 E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/piscina02.jpg",},
+                    {url: "img/piscina01.jpg",},
+                    {url: "img/piscina4.jpg",}
+                ]
+            },
+            {
+                id: 21,
+                name: "Praia jalé",
+                description: "Praia insular tranquila com ampla faixa de areia, águas temperadas e nidificação de tartarugas marinhas.",
+                coordinates: [0.054813633061708146, 6.515077711753022],
+                type: "beach",
+                district: "caué",
+                exactCoords: "0.0150° \" N , 6.5330° E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/Jalé.jpg",},
+                    {url: "img/img/praia-jale1.jpg",},
+                    {url: "img/jale3.webp",}
+                ]
+            },
+            {
+                id: 22,
+                name: "Praia Banana",
+                description: "Oferece águas cristalinas de tons turquesa e esmeralda, areia dourada fina e uma densa vegetação tropical que chega quase até ao mar.",
+                coordinates: [1.690529239095783, 7.441877679995425],
+                type: "beach",
+                district: "pague",
+                exactCoords: "1.6608° N, 7.4428° E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/banana.jpg",},
+                    {url: "img/banana1.jpg",},
+                    {url: "img/banana2.jpg",}
+                ]
+            },
+            {
+                id: 23,
+                name: "Praia de Santana",
+                description: "Oferece águas cristalinas de tons turquesa e esmeralda, areia dourada fina e uma densa vegetação tropical que chega quase até ao mar.",
+                coordinates: [0.24534527470728162, 6.747526590739034],
+                type: "beach",
+                district: "cantagalo",
+                exactCoords: "0.2455° N, 6.7455° E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/santana.webp",},
+                    {url: "img/santana1.jpg",},
+                    {url: "img/santana2.webp",}
+                ]
+            },
+            {
+                id: 24,
+                name: "Praia Micondó",
+                description: "Ao contrário das praias de areia extensa, é uma pequena baía encaixada entre rochas e emblemáticos embondeiros (baobás), onde as águas assumem um tom azul-turquesa brilhante.",
+                coordinates: [0.16891893901375707, 6.678731391420458],
+                type: "beach",
+                district: "cantagalo",
+                exactCoords: "0.1667° N,6.6833° E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/micondo.jpg",},
+                    {url: "img/micondo1.jpg",},
+                    {url: "img/micondo2.jpg",}
+                ]
+            },
+            {
+                id: 25,
+                name: "praia seis ondas",
+                description: "Deve-se à lenda local (e observação comum) de que as ondas chegam à costa em séries de sete.",
+                coordinates: [0.20153996472707159, 6.706397786451745],
+                type: "beach",
+                district: "cantagalo",
+                exactCoords: " 0.2339° N, 6.7444° E ",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/sete.jpg",},
+                    {url: "img/sete1.jpg",},
+                    {url: "img/sete2.jpg",}
+                ]
+            }, 
+            {
+                id: 26,
+                name: "Boca do Inferno",
+                description: "Boca do Inferno vem do som estrondoso que as ondas fazem ao bater nas rochas e do fumo (pulverização da água) que se assemelha a vapor.",
+                coordinates: [0.21351607653959967, 6.726464655527271],
+                type: "beach",
+                district: "cantagalo",
+                exactCoords: "0.2208° N,6.7417° E",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/boca de inferno.jpg",},
+                    {url: "img/boca1.jpg",},
+                    {url: "img/boca3.jpg",}
+                ]
+            },
+            {
+                id: 27,
+                name: "Praia das Conchas",
+                description: "É uma praia selvagem e curta, famosa pelas suas águas muito calmas e rasas, ideais para crianças.",
+                coordinates: [0.4254327607984783, 6.625736049516707],
+                type: "beach",
+                district: "lobata",
+                exactCoords: "0.4089° N,6.6194° E ",
+                icon: "umbrella-beach",
+                photos: [
+                    {url: "img/conchas1.jpg",},
+                    {url: "img/conchas.jpg",},
+                    {url: "img/conchas2.jpg",}
+                ]
+            },
+            {
+                id: 28,
+                name: "Roça Agua izé",
+                description: "Foi uma das maiores e mais produtivas roças de São Tomé. No seu auge, funcionava como uma autêntica cidade autossuficiente com milhares de trabalhadores.",
+                coordinates: [0.21800203247444236, 6.725137207558599],
+                type: "culture",
+                district: "cantagalo",
+                exactCoords: "0.2236° N,6.7275° E",
+                icon: "landmark",
+                photos: [
+                    {url: "img/Roça_Água_Izé.jpg",},
+                    {url: "img/ize.jpg",},
+                    {url: "img/ize2.jpg",}
+                ]
+            },
+            {
+                id: 29,
+                name: "Roça monte café",
+                description: "A roça mantém o seu traçado colonial imponente, rodeada por montanhas e nevoeiro, oferecendo um cenário muito diferente das praias costeiras.",
+                coordinates: [0.29971681474272227, 6.640105338678512],
+                type: "culture",
+                district: "mezochi",
+                exactCoords: "0.3019° N,6.6403° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/Cafe_64.jpg",},
+                    {url: "img/ChatGPT Image 6_03_2026, 12_35_26.png",},
+                    {url: "img/cafe01.jpg",}
+                ]
+            },
+            {
+                id: 30,
+                name: "Roça São João dos Angolares",
+                description: "É a casa do famoso Chef João Carlos Silva (do programa Na Roça com os Tans). O almoço de degustação na roça é considerado uma das melhores experiências culinárias de São Tomé e Príncipe.",
+                coordinates: [0.14146114279133812, 6.646871641019519],
+                type: "culture",
+                district: "caué",
+                exactCoords: "0.1383° N,6.6453° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/Roca_de_Sao_Joao_Angolares c.jpg",},
+                    {url: "img/Roça_S.João_dos_Angolares_2.jpg",},
+                    {url: "img/Roca_de_Sao_Joao_Angolares3.jpg",}
+                ]
+            },
+            {
+                id: 31,
+                name: "Roça Diogo Vaz",
+                description: "É atualmente uma das roças mais dinâmicas e conhecidas internacionalmente devido à sua marca própria de chocolate tree-to-bar (da árvore à barra).",
+                coordinates: [0.3159418731504367, 6.499595607558232],
+                type: "culture",
+                district: "lemba",
+                exactCoords: "0.3850° N,6.5742° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/Roca-Diogo-Vaz-passeio-ao-norte-de-sao-tome-01.webp",},
+                    {url: "img/roca-diogo-vaz.avif",},
+                    {url: "img/Roca-Diogo-Vaz.jpg",}
+                ]
+            },
+            {
+                id: 32,
+                name: "Roça Boa Entrada",
+                description: "O edifício principal (Casa Grande) e as antigas infraestruturas de produção de cacau são exemplos magníficos do estilo arquitetónico da época áurea das roças.",
+                coordinates: [0.35294461168032315, 6.662929185783925],
+                type: "culture",
+                district: "lobata",
+                exactCoords: "0.3458° N,6.6667° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/entrada.jpg",},
+                    {url: "img/entrada1.webp",},
+                    {url: "img/entrada3.jpg",}
+                ]
+            },
+            {
+                id: 33,
+                name: "Roça Sundy",
+                description: "Atualmente, a casa principal da roça foi convertida no Sundy Praia & Roça Sundy, um hotel de luxo que mantém a traça colonial e oferece uma experiência de imersão na natureza.",
+                coordinates: [1.669949623029798, 7.383716862227271],
+                type: "culture",
+                district: "pague",
+                exactCoords: "1.6644° N,7.3853° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/sundy1.webp",},
+                    {url: "img/sundy.jpg",},
+                    {url: "img/sundy2.jpg",}
+                ]
+            },
+            {
+                id: 34,
+                name: "Roça Belo Monte",
+                description: "Atualmente, a casa principal funciona como um hotel de charme (Belo Monte Hotel & Museum), que preserva o estilo colonial com um toque moderno, roça que se acede à famosa Praia Banana.",
+                coordinates: [1.6855020005623955, 7.443590271212873],
+                type: "culture",
+                district: "pague",
+                exactCoords: "1.6931° N, 7.4247° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/belo01.jpg",},
+                    {url: "img/belo1.jpg",},
+                    {url: "img/belo2.jpg",}
+                ]
+            },
+            {
+                id: 35,
+                name: "Roça Porto-Real",
+                description: "A entrada da roça é famosa pela sua longa e imponente avenida ladeada por palmeiras imperiais, que criam um cenário fotográfico único,sendo uma das maiores e mais importantes roças desta ilha.",
+                coordinates: [1.6267794323844877, 7.404908291851341],
+                type: "culture",
+                district: "pague",
+                exactCoords: "1.6433° N,7.4086° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/real01.jpg",},
+                    {url: "img/real.jpg",},
+                    {url: "img/real2.webp",}
+                ]
+            },
+            {
+                id: 36,
+                name: "Capital",
+                description: "Localiza-se na Ilha de São Tomé, no Distrito de Água Grande. É o centro político, económico e a maior cidade do país.",
+                coordinates: [0.3411202345478858, 6.730111230431364],
+                type: "city",
+                district: "aguegua",
+                exactCoords: "0.3302° N,6.7333° E ",
+                icon: "landmark",
+                photos: [
+                    {url: "img/capital1.jpg",},
+                    {url: "img/capital.jpg",},
+                    {url: "img/capital2.jpg",}
+                ]
+            },
+            {
+                id: 37,
+                name: "Museu ou Forte de São Sebastião",
+                description: " Museu ou Forte de São Sebastião, construído pelos portugueses em 1575, é a edificação defensiva mais antiga da cidade. Foi erguido para proteger o porto de ataques de piratas e de outras potências coloniais.",
+                coordinates: [0.3459894283031711, 6.739428351736674],
+                type: "city",
+                district: "aguegua",
+                exactCoords: "0.3428° N,6.7411° E",
+                icon: "landmark",
+                photos: [
+                    {url: "img/muse2.jpg",},
+                    {url: "img/museu1.jpg",},
+                    {url: "img/museu3.avif",}
+                ]
+            },
+            {
+                id: 38,
+                name: "Pico de São Tomé",
+                description: "O trilho até ao topo atravessa floresta de altitude e floresta de nuvens, a subida é considerada difícil. Geralmente leva 2 dias (com acampamento na Mesa),onde se encontram muitas espécies de aves e plantas endémicas (que só existem ali).",
+                coordinates: [0.11817266428690128, 6.566031613032931],
+                type: "nature",
+                district: "caué",
+                icon: "mountain",
+                exactCoords: "0.2681° N\"N 6.5419°\E",
+                photos: [
+                    {url: "img/picocao2.jpg",},
+                    {url: "img/picocao3.jpg",},
+                    {url: "img/picocao4.jpg",}
+                ]
+            },
+            
+            
+
+
+            
+
+
+        ];
+        
+        // Objeto para armazenar os marcadores e camadas do mapa
+        const markers = {};
+        const districtLayers = {};
+        
+        // Ícones para os pontos turísticos
+        const iconColors = {
+            "beach": "#ff6b6b",
+            "nature": "#4ecdc4",
+            "culture": "#ffd166",
+            "city": "#9d4edd"
+        };
+        
+        // Sistema de lightbox
+        let currentGallery = [];
+        let currentPhotoIndex = 0;
+        
+        // Sistema de comentários
+        let comments = [];
+        
+        // Função para criar ícones personalizados
+        function createCustomIcon(type) {
+            return L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background-color: ${iconColors[type]}; width: 20px; height: 20px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.5);"></div>`,
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+            });
+        }
+        
+        // Função para converter coordenadas decimais para graus, minutos e segundos
+        function decimalToDMS(lat, lng) {
+            const latDir = lat >= 0 ? 'N' : 'S';
+            const lngDir = lng >= 0 ? 'E' : 'O';
+            
+            const latAbs = Math.abs(lat);
+            const lngAbs = Math.abs(lng);
+            
+            const latDeg = Math.floor(latAbs);
+            const latMin = Math.floor((latAbs - latDeg) * 60);
+            const latSec = Math.round(((latAbs - latDeg) * 3600 - latMin * 60) * 100) / 100;
+            
+            const lngDeg = Math.floor(lngAbs);
+            const lngMin = Math.floor((lngAbs - lngDeg) * 60);
+            const lngSec = Math.round(((lngAbs - lngDeg) * 3600 - lngMin * 60) * 100) / 100;
+            
+            return {
+                lat: `${latDeg}°${latMin}'${latSec}"${latDir}`,
+                lng: `${lngDeg}°${lngMin}'${lngSec}"${lngDir}`
+            };
+        }
+        
+        // Função para atualizar as coordenadas do mouse na interface
+        function updateMouseCoordinates(lat, lng) {
+            const dms = decimalToDMS(lat, lng);
+            
+            document.getElementById('mouseLatitude').textContent = lat.toFixed(4);
+            document.getElementById('mouseLongitude').textContent = lng.toFixed(4);
+            document.getElementById('mouseLatitudeDMS').textContent = dms.lat;
+            document.getElementById('mouseLongitudeDMS').textContent = dms.lng;
+        }
+        
+        // Função para abrir lightbox com galeria de fotos
+        function openLightbox(photos, startIndex = 0) {
+            currentGallery = photos;
+            currentPhotoIndex = startIndex;
+            
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            lightboxImg.src = currentGallery[currentPhotoIndex].url;
+            lightboxCaption.textContent = currentGallery[currentPhotoIndex].caption;
+            lightbox.style.display = 'flex';
+            
+            // Impedir scroll do corpo
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Função para fechar lightbox
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Função para navegar na galeria
+        function navigateGallery(direction) {
+            currentPhotoIndex += direction;
+            
+            if (currentPhotoIndex < 0) {
+                currentPhotoIndex = currentGallery.length - 1;
+            } else if (currentPhotoIndex >= currentGallery.length) {
+                currentPhotoIndex = 0;
+            }
+            
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            lightboxImg.src = currentGallery[currentPhotoIndex].url;
+            lightboxCaption.textContent = currentGallery[currentPhotoIndex].caption;
+        }
+        
+        // Função para exibir informações do distrito
+        function showDistrictInfo(districtKey) {
+            const district = districtsData[districtKey];
+            const districtInfoEl = document.getElementById('districtInfo');
+            
+            if (!district) return;
+            
+            districtInfoEl.innerHTML = `
+                <h3 style="color: #000000; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px;">${district.name}</h3>
+                <div class="district-details">
+                    <div class="detail-item">
+                        <span>Área:</span> ${district.area}
+                    </div>
+                    <div class="detail-item">
+                        <span>População:</span> ${district.population}
+                    </div>
+                    <div class="detail-item">
+                        <span>Capital:</span> ${district.capital}
+                    </div>
+                    <div class="detail-item">
+                        <span>Coordenadas:</span> ${district.center[0].toFixed(4)}, ${district.center[1].toFixed(4)}
+                    </div>
+                </div>
+                <p style="margin-top: 15px;">${district.description}</p>
+            `;
+            
+            districtInfoEl.style.display = 'block';
+        }
+        
+        // Função para filtrar pontos turísticos
+        function filterTourism() {
+            const districtFilter = document.getElementById('districtFilter').value;
+            const tourismFilter = document.getElementById('tourismFilter').value;
+            const borderFilter = document.getElementById('districtBorders').value;
+            
+            // Filtrar os dados
+            const filteredData = tourismData.filter(item => {
+                const districtMatch = districtFilter === 'all' || item.district === districtFilter;
+                const typeMatch = tourismFilter === 'all' || item.type === tourismFilter;
+                return districtMatch && typeMatch;
+            });
+            
+            // Atualizar lista
+            updateTourismList(filteredData);
+            
+            // Atualizar marcadores no mapa
+            updateMapMarkers(filteredData);
+            
+            // Atualizar visibilidade das fronteiras
+            updateBorderVisibility(districtFilter, borderFilter);
+            
+            // Se um distrito específico foi selecionado, mostrar suas informações
+            if (districtFilter !== 'all') {
+                showDistrictInfo(districtFilter);
+            } else {
+                document.getElementById('districtInfo').style.display = 'none';
+            }
+        }
+        
+        // Função para atualizar a lista de pontos turísticos
+        function updateTourismList(data) {
+            const tourismListEl = document.getElementById('tourismList');
+            tourismListEl.innerHTML = '';
+            
+            if (data.length === 0) {
+                tourismListEl.innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">Nenhum ponto turístico encontrado com os filtros selecionados.</p>';
+                return;
+            }
+            
+            data.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'tourism-item';
+                
+                const mainPhoto = item.photos && item.photos.length > 0 ? item.photos[0].url : 'https://images.unsplash.com/photo-1585506936724-fa0c19e6e744?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80';
+                
+                itemEl.innerHTML = `
+                    <div class="tourism-photos">
+                        <img src="${mainPhoto}" alt="${item.name}" data-id="${item.id}">
+                    </div>
+                    <div class="tourism-info">
+                        <h4><i class="fas fa-${item.icon}"></i> ${item.name}</h4>
+                        <p>${item.description.substring(0, 100)}...</p>
+                        <div class="tourism-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${districtsData[item.district].name}</span>
+                            <span class="photo-count"><i class="fas fa-camera"></i> ${item.photos ? item.photos.length : 0} fotos</span>
+                        </div>
+                    </div>
+                `;
+                
+                itemEl.addEventListener('click', (e) => {
+                    map.setView(item.coordinates, 13);
+                    if (markers[item.id]) {
+                        markers[item.id].openPopup();
+                    }
+                });
+                
+                const photoEl = itemEl.querySelector('.tourism-photos img');
+                photoEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openLightbox(item.photos, 0);
+                });
+                
+                tourismListEl.appendChild(itemEl);
+            });
+        }
+        
+        // Função para atualizar marcadores no mapa
+        function updateMapMarkers(data) {
+            Object.values(markers).forEach(marker => {
+                if (marker) marker.remove();
+            });
+            
+            data.forEach(item => {
+                const marker = L.marker(item.coordinates, {
+                    icon: createCustomIcon(item.type)
+                }).addTo(map);
+                
+                const dms = decimalToDMS(item.coordinates[0], item.coordinates[1]);
+                
+                let photosHTML = '';
+                if (item.photos && item.photos.length > 0) {
+                    photosHTML = `
+                        <div class="popup-photos">
+                            <img src="${item.photos[0].url}" alt="${item.photos[0].caption}" class="popup-main-photo" data-id="${item.id}" data-index="0">
+                            <div class="popup-thumbnails">
+                    `;
+                    
+                    item.photos.forEach((photo, index) => {
+                        photosHTML += `
+                            <img src="${photo.url}" alt="${photo.caption}" class="popup-thumbnail ${index === 0 ? 'active' : ''}" 
+                                 data-id="${item.id}" data-index="${index}">
+                        `;
+                    });
+                    
+                    photosHTML += `
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                marker.bindPopup(`
+                    <div class="popup-content">
+                        ${photosHTML}
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="popup-details">
+                            <div><strong>Tipo:</strong> ${getTypeName(item.type)}</div>
+                            <div><strong>Distrito:</strong> ${districtsData[item.district].name}</div>
+                            <div><strong>Coordenadas:</strong> ${item.exactCoords}</div>
+                        </div>
+                    </div>
+                `);
+                
+                marker.on('popupopen', function() {
+                    setTimeout(() => {
+                        const thumbnails = document.querySelectorAll('.popup-thumbnail');
+                        const mainPhoto = document.querySelector('.popup-main-photo');
+                        
+                        if (thumbnails && mainPhoto) {
+                            thumbnails.forEach(thumb => {
+                                thumb.addEventListener('click', function() {
+                                    const index = parseInt(this.getAttribute('data-index'));
+                                    const itemId = parseInt(this.getAttribute('data-id'));
+                                    const tourismItem = tourismData.find(item => item.id === itemId);
+                                    
+                                    if (tourismItem && tourismItem.photos && tourismItem.photos[index]) {
+                                        mainPhoto.src = tourismItem.photos[index].url;
+                                        mainPhoto.alt = tourismItem.photos[index].caption;
+                                        
+                                        thumbnails.forEach(t => t.classList.remove('active'));
+                                        this.classList.add('active');
+                                    }
+                                });
+                            });
+                            
+                            mainPhoto.addEventListener('click', function() {
+                                const itemId = parseInt(this.getAttribute('data-id'));
+                                const tourismItem = tourismData.find(item => item.id === itemId);
+                                if (tourismItem && tourismItem.photos) {
+                                    let activeIndex = 0;
+                                    thumbnails.forEach((thumb, index) => {
+                                        if (thumb.classList.contains('active')) {
+                                            activeIndex = index;
+                                        }
+                                    });
+                                    openLightbox(tourismItem.photos, activeIndex);
+                                }
+                            });
+                        }
+                    }, 100);
+                });
+                
+                markers[item.id] = marker;
+            });
+        }
+        
+        // Função para atualizar visibilidade das fronteiras
+        function updateBorderVisibility(districtFilter, borderFilter) {
+            for (const [key, layer] of Object.entries(districtLayers)) {
+                let shouldShow = true;
+                
+                if (borderFilter === 'none') {
+                    shouldShow = false;
+                } else if (borderFilter === 'selected' && districtFilter !== 'all' && key !== districtFilter) {
+                    shouldShow = false;
+                }
+                
+                if (shouldShow && !map.hasLayer(layer)) {
+                    map.addLayer(layer);
+                } else if (!shouldShow && map.hasLayer(layer)) {
+                    map.removeLayer(layer);
+                }
+            }
+        }
+        
+        function getTypeName(type) {
+            const typeNames = {
+                "beach": "Praia",
+                "nature": "Natureza",
+                "culture": "Cultura/História",
+                "city": "Urbano"
+            };
+            return typeNames[type] || type;
+        }
+        
+        function createDistrictLayers() {
+            for (const [key, district] of Object.entries(districtsData)) {
+                const layer = L.polygon(district.coordinates, {
+                    color: district.color,
+                    weight: 3,
+                    fillOpacity: 0.05,
+                    fillColor: district.color,
+                    dashArray: '10, 10',
+                    className: 'district-border'
+                }).addTo(map);
+                
+                layer.bindPopup(`
+                    <h3 style="color: #000000;">${district.name}</h3>
+                    <p>${district.description}</p>
+                    <button onclick="showDistrictInfo('${key}')" style="background: linear-gradient(to right, #228B22, #C8102E); color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; margin-top: 10px;">
+                        Ver detalhes
+                    </button>
+                `);
+                
+                layer.on('click', () => {
+                    showDistrictInfo(key);
+                    document.getElementById('districtFilter').value = key;
+                    filterTourism();
+                });
+                
+                districtLayers[key] = layer;
+            }
+        }
+        
+        // Função para adicionar comentário
+        function addComment(name, comment) {
+            const commentList = document.getElementById('commentListM');
+            const date = new Date();
+            const dateStr = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} às ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+            
+            const commentItem = document.createElement('div');
+            commentItem.className = 'comment-item';
+            commentItem.innerHTML = `
+                <strong><i class="fas fa-user-circle"></i> ${name}</strong>
+                <span>${comment}</span>
+                <div class="comment-date">
+                    <i class="fas fa-clock"></i> ${dateStr}
+                </div>
+            `;
+            
+            commentList.prepend(commentItem);
+            
+            // Salvar comentário no array
+            comments.push({ name, comment, date: dateStr });
+            
+            // Limpar formulário
+            document.getElementById('nameM').value = '';
+            document.getElementById('commentM').value = '';
+        }
+        
+        // Carregar comentários salvos (simulação)
+        function loadComments() {
+            const commentList = document.getElementById('commentListM');
+            commentList.innerHTML = '';
+            
+            // Comentários de exemplo
+            const exampleComments = [
+                
+            ];
+            
+            exampleComments.forEach(comment => {
+                const commentItem = document.createElement('div');
+                commentItem.className = 'comment-item';
+                commentItem.innerHTML = `
+                    <strong><i class="fas fa-user-circle"></i> ${comment.name}</strong>
+                    <span>${comment.comment}</span>
+                    <div class="comment-date">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentItem);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            createDistrictLayers();
+            updateTourismList(tourismData);
+            updateMapMarkers(tourismData);
+            
+            document.getElementById('districtFilter').addEventListener('change', filterTourism);
+            document.getElementById('tourismFilter').addEventListener('change', filterTourism);
+            document.getElementById('districtBorders').addEventListener('change', filterTourism);
+            
+            document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+            document.getElementById('prevBtn').addEventListener('click', () => navigateGallery(-1));
+            document.getElementById('nextBtn').addEventListener('click', () => navigateGallery(1));
+            
+            document.getElementById('lightbox').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeLightbox();
+                }
+            });
+            
+            // Evento do formulário de comentários
+            document.getElementById('commentFormM').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('nameM').value;
+                const comment = document.getElementById('commentM').value;
+                
+                if (name && comment) {
+                    addComment(name, comment);
+                }
+            });
+            
+            map.on('mousemove', function(e) {
+                const {lat, lng} = e.latlng;
+                updateMouseCoordinates(lat, lng);
+                document.getElementById('coordinatesDisplay').innerHTML = 
+                    `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}<br>${decimalToDMS(lat, lng).lat}, ${decimalToDMS(lat, lng).lng}`;
+            });
+            
+            map.setView([0.5, 6.8], 9);
+            
+            // Carregar comentários iniciais
+            loadComments();
+            
+            // Esconder informações do distrito inicialmente
+            document.getElementById('districtInfo').style.display = 'none';
+            
+            // Inicializar coordenadas do mouse com o centro do mapa
+            updateMouseCoordinates(0.5, 6.8);
+        });
+                // ===== SISTEMA DE RESPOSTAS DO CHATBOT - GUIA DO MAPA =====
+        const botResponses = {
+            default: "🗺️ Sou o Guia do Mapa Interativo! 🇸🇹 Posso ajudar com informações sobre distritos (Água Grande, Lembá, Lobata, Mé-Zóchi, Cantagalo, Caué, Pagué), pontos turísticos (Pico Cão Grande, Cascatas, Praias, Roças), e como usar os filtros do mapa. Pergunte sobre qualquer local! 🏝️",
+            
+            saudacao: "🗺️ Olá! Bem-vindo ao Mapa Interativo de São Tomé e Príncipe! 🇸🇹 Sou o seu guia. Pergunte sobre distritos, pontos turísticos, como usar os filtros ou sobre um local específico no mapa! 🏝️",
+            
+            // Distritos
+            distritoAguaGrande: "🏙️ DISTRITO ÁGUA GRANDE:\n\n• Capital: São Tomé (capital do país)\n• Área: 17 km² (menor distrito)\n• População: ~77.500 (mais populoso)\n• Localização: nordeste da ilha\n• Centro económico e político\n• Onde se concentram hotéis, restaurantes e serviços\n• Contém o Forte de São Sebastião (museu)",
+            
+            distritoLemba: "🌿 DISTRITO LEMBÁ:\n\n• Capital: Neves\n• Área: 229 km²\n• População: ~15.400\n• Localização: noroeste da ilha\n• Conhecido por plantações e praias\n• Roça Diogo Vaz (chocolate premiado)\n• Zona de produção agrícola",
+            
+            distritoLobata: "🏝️ DISTRITO LOBATA:\n\n• Capital: Guadalupe\n• Área: 105 km²\n• População: ~20.000\n• Localização: norte da ilha\n• Economia baseada na agricultura\n• Praia dos Tamarindos\n• Lagoa Azul\n• Roça Agostinho Neto",
+            
+            distritoMeZochi: "⛰️ DISTRITO MÉ-ZÓCHI:\n\n• Capital: Trindade\n• Área: 122 km²\n• População: ~52.500\n• Localização: centro da ilha\n• Zona montanhosa\n• Abriga o Pico de São Tomé (2.024m - ponto mais alto)\n• Cascata de São Nicolau\n• Jardim Botânico de Bom Sucesso",
+            
+            distritoCantagalo: "🏖️ DISTRITO CANTAGALO:\n\n• Capital: Santana\n• Área: 119 km²\n• População: ~18.500\n• Localização: leste da ilha\n• Conhecido por suas roças históricas\n• Praia de Santana\n• Boca do Inferno\n• Praia das Sete Ondas (surfe)",
+            
+            distritoCaué: "🌳 DISTRITO CAUÉ:\n\n• Capital: São João dos Angolares\n• Área: 267 km² (maior distrito)\n• População: ~6.500\n• Localização: sul da ilha\n• Densidade florestal, Parque Natural Obô\n• Pico Cão Grande\n• Ilhéu das Rolas (Marco do Equador)\n• Praia Jalé (tartarugas)",
+            
+            distritoPague: "🏝️ DISTRITO PAGUÉ:\n\n• Capital: Santo António\n• Área: 142 km²\n• População: ~7.500\n• Localização: Ilha do Príncipe\n• Reserva da Biosfera da UNESCO\n• Pico Papagaio (680m)\n• Praia Banana\n• Roças históricas (Sundy, Belo Monte)",
+            
+            // Pontos turísticos
+            picoCaoGrande: "🗻 PICO CÃO GRANDE:\n\n• Localização: Distrito de Caué, sul da ilha\n• Altura: 663 metros (monólito vulcânico)\n• Um dos pontos mais fotografados de São Tomé!\n• Dificuldade: EXTREMA (escalada profissional)\n• Melhor vista: Estrada para o sul (dias claros)\n• Guia obrigatório para escalada\n• Imperdível para amantes da natureza!",
+            
+            cascataSaoNicolau: "💧 CASCATA DE SÃO NICOLAU:\n\n• Localização: Distrito de Mé-Zóchi\n• Queda de água majestosa\n• Rodeada por vegetação exuberante\n• Perfeita para fotografia e contemplação\n• Ambiente fresco e relaxante\n• Um dos pontos turísticos mais bonitos da ilha!",
+            
+            lagoaAzul: "💙 LAGOA AZUL:\n\n• Localização: Distrito de Lobata, norte da ilha\n• Baía natural com águas azul-turquesa\n• Uma das atrações mais fotogénicas\n• Perfeita para nadar e snorkeling\n• Paisagem envolvente deslumbrante",
+            
+            praiaJale: "🐢 PRAIA JALÉ:\n\n• Localização: Distrito de Caué, sul da ilha\n• Snorkeling e mergulho\n• Águas azul-turquesa e recifes coloridos\n• Conhecida pela desova de tartarugas (Outubro-Março)\n• Uma das praias mais bonitas de São Tomé!",
+            
+            ilheuRolas: "🌊 ILHÉU DAS ROLAS:\n\n• Localização: Distrito de Caué, extremo sul\n• Pequena ilha vulcânica de 3 km²\n• MARCO DO EQUADOR - fique nos dois hemisférios!\n• Acesso por barco (Ponta Baleia)\n• Praia Café (areia dourada, águas cristalinas)\n• Cerca de 200 habitantes",
+            
+            rocaAgostinhoNeto: "🏚️ ROÇA AGOSTINHO NETO:\n\n• Localização: Distrito de Lobata\n• A maior roça de São Tomé\n• Arquitetura colonial imponente\n• Antigo hospital e linha férrea\n• Hoje é uma comunidade com valor histórico e turístico\n• Exemplo da história do cacau em STP",
+            
+            rocaMonteCafe: "☕ ROÇA MONTE CAFÉ:\n\n• Localização: Distrito de Mé-Zóchi\n• Famosa pela produção e história do café\n• Oferece degustação de café\n• Belas paisagens montanhosas\n• Localizada em zona de altitude\n• Imperdível para apreciadores de café!",
+            
+            rocaDiogoVaz: "🍫 ROÇA DIOGO VAZ:\n\n• Localização: Distrito de Lembá\n• Focada na produção de cacau orgânico\n• Produz chocolate premiado internacionalmente\n• Oferece passeios temáticos e alojamento\n• Conhecida pelo cacau 'amfora'\n• Um dos destinos mais procurados!",
+            
+            // Dicas do mapa
+            comoUsarMapa: "🗺️ COMO USAR O MAPA:\n\n• Clique nos distritos para ver informações\n• Clique nos marcadores coloridos para ver pontos turísticos\n• Use os filtros para mostrar apenas certos tipos de atrações\n• Pode filtrar por distrito ou por tipo (praias, natureza, cultura)\n• O mapa mostra coordenadas do mouse\n• Clique nas fotos dos pontos turísticos para ver a galeria",
+            
+            filtros: "🔍 FILTROS DO MAPA:\n\n• DISTRITO: Mostra apenas atrações de um distrito específico\n• TIPO DE ATRAÇÃO: Praias, Natureza, Cultura/História, Urbano\n• FRONTEIRAS: Todas, apenas selecionadas ou ocultar\n\nUse os filtros para personalizar sua exploração!",
+            
+            coordenadas: "📍 COORDENADAS:\n\n• O mapa mostra coordenadas em tempo real\n• Latitude e Longitude em graus decimais\n• Também em graus, minutos e segundos (DMS)\n• Útil para localizar pontos exatos no mapa\n• Pode copiar as coordenadas para GPS",
+            
+            obrigado: "De nada! 🌟 Continue explorando o mapa interativo de São Tomé e Príncipe! Volte sempre para descobrir novos pontos turísticos! 🇸🇹🗺️🏝️"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // Distritos
+            if (q.includes("água grande") || q.includes("agua grande") || (q.includes("distrito") && q.includes("capital"))) return botResponses.distritoAguaGrande;
+            if (q.includes("lembá") || q.includes("lemba")) return botResponses.distritoLemba;
+            if (q.includes("lobata")) return botResponses.distritoLobata;
+            if (q.includes("mé-zóchi") || q.includes("mezochi") || q.includes("mé zóchi")) return botResponses.distritoMeZochi;
+            if (q.includes("cantagalo")) return botResponses.distritoCantagalo;
+            if (q.includes("caué") || q.includes("caue")) return botResponses.distritoCaué;
+            if (q.includes("pagué") || q.includes("pague") || q.includes("príncipe") || q.includes("principe")) return botResponses.distritoPague;
+            
+            // Pontos turísticos
+            if (q.includes("pico cão grande") || q.includes("picao grande") || q.includes("pico cao grande")) return botResponses.picoCaoGrande;
+            if (q.includes("cascata") && (q.includes("são nicolau") || q.includes("sao nicolau"))) return botResponses.cascataSaoNicolau;
+            if (q.includes("lagoa azul")) return botResponses.lagoaAzul;
+            if (q.includes("praia jalé") || q.includes("jale")) return botResponses.praiaJale;
+            if (q.includes("ilhéu das rolas") || q.includes("rolas") || q.includes("marco do equador")) return botResponses.ilheuRolas;
+            if (q.includes("roça agostinho neto") || q.includes("agostinho neto")) return botResponses.rocaAgostinhoNeto;
+            if (q.includes("roça monte café") || q.includes("monte café")) return botResponses.rocaMonteCafe;
+            if (q.includes("roça diogo vaz") || q.includes("diogo vaz")) return botResponses.rocaDiogoVaz;
+            
+            // Dicas do mapa
+            if (q.includes("como usar") || q.includes("navegar") || q.includes("funciona")) return botResponses.comoUsarMapa;
+            if (q.includes("filtro") || q.includes("filtrar")) return botResponses.filtros;
+            if (q.includes("coordenada")) return botResponses.coordenadas;
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) return botResponses.obrigado;
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ========== SISTEMA DE COMENTÁRIOS - ÚLTIMOS 5, GUARDA ILIMITADO ==========
+        
+        // Chave única para esta página
+        const STORAGE_KEY = 'mapaComments';
+        
+        // Função para guardar comentário (ILIMITADO - sem limite)
+        function saveComment(name, comment) {
+            const comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const newComment = {
+                id: Date.now(),
+                name: name,
+                comment: comment,
+                date: new Date().toISOString()
+            };
+            comments.unshift(newComment);
+            // SEM LIMITE - guarda todos ilimitadamente
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+            return comments;
+        }
+        
+        // Função para carregar e exibir apenas os ÚLTIMOS 5 comentários
+        function loadAndDisplayComments() {
+            const comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const commentsListDiv = document.getElementById('commentsList');
+            
+            if (comments.length === 0) {
+                commentsListDiv.innerHTML = '<div style="text-align:center; color:#666; padding:20px;"><i class="fas fa-comment"></i> Seja o primeiro a comentar sobre o mapa!</div>';
+                return;
+            }
+            
+            // Pegar apenas os 5 primeiros (mais recentes)
+            const recentComments = comments.slice(0, 5);
+            
+            let html = '';
+            recentComments.forEach(comment => {
+                const date = new Date(comment.date);
+                const dateStr = date.toLocaleDateString('pt-PT');
+                const timeStr = date.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                html += `
+                    <div class="comment-item">
+                        <strong><i class="fas fa-user-circle"></i> ${escapeHtml(comment.name)}</strong>
+                        <span>${escapeHtml(comment.comment)}</span>
+                        <div class="comment-date">
+                            <i class="fas fa-clock"></i> ${dateStr} às ${timeStr}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Se houver mais de 5 comentários, mostrar mensagem informativa
+            if (comments.length > 5) {
+                html += `
+                    <div style="text-align:center; margin-top:15px; padding:10px; background:rgba(0,0,0,0.05); border-radius:8px;">
+                        <i class="fas fa-comments"></i>. 
+                        <span style="font-size:0.85rem;">(Total: ${comments.length} comentários)</span>
+                    </div>
+                `;
+            }
+            
+            commentsListDiv.innerHTML = html;
+        }
+        
+        // Função auxiliar para evitar XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Submeter novo comentário
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('nameInput');
+            const commentInput = document.getElementById('commentInput');
+            
+            const name = nameInput.value.trim();
+            const comment = commentInput.value.trim();
+            
+            if (name === '' || comment === '') {
+                alert('Por favor, preencha o nome e o comentário.');
+                return;
+            }
+            
+            saveComment(name, comment);
+            loadAndDisplayComments();
+            
+            // Limpar formulário
+            nameInput.value = '';
+            commentInput.value = '';
+        });
+        
+        // Carregar comentários ao iniciar
+        loadAndDisplayComments();
+    </script>
+</body>
+</html>

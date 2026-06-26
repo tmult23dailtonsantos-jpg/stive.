@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Tomé - A Descoberta</title>
+    <!-- Google Fonts - MESMAS DA PÁGINA DE CULTURA -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <!-- Font Awesome (para ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    
+    <style>
+        /* APLICAR AS MESMAS FONTES DA PÁGINA DE CULTURA */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333333;
+        }
+        
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .glass-card h3,
+        .uk-navbar-nav > li > a,
+        footer p,
+        .uk-heading-line span {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 600 !important;
+        }
+        
+        /* TÍTULOS DOS CARDS EM PRETO */
+        .glass-card h3 {
+            color: #000000 !important;
+        }
+        
+        /* TEXTOS COMUNS E SUBTÍTULOS */
+        .hero-subtitle,
+        .glass-card p,
+        .btn-glass,
+        footer .uk-text-small,
+        .uk-text-large,
+        .uk-form-label,
+        .uk-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        /* COR DO TEXTO DO SUBTÍTULO */
+        .uk-text-large {
+            color: #040404d0 !important;
+            font-family: 'Poppins', sans-serif !important;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0) !important;
+        }
+
+        /* COR DOS TÍTULOS PRINCIPAIS */
+        .hero-title,
+        .uk-heading-line span {
+            color: #ffde21 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0) !important;
+        }
+        
+        /* NAVEGAÇÃO E BOTÕES */
+        .uk-navbar-nav > li > a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .btn-glass {
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+            background: linear-gradient(to right, #ffde21, #880808);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+            background: linear-gradient(to right, #880808, #ffde21);
+        }
+        
+        .btn-glass-azul {
+            background: linear-gradient(to right, #2E6F40, #1E90FF);
+        }
+
+        .btn-glass-azul:hover {
+            background: linear-gradient(to right, #1E90FF, #2E6F40);
+        }
+        
+        /* CORES ESPECÍFICAS PARA TEXTOS */
+        .uk-text-center.uk-text-large {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .uk-form-label {
+            color: rgba(0, 0, 0, 0.8) !important;
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            height: 100%;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #2E6F40 !important;
+            color: #333 !important;
+        }
+
+        .uk-navbar-sticky {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            padding: 8px 0 !important;
+            transition: color 0.3s ease, transform 0.2s ease !important;
+            position: relative;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .nav-link:hover {
+            color: #880808!important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #2E6F40, #880808);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.uk-active {
+            color: #2E6F40 !important;
+            font-weight: 700;
+        }
+
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        .uk-slideshow-items {
+            height: 400px !important;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* Ajuste para cards sem padding */
+        .glass-card.uk-padding-remove {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .glass-card .uk-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .glass-card .uk-card-body .btn-glass {
+            align-self: center;
+            margin-top: auto;
+            width: fit-content;
+        }
+
+        /* FOOTER IGUAL À PÁGINA DE CULTURA */
+        :root {
+            --amarelo-stp: #ffde21;
+            --vermelho-stp: #880808;
+            --azul-oceano: #1E90FF;
+            --azul-escuro: #2E6F40;
+            --branco: #FFFFFF;
+            --preto: #121212;
+            --cinza-claro: #F5F5F5;
+            --cinza-medio: #D3D3D3;
+        }
+
+        footer {
+            background-color: var(--azul-escuro) !important;
+            color: var(--branco) !important;
+            padding: 70px 0 30px !important;
+            border-top: 5px solid var(--verde-stp) !important;
+            margin-top: 60px !important;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--amarelo-stp) !important;
+            margin-bottom: 30px !important;
+            font-size: 1.8rem !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            color: var(--amarelo-stp);
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 2rem;
+            color: var(--amarelo-stp);
+            font-weight: 800;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--amarelo-stp);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--amarelo-stp);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--amarelo-stp);
+            color: var(--azul-escuro);
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--branco) !important;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-stp) !important;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--amarelo-stp);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            color: var(--amarelo-stp) !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif !important;
+            color: var(--amarelo-stp) !important;
+        }
+
+        .national-date h4 {
+            color: var(--amarelo-stp) !important;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .national-date p {
+            color: var(--branco) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Ajustes para garantir consistência */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            flex: 1;
+            margin-top: 80px;
+        }
+
+        /* ESTILO DO MENU - LOGO À ESQUERDA, MENU À DIREITA */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 98%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li {
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .uk-navbar-nav li a:hover {
+            color: #880808 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .uk-navbar-nav li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .uk-navbar-nav li a:hover::after {
+            width: 100%;
+        }
+
+        .uk-navbar-nav li a.uk-active {
+            color: #880808 !important;
+            font-weight: 700;
+        }
+
+        /* Timeline */
+        .history-timeline {
+            max-width: 900px;
+            margin: 60px auto 0;
+            position: relative;
+        }
+
+        .history-timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #2E6F40, #880808);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 5px solid #2E6F40;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 5px solid #880808;
+        }
+
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            top: -30px;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #2E6F40, #2e546f);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .timeline-content h3 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* Grid de cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card,
+        .navigator-card,
+        .importance-card,
+        .island-card,
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .card:hover,
+        .navigator-card:hover,
+        .importance-card:hover,
+        .island-card:hover,
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .navigator-icon {
+            height: 120px;
+            background: linear-gradient(135deg, #2E6F40, #083188);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .navigator-info,
+        .importance-info,
+        .island-info {
+            padding: 25px;
+        }
+
+        .navigator-info h3,
+        .importance-info h3,
+        .island-info h4 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .navigator-info .role {
+            color: #880808;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+            font-style: center;
+        }
+
+        .importance-card {
+            padding: 35px;
+            text-align: center;
+            border-top: 5px solid #188198;
+        }
+
+        .importance-icon {
+            font-size: 3rem;
+            color: #2e546f;
+            margin-bottom: 25px;
+        }
+
+        .island-header {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .island-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: #ffde21;
+            padding: 20px;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .discovery-detail {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #880808;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: #ffde21;
+            padding: 15px;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Contexto Histórico */
+        .context-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .context-text {
+            flex: 1;
+        }
+
+        .context-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #2E6F40;
+        }
+
+        .context-image {
+            flex: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .context-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .context-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ESTILO PARA OS COMENTÁRIOS */
+        .comment-item {
+            background: rgba(34, 139, 34, 0.1);
+            border: 1px solid rgba(34, 139, 34, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item strong {
+            color: #228B22;
+        }
+
+        .comment-item span {
+            color: #333;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+                url('img/Estatuas-dos-descobridores (1).jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: #ffde21;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero .discovery-dates {
+            font-size: 1.6rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Seções */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+            color: #2E6F40;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #2ab351, #880808);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            max-width: 800px;
+            margin: 20px auto 0;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Mapa e Legendas */
+        .map-container {
+            max-width: 900px;
+            margin: 40px auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .map-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .portugal-route {
+            background-color: #2E6F40;
+        }
+
+        .discovery-point {
+            background-color: #880808;
+        }
+
+        /* Modal para imagens */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 16px;
+            border: 3px solid #ffde21;
+        }
+
+        .modal-caption {
+            color: #ffde21;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.3rem;
+            margin-top: 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #ffde21;
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #ffde21, #f0c000);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+
+            .context-content {
+                flex-direction: column;
+            }
+
+            .hero {
+                margin-top: 120px;
+            }
+
+            .history-timeline:before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px;
+            }
+
+            .timeline-year {
+                left: 30px;
+                transform: translateX(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .uk-navbar-nav {
+                gap: 10px;
+            }
+            
+            .uk-navbar-nav li a {
+                font-size: 0.9rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                margin-top: 120px;
+                padding: 150px 0 80px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+            
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-container {
+                padding: 30px;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .hero .discovery-dates {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline-content {
+                padding: 20px;
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .test-option {
+                padding: 12px;
+            }
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation - LOGO À ESQUERDA, MENU À DIREITA -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <!-- Logo à esquerda -->
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            
+            <!-- Menu à direita -->
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="turismo.html" class="nav-link">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html" class="nav-link">Cultura</a></li>
+                    <li><a href="gastronomia.html" class="nav-link">Gastronomia</a></li>
+                    <li><a href="historia.html" class="nav-link">História</a></li>
+                    <li><a href="mapa_sao_tome.html" class="nav-link">Mapa</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+                    <li><a href="Quiz.html" class="nav-link">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="uk-container">
+                <h2 class="hero-title">A Descoberta de São Tomé e Príncipe</h2>
+                <p class="hero-subtitle">As Ilhas do Equador na Era dos Descobrimentos</p>
+                <p class="hero-subtitle">1470-1471: A Chegada dos Portugueses</p>
+                <a href="#context" class="btn-glass btn-glass-azul" style="margin-top: 40px;">Explorar a História</a>
+            </div>
+        </section>
+
+        <!-- Contexto Histórico -->
+        <section id="context">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>O Contexto das Grandes Navegações</h2>
+                    <p>Portugal na vanguarda da expansão marítima europeia</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="context-content">
+                        <div class="context-text">
+                            <h3>A Era dos Descobrimentos Portugueses</h3>
+                            <p>No século XV, Portugal liderava a expansão marítima europeia, impulsionado pela necessidade de estabelecer rotas comerciais alternativas para as Índias e encontrar novas fontes de riqueza. O Infante D. Henrique, conhecido como "O Navegador", estabeleceu uma escola de navegação em Sagres que revolucionou as técnicas de navegação e construção naval.</p>
+                            <p>As caravelas portuguesas, com suas velas latinas que permitiam navegar contra o vento, tornaram-se as embarcações mais avançadas da época. Os navegadores portugueses já haviam descoberto os arquipélagos da Madeira (1419) e dos Açores (1427) e estavam sistematicamente explorando a costa africana.</p>
+                            <p>O contrato comercial concedido a Fernão Gomes (1469-1474) estipulava a descoberta de 100 léguas de costa por ano, o que acelerou as explorações ao longo da costa ocidental africana. Foi neste contexto que as ilhas do Golfo da Guiné foram avistadas.</p>
+                        </div>
+
+                        <div class="context-image">
+                            <img src="img/Grandes-Navegações-Estatégia-Vestibulares.jpeg"
+                                alt="Navegação portuguesa no século XV">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegadores Portugueses -->
+        <section id="navigators" style="background-color: #F5F5F5;">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Os Navegadores Portugueses</h2>
+                    <p>Os intrépidos exploradores que descobriram as ilhas atlânticas</p>
+                </div>
+
+                <div class="grid-4">
+                    <div class="navigator-card">
+                        <div class="navigator-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="navigator-info">
+                            <h3>Infante D. Henrique</h3>
+                            <span class="role">O Navegador (1394-1460)</span>
+                            <p>Patrono da expansão marítima portuguesa, embora tenha falecido antes da descoberta de São Tomé, sua visão estratégica e investimento em navegação prepararam o caminho.</p>
+                        </div>
+                    </div>
+
+                    <div class="navigator-card">
+                        <div class="navigator-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <div class="navigator-info">
+                            <h3>João de Santarém</h3>
+                            <span class="role">Navegador e Explorador</span>
+                            <p>Credita-se a João de Santarém e Pêro Escobar a descoberta da ilha de São Tomé em 21 de dezembro de 1470 (dia de São Tomé) ou 1471, segundo diferentes fontes históricas.</p>
+                        </div>
+                    </div>
+
+                    <div class="navigator-card">
+                        <div class="navigator-icon">
+                            <i class="fas fa-anchor"></i>
+                        </div>
+                        <div class="navigator-info">
+                            <h3>Pêro Escobar</h3>
+                            <span class="role">Piloto Português</span>
+                            <p>Experiente navegador que participou de várias expedições ao longo da costa africana. Junto com João de Santarém, descobriu São Tomé e posteriormente a ilha do Príncipe.</p>
+                        </div>
+                    </div>
+
+                    <div class="navigator-card">
+                        <div class="navigator-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="navigator-info">
+                            <h3>Rui de Sequeira</h3>
+                            <span class="role">Explorador Português</span>
+                            <p>Algumas fontes históricas atribuem a Rui de Sequeira a descoberta da ilha do Príncipe em 17 de janeiro de 1471, durante uma expedição ao Golfo da Guiné.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cronologia da Descoberta -->
+        <section id="timeline">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Cronologia da Descoberta</h2>
+                    <p>Os eventos que marcaram a chegada dos portugueses ao arquipélago</p>
+                </div>
+
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1469-1474</div>
+                        <div class="timeline-content">
+                            <h3>Contrato de Fernão Gomes</h3>
+                            <p>O rei D. Afonso V concede a Fernão Gomes o monopólio do comércio na Guiné, com a condição de descobrir 100 léguas de costa por ano. Este contrato impulsionou a exploração que levou à descoberta das ilhas.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">21 Dez 1470</div>
+                        <div class="timeline-content">
+                            <h3>Descoberta de São Tomé</h3>
+                            <p>Segundo a tradição, João de Santarém e Pêro Escobar avistam a ilha no dia de São Tomé (Tomás), dando-lhe o nome do santo do dia. A ilha encontra-se desabitada, coberta por densa floresta tropical.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">17 Jan 1471</div>
+                        <div class="timeline-content">
+                            <h3>Descoberta do Príncipe</h3>
+                            <p>Rui de Sequeira descobre a segunda ilha do arquipélago, inicialmente chamada de "Ilha de Santo Antão". Posteriormente, o nome seria mudado para Príncipe em homenagem ao Príncipe D. Afonso, herdeiro do trono português.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1485</div>
+                        <div class="timeline-content">
+                            <h3>Primeiro Assentamento</h3>
+                            <p>Alvaro de Caminha recebe a capitania da ilha de São Tomé e estabelece o primeiro assentamento permanente. Traz colonos portugueses e escravos africanos para iniciar o cultivo da cana-de-açúcar.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">Século XVI</div>
+                        <div class="timeline-content">
+                            <h3>Desenvolvimento das Plantations</h3>
+                            <p>As ilhas transformam-se em importantes produtoras de açúcar, utilizando trabalho escravo africano. São Tomé torna-se o maior produtor mundial de açúcar no início do século XVI.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">1500</div>
+                        <div class="timeline-content">
+                            <h3>Príncipe como Capitania</h3>
+                            <p>A ilha do Príncipe é concedida como capitania a vários donatários, iniciando seu desenvolvimento agrícola, inicialmente com cana-de-açúcar e depois com cacau.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- As Ilhas Descobertas -->
+        <section id="islands" style="background-color: #F5F5F5;">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>As Ilhas do Golfo da Guiné</h2>
+                    <p>Características das ilhas descobertas pelos navegadores portugueses</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="island-card">
+                        <div class="island-header"
+                            style="background-image: url('img/ilhadesaotome.jpg');">
+                            <div class="island-name">São Tomé</div>
+                        </div>
+                        <div class="island-info">
+                            <h4>A Ilha Maior</h4>
+                            <p>São Tomé, com aproximadamente 859 km², é a maior ilha do arquipélago. Seu ponto mais alto é o Pico de São Tomé com 2.024 metros de altitude. A ilha possui solo vulcânico extremamente fértil e clima tropical húmido.</p>
+                            <p>Quando descoberta, era densamente arborizada e desabitada. Os portugueses encontraram uma ilha paradisíaca com abundância de água doce, madeiras nobres e potencial para agricultura tropical.</p>
+
+                            <div class="discovery-detail">
+                                <h5>Detalhes da Descoberta:</h5>
+                                <p><strong>Data:</strong> 21 de dezembro de 1470 (ou 1471)</p>
+                                <p><strong>Descobridores:</strong> João de Santarém e Pêro Escobar</p>
+                                <p><strong>Nome Original:</strong> Ilha de São Tomé</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="island-card">
+                        <div class="island-header"
+                            style="background-image: url('img/ilhadoprincipe.jpg');">
+                            <div class="island-name">Príncipe</div>
+                        </div>
+                        <div class="island-info">
+                            <h4>A Ilha Pequena</h4>
+                            <p>Príncipe, com cerca de 142 km², é a menor das duas ilhas principais. Seu ponto mais alto é o Pico do Príncipe com 948 metros. A ilha é mais montanhosa em relação à sua área e possui uma biodiversidade excepcional.</p>
+                            <p>Descoberta pouco depois de São Tomé, a ilha apresentava características similares: densa floresta tropical, solo vulcânico fértil e ausência de população humana antes da chegada dos portugueses.</p>
+
+                            <div class="discovery-detail">
+                                <h5>Detalhes da Descoberta:</h5>
+                                <p><strong>Data:</strong> 17 de janeiro de 1471</p>
+                                <p><strong>Descobridor:</strong> Rui de Sequeira</p>
+                                <p><strong>Nome Original:</strong> Ilha de Santo Antão, depois Ilha do Príncipe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Importância Estratégica -->
+        <section id="importance">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Importância Estratégica</h2>
+                    <p>Por que as ilhas foram tão importantes para Portugal?</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Base de Apoio Naval</h3>
+                        <p>As ilhas serviam como ponto de reabastecimento para as naus portuguesas que navegavam ao longo da costa africana, fornecendo água doce, alimentos frescos e reparos.</p>
+                    </div>
+
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Produção Agrícola</h3>
+                        <p>O solo vulcânico fértil e clima tropical permitiram o cultivo de cana-de-açúcar, tornando São Tomé o maior produtor mundial no início do século XVI.</p>
+                    </div>
+
+                    <div class="importance-card">
+                        <div class="importance-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3>Rota para o Brasil</h3>
+                        <p>As ilhas tornaram-se ponto de escala na rota entre Portugal e o Brasil, facilitando a colonização do território americano a partir do século XVI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mapa de Rotas -->
+        <section style="background-color: #F5F5F5;">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Rota dos Descobrimentos</h2>
+                    <p>O caminho percorrido pelos navegadores portugueses</p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="map-container">
+                        <img src="img/Rotas_das_gr_viagens_de_descobrimento-2.jpg"
+                            alt="Mapa das rotas de navegação portuguesas" class="map-img">
+                    </div>
+
+                    <!--<div class="map-legend">
+                        <div class="legend-item">
+                            <div class="legend-color portugal-route"></div>
+                            <span>Rota de Portugal</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color discovery-point"></div>
+                            <span>Ponto de Descoberta</span>
+                        </div>
+                    </div>-->
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria -->
+        <section id="gallery">
+            <div class="uk-container">
+                <div class="section-title">
+                    <h2>Galeria da Descoberta</h2>
+                    <p>Imagens que evocam a era das grandes navegações</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="gallery-item"
+                        style="background-image: url('img/navegacoes-portuguesas-og.webp');"
+                        onclick="openModal(this)">
+                        <div class="gallery-caption">Navegação no Atlântico</div>
+                    </div>
+
+                    <div class="gallery-item"
+                        style="background-image: url('img/florestatropical.jpg');"
+                        onclick="openModal(this)">
+                        <div class="gallery-caption">Floresta Tropical</div>
+                    </div>
+
+                    <div class="gallery-item"
+                        style="background-image: url('img/instrumentonave.webp');"
+                        onclick="openModal(this)">
+                        <div class="gallery-caption">Instrumentos de Navegação</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comments -->
+        <div class="uk-container uk-margin-large-top uk-margin-large-bottom">
+            <div class="glass-card">
+                <h3>Partilhe a sua opinião</h3>
+                <p style="color:#666; margin-bottom:30px;"></p>
+                <form id="commentFormC" class="uk-form-stacked">
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Nome</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input glass-input" id="nameC" type="text" placeholder="Seu nome..." required>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Comentário</label>
+                        <div class="uk-form-controls">
+                            <textarea class="uk-textarea glass-input" id="commentC" rows="3"
+                                placeholder="Partilhe a sua opinião sobre a história da descoberta..." required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-glass" type="submit">Enviar</button>
+                </form>
+                <div class="uk-margin-top" id="commentListC"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER IGUAL À PÁGINA DE CULTURA -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>Descobrimentos</span>
+                    </div>
+                    <p style="color: white; font-family: 'Poppins', sans-serif;">Explorando a história da descoberta de São Tomé e Príncipe durante a Era dos Descobrimentos Portugueses, um marco na expansão marítima europeia.</p>
+                    <div class="national-date">
+                        <h4 style="color: #FFD700; font-family: 'Playfair Display', serif;">1470-1471</h4>
+                        <p style="color: white; font-family: 'Poppins', sans-serif;">Anos da descoberta das ilhas</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html">Gastronomia</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i>tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="mailto:932542511"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 A Descoberta de São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para imagens -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+
+    <!-- CHATBOT HTML - Especialista nos Descobrimentos -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-ship"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-compass"></i> Guia dos Descobrimentos 🗺️</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">🗺️ Olá! Sou o Historiador dos Descobrimentos Portugueses! ⚓ Conheço toda a história da descoberta de São Tomé e Príncipe (1470-1471). Pergunte-me sobre: navegadores (João de Santarém, Pêro Escobar, Rui de Sequeira), contexto das Grandes Navegações, cronologia, ilhas descobertas, importância estratégica e muito mais! 🇵🇹🇸🇹</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: Quem descobriu São Tomé?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE RESPOSTAS DO CHATBOT - ESPECIALISTA NOS DESCOBRIMENTOS =====
+        const botResponses = {
+            default: "🗺️ Sou especialista nos Descobrimentos Portugueses! ⚓ Posso falar sobre: contexto das Grandes Navegações, navegadores (Infante D. Henrique, João de Santarém, Pêro Escobar, Rui de Sequeira), cronologia da descoberta (1470-1471), as ilhas (São Tomé e Príncipe), importância estratégica e muito mais! O que gostaria de saber? 🇵🇹🇸🇹",
+            
+            saudacao: "🗺️ Olá! Bem-vindo à História dos Descobrimentos Portugueses! ⚓ Sou o seu guia sobre a descoberta de São Tomé e Príncipe (1470-1471). Pergunte-me sobre os navegadores, as Grandes Navegações, a cronologia ou a importância das ilhas! 🇵🇹🇸🇹",
+            
+            contexto: "🌍 CONTEXTO DAS GRANDES NAVEGAÇÕES:\n\n• Portugal liderava a expansão marítima europeia no século XV\n• Objetivo: Estabelecer rotas comerciais para as Índias\n• Infante D. Henrique 'O Navegador' criou escola de navegação em Sagres\n• Caravelas com velas latinas revolucionaram a navegação\n• Já haviam descoberto Madeira (1419) e Açores (1427)\n• Contrato de Fernão Gomes (1469-1474): descobrir 100 léguas de costa/ano\n• Foi neste contexto que as ilhas do Golfo da Guiné foram avistadas!",
+            
+            navegadores: "⚓ NAVEGADORES PORTUGUESES:\n\n• INFANTE D. HENRIQUE (1394-1460): 'O Navegador', patrono da expansão\n\n• JOÃO DE SANTARÉM: Descobridor de São Tomé (21 dez 1470/1471)\n\n• PÊRO ESCOBAR: Piloto experiente, descobriu São Tomé e Príncipe\n\n• RUI DE SEQUEIRA: Descobridor do Príncipe (17 jan 1471)\n\n• FERNÃO GOMES: Mercador que financiou explorações (contrato 1469-1474)",
+            
+            descobertaSaoTome: "🏝️ DESCOBERTA DE SÃO TOMÉ:\n\n• Data: 21 de dezembro de 1470 (ou 1471)\n• Descobridores: João de Santarém e Pêro Escobar\n• Nome: Dado em honra de São Tomé (Tomás), santo do dia\n• Características:\n  - Ilha desabitada\n  - Coberta por densa floresta tropical\n  - Solo vulcânico extremamente fértil\n  - Abundância de água doce\n  - Madeiras nobres\n• Área: ~859 km²\n• Ponto mais alto: Pico de São Tomé (2.024m)",
+            
+            descobertaPrincipe: "🏝️ DESCOBERTA DO PRÍNCIPE:\n\n• Data: 17 de janeiro de 1471\n• Descobridor: Rui de Sequeira\n• Nome original: Ilha de Santo Antão\n• Nome atual: Príncipe (em homenagem ao Príncipe D. Afonso)\n• Características:\n  - Desabitada\n  - Floresta tropical densa\n  - Solo vulcânico fértil\n  - Biodiversidade excepcional\n• Área: ~142 km²\n• Ponto mais alto: Pico do Príncipe (948m)\n• Descoberta poucos dias após São Tomé!",
+            
+            cronologia: "📅 CRONOLOGIA DA DESCOBERTA:\n\n• 1469-1474: Contrato de Fernão Gomes (exploração da costa)\n• 21 DEZ 1470/1471: Descoberta de São Tomé\n• 17 JAN 1471: Descoberta do Príncipe\n• 1485: Primeiro assentamento (Álvaro de Caminha)\n• SÉCULO XVI: Desenvolvimento das plantations de açúcar\n• SÃO TOMÉ torna-se maior produtor mundial de açúcar!",
+            
+            importancia: "📊 IMPORTÂNCIA ESTRATÉGICA:\n\n⚓ BASE DE APOIO NAVAL:\n• Ponto de reabastecimento para naus portuguesas\n• Água doce, alimentos frescos, reparos\n\n🌾 PRODUÇÃO AGRÍCOLA:\n• Solo vulcânico fértil\n• Clima tropical ideal\n• Cana-de-açúcar → São Tomé maior produtor mundial (séc. XVI)\n\n🗺️ ROTA PARA O BRASIL:\n• Ponto de escala na rota Portugal-Brasil\n• Facilitou colonização do território americano",
+            
+            fernaoGomes: "📜 CONTRATO DE FERNÃO GOMES (1469-1474):\n\n• Concedido pelo rei D. Afonso V\n• Monopólio do comércio na Guiné\n• Condição: Descobrir 100 léguas de costa por ano\n• Acelerou as explorações ao longo da costa africana\n• Este contrato levou à descoberta das ilhas do Golfo da Guiné\n• Fernão Gomes era um mercador lisboeta\n• Foi um marco na expansão portuguesa!",
+            
+            primeiroAssentamento: "🏘️ PRIMEIRO ASSENTAMENTO (1485):\n\n• Álvaro de Caminha recebe a capitania de São Tomé\n• Estabelece o primeiro assentamento permanente\n• Traz colonos portugueses\n• Traz escravos africanos para o trabalho\n• Inicia o cultivo da cana-de-açúcar\n• Funda a povoação de São Tomé (atual capital)\n• Início do desenvolvimento económico das ilhas",
+            
+            acucar: "🍬 PRODUÇÃO DE AÇÚCAR:\n\n• Início no século XVI\n• São Tomé torna-se o MAIOR PRODUTOR MUNDIAL de açúcar!\n• Utilização intensiva de trabalho escravo africano\n• Técnicas avançadas de cultivo e processamento\n• Exportação para toda a Europa\n• As ilhas eram chamadas de 'Ilhas do Açúcar'\n• O açúcar santomense era considerado de altíssima qualidade\n• Este período durou até à concorrência do Brasil e Caribe",
+            
+            curiosidades: "🎯 CURIOSIDADES DOS DESCOBRIMENTOS:\n\n• São Tomé foi o PRIMEIRO grande produtor de açúcar do Atlântico!\n• Precedeu o Brasil em décadas na produção açucareira\n• O nome 'Príncipe' homenageia o herdeiro do trono português\n• As ilhas estavam DESABITADAS quando foram descobertas\n• O contrato de Fernão Gomes exigia 100 léguas/ano (~550 km)\n• A caravela podia navegar contra o vento (velas latinas)\n• A escola de Sagres foi a primeira 'universidade náutica' do mundo!",
+            
+            obrigado: "De nada! 🌟 Foi um prazer partilhar a história dos Descobrimentos e da descoberta de São Tomé e Príncipe consigo! Volte sempre para aprender mais sobre esta fascinante era! 🇵🇹🇸🇹⚓🗺️"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // Contexto / Grandes Navegações
+            if (q.includes("contexto") || q.includes("grandes navegações") || q.includes("navegação") || q.includes("século xv")) {
+                return botResponses.contexto;
+            }
+            
+            // Navegadores
+            if (q.includes("navegador") || q.includes("quem descobriu") || q.includes("joão de santarém") || q.includes("pêro escobar") || q.includes("rui de sequeira") || q.includes("infante") || q.includes("henrique")) {
+                return botResponses.navegadores;
+            }
+            
+            // Descoberta de São Tomé
+            if ((q.includes("são tomé") || q.includes("sao tome")) && (q.includes("descoberta") || q.includes("descobriu"))) {
+                return botResponses.descobertaSaoTome;
+            }
+            
+            // Descoberta do Príncipe
+            if ((q.includes("príncipe") || q.includes("principe")) && (q.includes("descoberta") || q.includes("descobriu"))) {
+                return botResponses.descobertaPrincipe;
+            }
+            
+            // Cronologia / datas
+            if (q.includes("cronologia") || q.includes("data") || q.includes("quando") || q.includes("1470") || q.includes("1471")) {
+                return botResponses.cronologia;
+            }
+            
+            // Importância estratégica
+            if (q.includes("importância") || q.includes("estratégica") || q.includes("importante")) {
+                return botResponses.importancia;
+            }
+            
+            // Fernão Gomes / contrato
+            if (q.includes("fernão gomes") || q.includes("fernao gomes") || q.includes("contrato")) {
+                return botResponses.fernaoGomes;
+            }
+            
+            // Primeiro assentamento
+            if (q.includes("primeiro assentamento") || q.includes("1485") || q.includes("álvaro de caminha") || q.includes("alvaro de caminha")) {
+                return botResponses.primeiroAssentamento;
+            }
+            
+            // Açúcar
+            if (q.includes("açúcar") || q.includes("acucar") || q.includes("cana")) {
+                return botResponses.acucar;
+            }
+            
+            // Curiosidades
+            if (q.includes("curiosidade") || q.includes("facto") || q.includes("interessante")) {
+                return botResponses.curiosidades;
+            }
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+                return botResponses.obrigado;
+            }
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===== SISTEMA DE COMENTÁRIOS CORRIGIDO - ÚLTIMOS 5 COMENTÁRIOS =====
+        // Array para armazenar todos os comentários (ilimitado)
+        let allComments = [];
+
+        // Carregar comentários do localStorage ao iniciar
+        function loadComments() {
+            const savedComments = localStorage.getItem('descobertaComments');
+            if (savedComments) {
+                allComments = JSON.parse(savedComments);
+                displayLast5Comments();
+            }
+        }
+
+        // Guardar comentários no localStorage
+        function saveComments() {
+            localStorage.setItem('descobertaComments', JSON.stringify(allComments));
+        }
+
+        // Função para escapar HTML (evitar injeção de código)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Exibir apenas os últimos 5 comentários mais recentes
+        function displayLast5Comments() {
+            const commentList = document.getElementById('commentListC');
+            commentList.innerHTML = '';
+            
+            // Pegar os últimos 5 comentários (os mais recentes)
+            const last5Comments = allComments.slice(-5);
+            
+            // Exibir do mais recente para o mais antigo
+            last5Comments.reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.classList.add('comment-item');
+                commentDiv.style.background = 'rgba(34, 139, 34, 0.1)';
+                commentDiv.style.border = '1px solid rgba(34, 139, 34, 0.3)';
+                commentDiv.style.borderRadius = '8px';
+                commentDiv.style.padding = '15px';
+                commentDiv.style.marginBottom = '10px';
+                
+                commentDiv.innerHTML = `
+                    <strong style="color: #228B22;">${escapeHtml(comment.name)}:</strong> 
+                    <span style="color: #333;">${escapeHtml(comment.comment)}</span>
+                    <div style="font-size:0.8rem; color:#888; margin-top:5px;">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentDiv);
+            });
+            
+            // Mostrar contador de comentários totais
+            const totalComments = allComments.length;
+            if (totalComments > 5) {
+                const infoDiv = document.createElement('div');
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.padding = '10px';
+                infoDiv.style.fontSize = '0.85rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.borderTop = '1px dashed rgba(34, 139, 34, 0.3)';
+                infoDiv.innerHTML = `<i class="fas fa-comments"></i> Total de ${totalComments} comentários | Exibindo os 5 mais recentes`;
+                commentList.appendChild(infoDiv);
+            }
+        }
+
+        // Submeter novo comentário
+        document.getElementById('commentFormC').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('nameC').value.trim();
+            const comment = document.getElementById('commentC').value.trim();
+
+            if (name && comment) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-PT');
+                const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                // Adicionar ao array (ilimitado)
+                allComments.push({
+                    name: name,
+                    comment: comment,
+                    date: `${dateStr} às ${timeStr}`
+                });
+                
+                // Guardar no localStorage
+                saveComments();
+                
+                // Atualizar exibição (apenas últimos 5)
+                displayLast5Comments();
+
+                // Limpar formulário
+                document.getElementById('nameC').value = '';
+                document.getElementById('commentC').value = '';
+            } else {
+                alert('Por favor, preencha o nome e o comentário.');
+            }
+        });
+
+        // Carregar comentários ao iniciar a página
+        loadComments();
+
+        // Modal para galeria
+        function openModal(element) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const captionText = document.getElementById('modalCaption');
+
+            modal.style.display = 'flex';
+            modalImg.src = element.style.backgroundImage.slice(5, -2);
+            captionText.innerHTML = element.querySelector('.gallery-caption').innerHTML;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        document.getElementById('imageModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Atualizar ano no copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyright = document.querySelector('.copyright p');
+            if (copyright) {
+                copyright.innerHTML = copyright.innerHTML.replace('2026', year);
+            }
+        });
+    </script>
+</body>
+
+</html>

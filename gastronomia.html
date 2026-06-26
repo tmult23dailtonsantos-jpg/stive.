@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Tomé - Gastronomia</title>
+    <!-- Google Fonts - MESMAS DAS OUTRAS PÁGINAS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- UIkit CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/css/uikit.min.css" />
+    <!-- Font Awesome (para ícones do footer) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.17.11/dist/js/uikit-icons.min.js"></script>
+    
+    <style>
+        /* APLICAR AS MESMAS FONTES DAS OUTRAS PÁGINAS */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #333333;
+        }
+        
+        h1, h2, h3, h4, h5, h6,
+        .hero-title,
+        .glass-card h3,
+        .uk-navbar-nav > li > a,
+        footer p,
+        .uk-heading-line span {
+            font-family: 'Playfair Display', serif !important;
+            font-weight: 600 !important;
+        }
+        
+        /* TÍTULOS DOS CARDS EM PRETO (igual às outras páginas) */
+        .glass-card h3 {
+            color: #000000 !important;
+        }
+        
+        /* TEXTOS COMUNS E SUBTÍTULOS */
+        .hero-subtitle,
+        .glass-card p,
+        .btn-glass,
+        footer .uk-text-small,
+        .uk-text-large,
+        .uk-form-label,
+        .uk-label {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+        
+        /* COR DO TEXTO DO SUBTÍTULO */
+        .uk-text-large {
+            color: #ff0000d0 !important;
+            font-family: 'Poppins', sans-serif !important;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5) !important;
+        }
+
+        /* COR DOS TÍTULOS PRINCIPAIS */
+        .hero-title,
+        .uk-heading-line span {
+            color: #2E6F40 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.311) !important;
+        }
+        
+        /* NAVEGAÇÃO E BOTÕES */
+        .uk-navbar-nav > li > a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        /* BOTÃO IGUAL ÀS OUTRAS PÁGINAS */
+        .btn-glass {
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 600 !important;
+            background: linear-gradient(to right, #ffde21, #880808);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 15px; 
+        }
+
+        .btn-glass:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(34, 139, 34, 0.4);
+            background: linear-gradient(to right,  #880808, #ffde21);
+        }
+        
+        /* CORES ESPECÍFICAS PARA TEXTOS */
+        .uk-text-center.uk-text-large {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .uk-form-label {
+            color: rgba(0, 0, 0, 0.8) !important;
+        }
+        
+        /* Glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            height: 100%;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            color: #333 !important;
+        }
+        
+        .glass-input::placeholder {
+            color: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95) !important;
+            border-color: #2E6F40 !important;
+            color: #333 !important;
+        }
+        
+        /* ESTILO PARA OS COMENTÁRIOS POSTADOS */
+        .comment-item {
+            background: rgba(34, 139, 34, 0.1) !important;
+            border: 1px solid rgba(34, 139, 34, 0.3) !important;
+            border-radius: 8px !important;
+            padding: 15px !important;
+            margin-bottom: 10px !important;
+            color: #333333 !important;
+        }
+        
+        .comment-item strong {
+            color: #228B22 !important;
+            font-weight: 600 !important;
+        }
+        
+        .comment-item span {
+            color: #333333 !important;
+            opacity: 1 !important;
+        }
+        
+        .comment-item * {
+            color: inherit !important;
+        }
+        
+        /* Estilo para o label do prato nacional - versão compacta */
+        .uk-label-success {
+            background-color: #2E6F40 !important;
+            color: #ffffff !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500 !important;
+            display: inline-block !important;
+            width: fit-content !important;
+            padding: 2px 6px !important;
+            border-radius: 3px !important;
+            font-size: 0.9rem !important;
+        }
+
+        .uk-navbar-sticky {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            padding: 8px 0 !important;
+            transition: color 0.3s ease, transform 0.2s ease !important;
+            position: relative;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .nav-link:hover {
+            color: #880808!important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right,#f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.uk-active {
+            color: #880808 !important;
+            font-weight: 700;
+        }
+
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 12px;
+            height: 250px;
+            width: 100%;
+        }
+
+        .img-hover-zoom img {
+            transition: transform 0.5s;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL */
+        :root {
+            --amarelo-stp: #ffde21;
+            --vermelho-stp: #880808;
+            --azul-oceano: #1E90FF;
+            --azul-escuro: #2E6F40;
+            --branco: #FFFFFF;
+            --preto: #121212;
+            --cinza-claro: #F5F5F5;
+            --cinza-medio: #D3D3D3;
+        }
+
+        footer {
+            background-color: var(--azul-escuro) !important;
+            color: var(--branco) !important;
+            padding: 70px 0 30px !important;
+            border-top: 5px solid var(--verde-stp) !important;
+            margin-top: 60px !important;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--amarelo-stp) !important;
+            margin-bottom: 30px !important;
+            font-size: 1.8rem !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo i {
+            font-size: 2.5rem;
+            color: var(--amarelo-stp);
+        }
+
+        .footer-logo span {
+            font-family: 'Playfair Display', serif !important;
+            font-size: 2rem;
+            color: var(--amarelo-stp);
+            font-weight: 800;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--amarelo-stp);
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--amarelo-stp);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--amarelo-stp);
+            color: var(--azul-escuro);
+            transform: scale(1.1);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--branco) !important;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-stp) !important;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--amarelo-stp);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1rem;
+            color: var(--amarelo-stp) !important;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .copyright p {
+            margin-bottom: 5px;
+            font-family: 'Playfair Display', serif !important;
+            color: var(--amarelo-stp) !important;
+        }
+
+        .national-date h4 {
+            color: var(--amarelo-stp) !important;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif !important;
+        }
+
+        .national-date p {
+            color: var(--branco) !important;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        /* Ajustes para garantir consistência */
+        .uk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        main {
+            flex: 1;
+            margin-top: 80px;
+        }
+
+        /* NOVO ESTILO: Logo à esquerda, menu à direita - IGUAL AOS OUTROS */
+        .navbar-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 98%;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-left img {
+            width: 70px;
+            height: auto;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .uk-navbar-nav {
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .uk-navbar-nav li {
+            list-style: none;
+        }
+
+        .uk-navbar-nav li a {
+            text-decoration: none;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s ease, transform 0.2s ease;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* EFEITO DE PASSAR O RATO NO MENU */
+        .uk-navbar-nav li a:hover {
+            color: #880808 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Efeito de underline animado para os links do uk-navbar-nav */
+        .uk-navbar-nav li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #f8e89a, #f4d9d9);
+            transition: width 0.3s ease;
+        }
+
+        .uk-navbar-nav li a:hover::after {
+            width: 100%;
+        }
+
+        .uk-navbar-nav li a.uk-active {
+            color: #880808 !important;
+            font-weight: 700;
+        }
+
+        /* Remover estilos anteriores do navbar-center */
+        .uk-navbar-center {
+            display: none;
+        }
+
+        /* Ajuste para o sticky funcionar corretamente */
+        .uk-navbar-container {
+            width: 100%;
+        }
+
+        /* Hero title */
+        .hero-title {
+            color: #ffde21 !important;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.311) !important;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #040404d0 !important;
+        }
+
+        /* Ajuste para cards sem padding */
+        .glass-card.uk-padding-remove {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .glass-card .uk-card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .glass-card .uk-card-media-top {
+            height: 250px;
+            overflow: hidden;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+        
+        .glass-card .uk-card-media-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Ajuste para o botão ficar no final do card */
+        .glass-card .uk-card-body .btn-glass {
+            margin-top: 15px;
+            align-self: center;
+        }
+
+        /* ========== ESTILOS DO CHATBOT ========== */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .chatbot-button i {
+            font-size: 30px;
+            color: white;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+
+        .chatbot-header i {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, #ffde21, #f0c000);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .chatbot-input button {
+            background: linear-gradient(135deg, #2E6F40, #880808);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 576px) {
+            .chatbot-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                bottom: 100px;
+                height: 450px;
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .navbar-custom {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .menu-right {
+                margin-left: 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .uk-navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .uk-navbar-nav {
+                gap: 10px;
+            }
+            
+            .uk-navbar-nav li a {
+                font-size: 0.9rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            main {
+                margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation - LOGO À ESQUERDA, MENU À DIREITA (IGUAL AOS OUTROS) -->
+    <div class="glass-nav" uk-sticky="sel-target: .navbar-custom; cls-active: uk-navbar-sticky">
+        <div class="navbar-custom">
+            <!-- Logo à esquerda -->
+            <div class="logo-left">
+                <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+            </div>
+            
+            <!-- Menu à direita -->
+            <div class="menu-right">
+                <ul class="uk-navbar-nav">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="turismo.html" class="nav-link">Turismo</a></li>
+                    <li><a href="cultura_gastronomia.html" class="nav-link">Cultura</a></li>
+                    <li><a href="gastronomia.html" class="nav-link uk-active">Gastronomia</a></li>
+                    <li><a href="historia.html" class="nav-link">História</a></li>
+                    <li><a href="mapa_sao_tome.html" class="nav-link">Mapa</a></li>
+                    <li><a href="galeria.html" class="nav-link">Galeria</a></li>
+                    <li><a href="Quiz.html" class="nav-link">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <div class="uk-container uk-margin-large-top">
+            <h1 class="hero-title uk-text-center">Sabores das Ilhas</h1>
+            <p class="hero-subtitle uk-text-center uk-text-large uk-margin-bottom">
+                Uma viagem culinária onde a tradição africana encontra especiarias do mundo.
+            </p>
+
+            <!-- Intro Section -->
+            <div class="uk-child-width-1-2@m uk-grid-match uk-margin-medium-top" uk-grid>
+                <div uk-scrollspy="cls: uk-animation-slide-left">
+                    <div class="glass-card">
+                        <h3>A Gastronomia</h3>
+                        <p>A gastronomia de São Tomé e Príncipe é simples, saborosa e baseada em produtos naturais.
+                            Os ingredientes mais usados são peixe fresco, banana, mandioca, pão-fruto, milho, feijão,
+                            óleo de palma e coco. O peixe é geralmente grelhado ou cozido, acompanhado de molhos
+                            tradicionais e legumes.</p>
+                            <a href="file:///c%3A/Users/clait.DESKTOP-E37IBV6/OneDrive/Desktop/sm.Moura/Gastronomia%20S.html" class="btn-glass">Saiba mais</a>
+                    </div>
+                </div>
+                <div uk-scrollspy="cls: uk-animation-slide-right">
+                    <div class="glass-card" style="padding: 0; overflow: hidden; height: 100%;">
+                        <img src="img/ChatGPT Image 19_01_2026, 16_40_57.png" alt="Mesa farta com pratos típicos de São Tomé"
+                            style="object-fit:cover; width: 100%; height: 100%; border-radius: 16px;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pratos Tipicos Grid -->
+            <h2 class="uk-heading-line uk-text-center uk-margin-large-top"><span>Pratos Típicos</span></h2>
+
+            <div class="uk-child-width-1-3@m uk-grid-match uk-margin-top" uk-grid>
+                <!-- Calulu -->
+                <div uk-scrollspy="cls: uk-animation-fade; delay: 200">
+                    <div class="glass-card uk-padding-remove">
+                        <div class="uk-card-media-top img-hover-zoom">
+                            <img src="img/calulu.jpg" alt="Calulu - prato tradicional"
+                                style="height: 250px; width: 100%; object-fit: cover;">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3>Calulu</h3>
+                            <span class="uk-label uk-label-success">Prato Nacional</span>
+                            <p>O prato de celebração. Preparado com peixe seco fumado ou frango, envolve um processo lento
+                                onde os sabores de *ossobó* (erva aromática), quiabos, beringela e óleo de palma se fundem.
+                            </p>
+                            <a href="calulu.html" class="btn-glass">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cacau -->
+                <div uk-scrollspy="cls: uk-animation-fade; delay: 400">
+                    <div class="glass-card uk-padding-remove">
+                        <div class="uk-card-media-top img-hover-zoom">
+                            <img src="img/ChatGPT Image 19_01_2026, 17_34_43.png" alt="Cacau de São Tomé"
+                                style="height: 250px; width: 100%; object-fit: cover;">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3>Cacau e o Café</h3>
+                            <p>O "Amelonado" de São Tomé é único. O seu terroir vulcânico confere-lhe notas frutadas e
+                                complexas. Usado pelos melhores chocolatier como Claudio Corallo para criar chocolates 100%
+                                puros.</p>
+                            <a href="cacauecafe.html" class="btn-glass">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frutas -->
+                <div uk-scrollspy="cls: uk-animation-fade; delay: 600">
+                    <div class="glass-card uk-padding-remove">
+                        <div class="uk-card-media-top img-hover-zoom">
+                            <img src="img/busio2.JPG" alt="Búzios grelhados"
+                                style="height: 250px; width: 100%; object-fit: cover;">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3>Da natureza a Mesa</h3>
+                            <p>Prove os Búzios grelhados no espeto ou a Santola gigante. Acompanhe sempre com "banana-pão"
+                                frita e fruta-pão assada, os carboidratos essenciais da dieta local.</p>
+                            <a href="buzio.html" class="btn-glass">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comments -->
+            <div class="glass-card uk-margin-large-top uk-margin-large-bottom">
+                <h3>Partilhe a sua aventura</h3>
+                <form id="commentFormGC" class="uk-form-stacked">
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Nome</label>
+                        <div class="uk-form-controls">
+                            <input class="uk-input glass-input" id="nameGC" type="text" placeholder="Seu nome..." required>
+                        </div>
+                    </div>
+                    <div class="uk-margin">
+                        <label class="uk-form-label">Comentário</label>
+                        <div class="uk-form-controls">
+                            <textarea class="uk-textarea glass-input" id="commentGC" rows="3"
+                                placeholder="Qual foi o seu prato favorito?" required></textarea>
+                        </div>
+                    </div>
+                    <button class="btn-glass" type="submit">Enviar</button>
+                </form>
+                <div class="uk-margin-top" id="commentListGC"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER IGUAL ÀS OUTRAS PÁGINAS - CÓPIA FIEL -->
+    <footer id="contact">
+        <div class="uk-container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="img/LOGO.1-removebg-preview.png" alt="Logo São Tomé e Príncipe" width="70">
+                        <span>STP Gastronomia</span>
+                    </div>
+                    <p style="color: white; font-family: 'Poppins', sans-serif;">Um projeto educativo dedicado a promover o conhecimento sobre São Tomé e Príncipe, suas riquezas culturais, históricas e naturais.</p>
+                    <div class="national-date">
+                        <h4 style="color: #FFD700; font-family: 'Playfair Display', serif;">"Terra da Diversidade"</h4>
+                        <p style="color: white; font-family: 'Poppins', sans-serif;">Celebrando as belezas do arquipélago</p>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="turismo.html">Turismo</a></li>
+                        <li><a href="cultura_gastronomia.html">Cultura</a></li>
+                        <li><a href="gastronomia.html" class="uk-active">Gastronomia</a></li>
+                        <li><a href="historia.html">História</a></li>
+                        <li><a href="mapa_sao_tome.html">Mapa</a></li>
+                        <li><a href="galeria.html">Galeria</a></li>
+                        <li><a href="Quiz.html">Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tmult23dailtonsantos@etap.pt"><i class="fas fa-envelope"></i>tmult23dailtonsantos@etap.pt</a></li>
+                        <li><a href="mailto:932542511"><i class="fas fa-phone"></i> +351 932542511</a></li>
+                        <li><a href="mapa_sao_tome.html"><i class="fas fa-map-marker-alt"></i> São Tomé, STP</a></li>
+                    </ul>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 STP Gastronomia - São Tomé e Príncipe. Todos os direitos reservados.</p>
+                <p>Projeto educativo sem fins lucrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CHATBOT HTML - Especialista em Gastronomia Santomense -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-utensils"></i>
+    </div>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-bowl-food"></i> Guia Gastronómico STP 🍲</h4>
+            <i class="fas fa-times" id="closeChatbot"></i>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">🍲 Olá! Sou o Guia Gastronómico de São Tomé e Príncipe! 🇸🇹 Conheço todos os sabores das ilhas. Pergunte-me sobre: Calulu (prato nacional), Búzios (do mato e do mar), Cacau e Café santomense, Frutas tropicais, ingredientes típicos e muito mais! 🍛</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ex: O que é o Calulu?">
+            <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // ===== SISTEMA DE RESPOSTAS DO CHATBOT - ESPECIALISTA EM GASTRONOMIA SANTOMENSE =====
+        const botResponses = {
+            default: "🍲 Sou especialista na Gastronomia de São Tomé e Príncipe! 🇸🇹 Posso falar sobre: Calulu (prato nacional), Búzios (do mato e do mar), Cacau e Café santomense, frutas tropicais, ingredientes típicos (dendê, peixe seco, fruta-pão) e muito mais! O que gostaria de saber? 🍛",
+            
+            saudacao: "🍲 Olá! Bem-vindo à Gastronomia de São Tomé e Príncipe! 🇸🇹 Sou o seu guia. Pergunte-me sobre Calulu, Búzios, Cacau, Café, frutas tropicais ou receitas tradicionais! 🍛",
+            
+            calulu: "🍛 CALULU - O Prato Nacional de São Tomé e Príncipe:\n\n• Guisado espesso e aromático\n• Ingredientes principais:\n  - Peixe seco (bacalhau ou garoupa fumada)\n  - Folhas de quiabeiro (ou inhame)\n  - Quiabo, tomate, cebola, alho, malagueta\n  - AZEITE DE DENDÊ (insubstituível!)\n• Versão festiva: 'O PRETO' (com frango e carne de porco)\n• Acompanha: arroz branco e banana frita\n• É um prato de origem africana, símbolo de união e celebração!",
+            
+            caluluPreto: "🍛 'O PRETO' - Calulu de Carne:\n\n• Versão mais festiva do calulu\n• Ingredientes: frango e carne de porco (em vez de peixe)\n• Ocasiões especiais:\n  - Casamentos 💒\n  - Batizados 👶\n  - Natal e Ano Novo 🎄\n  - Dia da Independência (12 de Julho) 🇸🇹\n  - Reuniões de família\n• Símbolo de ABUNDÂNCIA e PARTILHA!",
+            
+            buzios: "🐌 BÚZIOS DE SÃO TOMÉ:\n\n• BÚZIO DO MATO (búzio-d'Obô):\n  - Caracol terrestre gigante da Floresta do Obô\n  - Carne firme, elástica, sabor intenso e terroso\n  - Iguaria nobre, servida em ocasiões especiais\n  - Cozedura longa (cerca de 1 hora)\n\n• BÚZIO DO MAR:\n  - Molusco marinho\n  - Carne tenra, sabor suave a maresia\n  - Mais comum no dia a dia\n  - Cozedura rápida (10-15 minutos)\n\nAmbos servidos com fruta-pão assada ou banana frita!",
+            
+            cacau: "🍫 CACAU DE SÃO TOMÉ:\n\n• Considerado um dos melhores do mundo!\n• Variedades: Forastero, Criollo, Trinitário\n• Solo vulcânico confere notas frutadas e florais\n• Usado por chocolatiers premiados\n• Destaque: CHOCOLATE DIOGO VAZ:\n  - Cacau 'amfora' (variedade rara)\n  - 75% a 100% de cacau\n  - Prémios internacionais (Academy of Chocolate Awards)\n  - Variações: baunilha, gengibre, pimenta, canela, côco",
+            
+            cafe: "☕ CAFÉ DE SÃO TOMÉ:\n\n• Variedade principal: ARÁBICA (Blue Mountain, Bourbon)\n• Cultivado em altitudes: 600-1200 metros\n• Sabor: notas de chocolate e frutas vermelhas\n• Baixa acidez e corpo médio\n• Processamento natural (seco ao sol)\n• Certificação orgânica e comércio justo\n• Reconhecido internacionalmente pela qualidade!",
+            
+            ingredientes: "🥘 INGREDIENTES TÍPICOS DA COZINHA SANTOMENSE:\n\n• PEIXE FRESCO e MARISCO (búzios, santola, camarão)\n• PEIXE SECO (bacalhau, garoupa fumada)\n• AZEITE DE DENDÊ (essencial, cor e sabor únicos)\n• FRUTA-PÃO (acompanhamento tradicional)\n• BANANA DA TERRA (frita ou cozida)\n• MANDIOCA, MILHO, FEIJÃO\n• COCO, LEITE DE COCO\n• TEMPEROS: ossobó, malagueta, alho, cebola, coentros",
+            
+            frutaPao: "🍞 FRUTA-PÃO:\n\n• Alimento básico da dieta santomense\n• Também chamada de 'pão-de-milho'\n• Textura macia e sabor suave\n• Formas de preparo:\n  - Assada (tradicional)\n  - Cozida\n  - Frita\n  - Em puré\n• Acompanha perfeitamente: Calulu, Búzios e peixes grelhados\n• Rica em carboidratos e fibras!",
+            
+            bananaFrita: "🍌 BANANA DA TERRA FRITA:\n\n• Acompanhamento clássico em São Tomé\n• Preparação:\n  - Bananas maduras (não muito doces)\n  - Cortadas em rodelas ou tiras\n  - Fritas em óleo quente\n  - Servidas quentes e crocantes\n• Combina com: Calulu, búzios, peixe grelhado\n• Contraste perfeito: doce + salgado!",
+            
+            dendê: "🫒 AZEITE DE DENDÊ:\n\n• Ingrediente MAIS IMPORTANTE da cozinha santomense\n• Extraído do fruto da palmeira dendém\n• Características:\n  - Cor alaranjada-dourada intensa\n  - Sabor profundo e característico\n  - Rico em vitamina E e carotenoides\n• É INSUBSTITUÍVEL no Calulu\n• Tentar fazer calulu com outro óleo resulta num prato completamente diferente!\n• Usado também em outros guisados e refogados",
+            
+            frutasTropicais: "🍍 FRUTAS TROPICAIS DE SÃO TOMÉ:\n\n• Manga (doce e suculenta)\n• Papaia (abundante e nutritiva)\n• Maracujá (azedinho, refrescante)\n• Caju (fruto e castanha)\n• Abacate (cremoso e versátil)\n• Jaca (doce, usada em doces)\n• Banana (várias variedades)\n• Ananás (doce e ácido)\n\nMuitas são consumidas frescas, em sumos ou sobremesas!",
+            
+            curiosidades: "🎯 CURIOSIDADES GASTRONÓMICAS:\n\n• O Calulu fica AINDA MELHOR no dia seguinte (os sabores apuram!)\n• O dendê mancha roupa e utensílios — use avental!\n• São Tomé foi o PRIMEIRO grande produtor de açúcar do Atlântico\n• O cacau santomense está em chocolates premiados na Europa e Japão\n• A 'pinga' (aguardente de cana) é a bebida tradicional\n• O búzio do mato é ENDÉMICO (só existe em STP!)",
+            
+            bebidas: "🥤 BEBIDAS TRADICIONAIS:\n\n• 'PINGA': Aguardente de cana, bebida alcoólica tradicional\n• SUMOS NATURAIS: Maracujá, manga, papaia, caju\n• ÁGUA DE COCO: Refrescante natural\n• CAFÉ: De alta qualidade, aroma intenso\n• CHÁ DE LIMÃO: Comum em todas as casas\n\nExperimente o café santomense puro, sem açúcar para apreciar o sabor!",
+            
+            obrigado: "De nada! 🌟 Foi um prazer falar sobre a deliciosa Gastronomia de São Tomé e Príncipe! Volte sempre para mais sabores e receitas! 🍲🇸🇹"
+        };
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase().trim();
+            
+            if (q === "") return botResponses.default;
+            
+            // Saudações
+            if (q.includes("olá") || q.includes("oi") || q.includes("bom dia") || q.includes("boa tarde") || q.includes("boa noite")) {
+                return botResponses.saudacao;
+            }
+            
+            // Calulu
+            if (q.includes("calulu")) {
+                if (q.includes("preto") || q.includes("carne")) return botResponses.caluluPreto;
+                return botResponses.calulu;
+            }
+            
+            // Búzios (mato ou mar)
+            if (q.includes("búzio") || q.includes("buzio")) {
+                return botResponses.buzios;
+            }
+            
+            // Cacau
+            if (q.includes("cacau") || q.includes("chocolate") || q.includes("diogo vaz")) {
+                return botResponses.cacau;
+            }
+            
+            // Café
+            if (q.includes("café") || q.includes("cafe")) {
+                return botResponses.cafe;
+            }
+            
+            // Ingredientes
+            if (q.includes("ingrediente") || q.includes("base da culinária") || q.includes("usado")) {
+                return botResponses.ingredientes;
+            }
+            
+            // Fruta-pão
+            if (q.includes("fruta-pão") || q.includes("fruta pão") || q.includes("pão-de-milho")) {
+                return botResponses.frutaPao;
+            }
+            
+            // Banana frita
+            if (q.includes("banana") && (q.includes("frita") || q.includes("terra"))) {
+                return botResponses.bananaFrita;
+            }
+            
+            // Dendê / óleo de palma
+            if (q.includes("dendê") || q.includes("óleo de palma") || q.includes("azeite de dendê")) {
+                return botResponses.dendê;
+            }
+            
+            // Frutas tropicais
+            if ((q.includes("fruta") || q.includes("frutas")) && (q.includes("tropical") || q.includes("tropicais"))) {
+                return botResponses.frutasTropicais;
+            }
+            
+            // Curiosidades
+            if (q.includes("curiosidade") || q.includes("facto") || q.includes("interessante")) {
+                return botResponses.curiosidades;
+            }
+            
+            // Bebidas
+            if (q.includes("bebida") || q.includes("pinga") || q.includes("sumo") || q.includes("água de coco")) {
+                return botResponses.bebidas;
+            }
+            
+            // Agradecimentos
+            if (q.includes("obrigado") || q.includes("obrigada") || q.includes("valeu")) {
+                return botResponses.obrigado;
+            }
+            
+            return botResponses.default;
+        }
+
+        // Elementos do DOM do chatbot
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        const sendButton = document.getElementById('sendMessage');
+        const userInput = document.getElementById('chatbotInput');
+        const messagesDiv = document.getElementById('chatbotMessages');
+
+        // Abrir/fechar chatbot
+        chatbotButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('active');
+        });
+
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Adicionar mensagem ao chat
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Processar envio de mensagem
+        function sendMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            
+            addMessage(question, true);
+            userInput.value = "";
+            
+            setTimeout(() => {
+                const response = getBotResponse(question);
+                addMessage(response, false);
+            }, 300);
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ===== SISTEMA DE COMENTÁRIOS CORRIGIDO - ÚLTIMOS 5 COMENTÁRIOS =====
+        // Array para armazenar todos os comentários (ilimitado)
+        let allComments = [];
+
+        // Carregar comentários do localStorage ao iniciar
+        function loadComments() {
+            const savedComments = localStorage.getItem('gastronomiaComments');
+            if (savedComments) {
+                allComments = JSON.parse(savedComments);
+                displayLast5Comments();
+            }
+        }
+
+        // Guardar comentários no localStorage
+        function saveComments() {
+            localStorage.setItem('gastronomiaComments', JSON.stringify(allComments));
+        }
+
+        // Função para escapar HTML (evitar injeção de código)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Exibir apenas os últimos 5 comentários mais recentes
+        function displayLast5Comments() {
+            const commentList = document.getElementById('commentListGC');
+            commentList.innerHTML = '';
+            
+            // Pegar os últimos 5 comentários (os mais recentes)
+            const last5Comments = allComments.slice(-5);
+            
+            // Exibir do mais recente para o mais antigo
+            last5Comments.reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.classList.add('comment-item');
+                commentDiv.style.background = 'rgba(34, 139, 34, 0.1)';
+                commentDiv.style.border = '1px solid rgba(34, 139, 34, 0.3)';
+                commentDiv.style.borderRadius = '8px';
+                commentDiv.style.padding = '15px';
+                commentDiv.style.marginBottom = '10px';
+                
+                commentDiv.innerHTML = `
+                    <strong style="color: #228B22;">${escapeHtml(comment.name)}:</strong> 
+                    <span style="color: #333;">${escapeHtml(comment.comment)}</span>
+                    <div style="font-size:0.8rem; color:#888; margin-top:5px;">
+                        <i class="fas fa-clock"></i> ${comment.date}
+                    </div>
+                `;
+                commentList.appendChild(commentDiv);
+            });
+            
+            // Mostrar contador de comentários totais
+            const totalComments = allComments.length;
+            if (totalComments > 5) {
+                const infoDiv = document.createElement('div');
+                infoDiv.style.textAlign = 'center';
+                infoDiv.style.marginTop = '15px';
+                infoDiv.style.padding = '10px';
+                infoDiv.style.fontSize = '0.85rem';
+                infoDiv.style.color = '#666';
+                infoDiv.style.borderTop = '1px dashed rgba(34, 139, 34, 0.3)';
+                infoDiv.innerHTML = `<i class="fas fa-comments"></i> Total de ${totalComments} comentários`;
+                commentList.appendChild(infoDiv);
+            }
+        }
+
+        // Submeter novo comentário
+        document.getElementById('commentFormGC').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('nameGC').value.trim();
+            const comment = document.getElementById('commentGC').value.trim();
+
+            if (name && comment) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('pt-PT');
+                const timeStr = now.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+                
+                // Adicionar ao array (ilimitado)
+                allComments.push({
+                    name: name,
+                    comment: comment,
+                    date: `${dateStr} às ${timeStr}`
+                });
+                
+                // Guardar no localStorage
+                saveComments();
+                
+                // Atualizar exibição (apenas últimos 5)
+                displayLast5Comments();
+
+                // Limpar formulário
+                document.getElementById('nameGC').value = '';
+                document.getElementById('commentGC').value = '';
+            } else {
+                alert('Por favor, preencha o nome e o comentário.');
+            }
+        });
+
+        // Carregar comentários ao iniciar a página
+        loadComments();
+
+        // Atualizar ano no copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const copyright = document.querySelector('.copyright p');
+            if (copyright) {
+                copyright.innerHTML = copyright.innerHTML.replace('2026', year);
+            }
+        });
+    </script>
+</body>
+
+</html>
